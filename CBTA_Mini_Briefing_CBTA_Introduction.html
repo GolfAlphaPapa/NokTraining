@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBTA Introduction Briefing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Capt. Supakit Punyangam">
+<meta name="version" content="1.0">
+<meta name="release-date" content="2026-10-22">
+<meta name="copyright" content="© Capt. Supakit Punyangam">
+<!-- © Capt. Supakit Punyangam. CBTA introduction mini briefing. Do not copy or distribute without permission. -->
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Same stage, header and footer system as the Steep Turn template: fixed 1920x1080 stage scaled to the screen,
+   four CBTA stage tabs on top, slide count and the nine-competency grid + pyramid in the footer corner. */
+:root {
+  --bg: #0D1521; --panel: #152033; --panel2: #1D2C45; --line: #2E3F5C;
+  --fg: #EDF1F7; --muted: #9BA9BD;
+  --accent: #FFC72C; --accent-ink: #13171F; --accent-text: #FFC72C; --accent-soft: rgba(255, 199, 44, 0.16);
+  --lift: #6DB7FF; --weight: #FF8F66;
+  --f-body: 'B612', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --f-mono: 'B612 Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --f-disp: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F2F5F9; --panel: #FFFFFF; --panel2: #E6ECF4; --line: #C5D0DF;
+    --fg: #111B2B; --muted: #53617A;
+    --accent: #FFC72C; --accent-ink: #13171F; --accent-text: #7A5200; --accent-soft: rgba(255, 199, 44, 0.35);
+    --lift: #0B5FC0; --weight: #BF3B0B;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F2F5F9; --panel: #FFFFFF; --panel2: #E6ECF4; --line: #C5D0DF;
+  --fg: #111B2B; --muted: #53617A;
+  --accent: #FFC72C; --accent-ink: #13171F; --accent-text: #7A5200; --accent-soft: rgba(255, 199, 44, 0.35);
+  --lift: #0B5FC0; --weight: #BF3B0B;
+  color-scheme: light;
+}
+html { height: 100%; box-sizing: border-box; }
+body {
+  height: 100%; box-sizing: border-box; margin: 0; overflow: hidden;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--bg); color: var(--fg); font-family: var(--f-body);
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+body.idle { cursor: none; }
+#viewport { position: relative; width: 100%; height: 100%; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform: scale(var(--s, 1)); transform-origin: 50% 50%; }
+
+/* header */
+.top { position: absolute; left: 96px; right: 96px; top: 36px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand, .topic { font: 700 20px/1 var(--f-mono); letter-spacing: 0.16em; color: var(--muted); white-space: nowrap; }
+.stages { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.stages li { display: flex; gap: 10px; align-items: baseline; font: 400 20px/1 var(--f-mono); padding: 12px 18px; border: 1.5px solid var(--line); border-radius: 4px; color: var(--muted); }
+.stages li b { font-weight: 700; }
+.stages li.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* footer */
+.foot { position: absolute; left: 96px; right: 96px; bottom: 30px; height: 174px; display: flex; align-items: flex-end; justify-content: space-between; }
+.credit { position: absolute; left: 0; bottom: 40px; font: 400 17px/1 var(--f-mono); letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; opacity: 0.85; user-select: none; }
+.count { font: 400 22px/1 var(--f-mono); color: var(--muted); }
+.count b { color: var(--fg); font-weight: 700; }
+.corner { display: flex; align-items: flex-end; gap: 24px; }
+.cgrid { display: grid; grid-template-columns: repeat(3, 54px); grid-auto-rows: 54px; gap: 6px; }
+.wheel { display: block; width: 174px; height: 174px; }
+.seg .sh { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; transition: fill 0.25s, stroke 0.25s; }
+.seg .ar { fill: none; stroke: var(--line); stroke-width: 14; transition: stroke 0.25s; }
+.seg .ah { fill: var(--line); transition: fill 0.25s; }
+.seg text { font: 700 12.5px var(--f-mono); fill: var(--muted); text-anchor: middle; }
+.seg text.at { font-size: 10.5px; letter-spacing: 0.04em; }
+.seg.p .sh { fill: var(--accent); stroke: var(--accent); }
+.seg.p .ar { stroke: var(--accent); }
+.seg.p .ah { fill: var(--accent); }
+.seg.p text { fill: var(--accent-ink); }
+.seg.s .sh { fill: var(--accent-soft); stroke: var(--accent); }
+.seg.s .ar { stroke: var(--accent); stroke-opacity: 0.45; }
+.seg.s .ah { fill: var(--accent); fill-opacity: 0.45; }
+.seg.s text { fill: var(--accent-text); }
+.cell { display: grid; place-items: center; align-content: center; border: 1.5px solid var(--line); border-radius: 3px; color: var(--muted); transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.cell .c { font: 700 16px/1 var(--f-mono); }
+.cell .n { display: none; }
+.cell.p { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.cell.s { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+.cgrid.big { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 172px; gap: 10px; }
+.cgrid.big .cell { padding: 10px 12px; gap: 8px; text-align: left; justify-items: start; }
+.cgrid.big .cell .c { font-size: 24px; }
+.cgrid.big .cell .n { display: block; font: 400 17px/1.25 var(--f-body); }
+
+/* slide frame */
+.slide { position: absolute; left: 96px; right: 96px; top: 128px; height: 742px; display: none; }
+.slide.on { display: block; }
+.eyebrow { margin: 0 0 16px; font: 700 22px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+h1 { margin: 0; font: 700 76px/1 var(--f-disp); letter-spacing: 0.005em; text-wrap: balance; }
+h3 { margin: 0 0 14px; font: 700 26px/1.2 var(--f-body); }
+.hint { margin: 14px 0 0; font-size: 26px; color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 24px 28px; }
+.v { display: inline-block; margin-left: 8px; padding: 3px 8px; border: 1.5px solid var(--accent); border-radius: 3px; font: 700 15px/1 var(--f-mono); color: var(--accent-text); letter-spacing: 0.06em; vertical-align: 2px; white-space: nowrap; }
+.chip { display: grid; place-items: center; height: 64px; border: 1.5px solid var(--accent); border-radius: 4px; font: 700 28px/1 var(--f-mono); color: var(--accent-text); background: var(--accent-soft); }
+.chip.p { background: var(--accent); color: var(--accent-ink); }
+
+/* reveal */
+.rv { opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; }
+.rv.h { transform: translateY(14px); }
+.rv.on { opacity: 1; }
+.rv.h.on { transform: none; }
+.focus .rv.on:not(.cur) { opacity: 0.5; }
+.notes { display: none; }
+@media (prefers-reduced-motion: reduce) { .rv, .cell { transition: none; } .rv.h { transform: none; } }
+
+/* slide 1 */
+.s1 h1 { font-size: 250px; line-height: 0.9; text-transform: uppercase; letter-spacing: 0.01em; }
+.s1 .sub { margin: 18px 0 0; font-size: 40px; color: var(--muted); }
+.s1 .by { margin: 14px 0 0; font: 700 24px/1.2 var(--f-mono); letter-spacing: 0.08em; color: var(--accent-text); }
+.roadmap { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.roadmap .panel { padding: 22px 26px; }
+.roadmap .num { font: 700 44px/1 var(--f-mono); color: var(--accent-text); }
+.roadmap .t { margin: 12px 0 6px; font: 700 30px/1.15 var(--f-body); }
+.roadmap .d { font-size: 22px; line-height: 1.35; color: var(--muted); }
+
+/* slide 2 */
+.s2 .wrap { display: grid; grid-template-columns: 1fr 640px; gap: 56px; margin-top: 28px; }
+.comp-list { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.comp { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: center; padding: 18px 24px; }
+.comp .nm { font: 700 28px/1.2 var(--f-body); }
+.comp .ob { margin-top: 6px; font-size: 24px; line-height: 1.35; color: var(--muted); }
+.outcome { margin-top: 4px; padding: 20px 28px; background: var(--accent); color: var(--accent-ink); border-radius: 6px; font: 700 28px/1.3 var(--f-body); }
+
+/* slide 3 */
+.qs { display: grid; gap: 14px; margin-top: 22px; }
+.q { display: grid; grid-template-columns: 210px 1fr 130px; gap: 28px; align-items: center; padding: 18px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.q .lv { font: 700 20px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.q p { margin: 0; font-size: 38px; line-height: 1.22; }
+.q .chip { height: 52px; font-size: 22px; }
+.q.cur { border-color: var(--accent); }
+
+/* slide 4: what CBTA changes */
+.cmp2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
+.box { display: grid; grid-template-columns: 250px 1fr; gap: 24px; align-items: center; padding: 20px 28px; }
+.box svg { display: block; width: 250px; height: 250px; }
+.box h3 { font-size: 30px; margin-bottom: 10px; }
+.box .tag { margin: 0 0 8px; font: 700 20px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.box.on2 { border-color: var(--accent); }
+.box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 25px; line-height: 1.3; }
+.box li { padding-left: 22px; position: relative; }
+.box li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 10px; background: var(--accent-text); border-radius: 1px; }
+.tk { fill: none; stroke: var(--muted); stroke-width: 3; }
+.tk-ok { fill: none; stroke: var(--lift); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.tk-no { fill: none; stroke: var(--weight); stroke-width: 5; stroke-linecap: round; }
+.tk-l { font: 700 22px var(--f-mono); fill: var(--fg); }
+.rd-ax { stroke: var(--line); stroke-width: 1.5; }
+.rd-ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.rd-val { fill: var(--accent-soft); stroke: var(--accent-text); stroke-width: 3; }
+.rd-t { font: 700 14px var(--f-mono); fill: var(--muted); text-anchor: middle; }
+.flow { display: flex; align-items: stretch; gap: 12px; margin-top: 22px; }
+.flow .st { flex: 1; min-width: 0; padding: 16px 22px; }
+.flow .st .k { font: 700 19px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); }
+.flow .st .e { margin-top: 8px; font-size: 24px; line-height: 1.3; }
+.flow .ar { align-self: center; font: 700 44px/1 var(--f-mono); color: var(--accent-text); }
+
+/* slide 5: nine competencies */
+.groups { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; align-items: start; }
+.grp { padding: 16px 22px 12px; }
+.grp .gt { margin: 0 0 8px; font: 700 20px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+.crow { display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.crow .chip { height: 52px; font-size: 26px; }
+.crow .nm { font: 700 24px/1.2 var(--f-body); }
+.crow .pw { margin-top: 3px; font-size: 22px; line-height: 1.25; color: var(--muted); }
+
+/* slide 6: TEM */
+.s6.on { display: grid; grid-template-columns: 1130px 1fr; gap: 48px; }
+.s6 .left, .s6 .right { min-width: 0; }
+#temSvg { display: block; width: 1130px; height: 610px; margin-top: 8px; }
+.nd { fill: var(--panel); stroke: var(--line); stroke-width: 2; }
+.nd.hot { stroke: var(--accent-text); }
+.nd-t { font: 700 27px var(--f-mono); fill: var(--fg); text-anchor: middle; }
+.nd-s { font: 400 19px var(--f-body); fill: var(--muted); text-anchor: middle; }
+.eg { stroke: var(--accent-text); stroke-width: 4; fill: none; }
+.mk { fill: var(--accent-text); }
+.bd { fill: var(--accent-soft); stroke: var(--accent-text); stroke-width: 2; }
+.bd-t { font: 700 21px var(--f-mono); fill: var(--accent-text); text-anchor: middle; }
+.bd-s { font: 400 19px var(--f-body); fill: var(--fg); text-anchor: middle; }
+.cc { fill: var(--accent); }
+.cc-t { font: 700 18px var(--f-mono); fill: var(--accent-ink); text-anchor: middle; }
+.strip { fill: var(--accent); }
+.strip-t { font: 700 24px var(--f-body); fill: var(--accent-ink); }
+.defs { display: grid; gap: 14px; }
+.def { padding: 16px 24px; }
+.def .dt { font: 700 20px/1 var(--f-mono); letter-spacing: 0.12em; color: var(--accent-text); }
+.def p { margin: 8px 0 0; font-size: 23px; line-height: 1.32; }
+.def .ex { color: var(--muted); }
+.rule { margin-top: 14px; padding: 20px 26px; background: var(--accent); color: var(--accent-ink); border-radius: 6px; font: 700 28px/1.3 var(--f-body); }
+
+/* competency picture */
+:root { --band: #2B6CB0; --com: #5CBF6A; }
+:root[data-theme="light"] { --band: #1F5FA8; --com: #2E8B3D; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --band: #1F5FA8; --com: #2E8B3D; } }
+.s2c.on { display: grid; grid-template-columns: 1180px 1fr; gap: 40px; }
+.s2c .left, .s2c .right { min-width: 0; }
+#compSvg { display: block; width: 1180px; height: 590px; margin-top: 30px; }
+.cb-n { font: 700 27px var(--f-body); }
+.cb-d { font: 400 21px var(--f-body); }
+.cb-c { fill: var(--accent); }
+.cb-ct { font: 700 26px var(--f-mono); fill: var(--accent-ink); text-anchor: middle; }
+.arc-t { font: 700 21px var(--f-mono); fill: #fff; letter-spacing: 0.1em; }
+.s2c .rd { margin-bottom: 14px; padding: 20px 26px; }
+.s2c .rt { font: 700 20px/1 var(--f-mono); letter-spacing: 0.12em; color: var(--accent-text); }
+.s2c .rd p { margin: 10px 0 0; font-size: 26px; line-height: 1.35; }
+/* TEM phases */
+.ph1 { fill: var(--weight); fill-opacity: 0.14; stroke: var(--weight); stroke-opacity: 0.5; stroke-width: 2; }
+.ph2 { fill: var(--lift); fill-opacity: 0.14; stroke: var(--lift); stroke-opacity: 0.5; stroke-width: 2; }
+.ph3 { fill: var(--accent); fill-opacity: 0.16; stroke: var(--accent-text); stroke-opacity: 0.6; stroke-width: 2; }
+.hd1 { fill: var(--weight); } .hd2 { fill: var(--lift); } .hd3 { fill: var(--accent); }
+.hd-t { font: 700 30px var(--f-mono); fill: #fff; letter-spacing: 0.06em; }
+.hd-s { font: 700 16px var(--f-mono); fill: rgba(255,255,255,0.85); letter-spacing: 0.06em; }
+.hd3 ~ .hd-t, .hd3 ~ .hd-s { fill: var(--accent-ink); }
+.nb { fill: var(--panel2); stroke: var(--weight); stroke-width: 3; }
+.ab { fill: var(--panel); stroke: var(--lift); stroke-width: 3; }
+.nb-t, .ab-t { font: 700 25px var(--f-body); fill: var(--fg); text-anchor: middle; }
+.lb { font: 700 17px var(--f-mono); fill: var(--muted); letter-spacing: 0.04em; }
+/* TEM diagrams */
+#barSvg { display: block; width: 1728px; height: 600px; margin-top: 8px; }
+.sl { fill: var(--panel2); stroke: var(--accent-text); stroke-width: 2; }
+.th { stroke: var(--weight); stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.thx { stroke: var(--weight); stroke-width: 6; stroke-linecap: round; }
+.bl-t { font: 700 30px var(--f-mono); fill: var(--accent-text); text-anchor: middle; letter-spacing: 0.08em; }
+.bl-s { font: 400 23px var(--f-body); fill: var(--fg); text-anchor: middle; }
+.bl-m { font: 400 19px var(--f-body); fill: var(--muted); }
+.bx { fill: var(--panel); stroke: var(--line); stroke-width: 2; }
+.bx-t { font: 700 28px var(--f-mono); fill: var(--fg); text-anchor: middle; }
+.bx-s { font: 400 22px var(--f-body); fill: var(--muted); text-anchor: middle; }
+.cc2 { fill: var(--accent); }
+.cc2-t { font: 700 19px var(--f-mono); fill: var(--accent-ink); text-anchor: middle; }
+.bstrip { fill: var(--accent); }
+.bstrip-t { font: 700 27px var(--f-body); fill: var(--accent-ink); }
+.mc { display: inline-grid; place-items: center; padding: 6px 12px; border: 1.5px solid var(--accent); border-radius: 4px; background: var(--accent-soft); font: 700 20px/1 var(--f-mono); color: var(--accent-text); }
+.mc.p { background: var(--accent); color: var(--accent-ink); }
+.emap { display: grid; gap: 14px; margin-top: 22px; }
+.er { display: grid; grid-template-columns: 700px 60px 1fr; align-items: center; }
+.er .et { padding: 12px 24px; height: 108px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+.er .tg { font: 700 22px/1 var(--f-mono); letter-spacing: 0.1em; color: var(--accent-text); }
+.er .ds { margin-top: 8px; font-size: 23px; line-height: 1.25; }
+.er .ea { text-align: center; font: 700 44px/1 var(--f-mono); color: var(--accent-text); }
+.er .ec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.er .cp { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; padding: 8px 12px; height: 108px; box-sizing: border-box; background: var(--panel); border: 1px solid var(--accent); border-radius: 5px; }
+.er .cp b { font: 700 24px/1 var(--f-mono); padding: 8px 10px; background: var(--accent); color: var(--accent-ink); border-radius: 3px; }
+.er .cp span { font-size: 21px; line-height: 1.2; }
+.rule2 { margin-top: 14px; padding: 14px 26px; background: var(--accent); color: var(--accent-ink); border-radius: 6px; font: 700 26px/1.3 var(--f-body); }
+.card { display: grid; grid-template-columns: 1150px 1fr; gap: 30px; margin-top: 16px; }
+.ch { margin: 0 0 8px; font: 700 20px/1 var(--f-mono); letter-spacing: 0.12em; color: var(--accent-text); }
+.tiles4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tile { padding: 12px 16px; min-height: 134px; box-sizing: border-box; }
+.tile .tn { font: 700 20px/1.15 var(--f-mono); letter-spacing: 0.04em; }
+.tile .ti { margin-top: 8px; font-size: 22px; line-height: 1.25; color: var(--muted); }
+.tile .tc { margin-top: 8px; font: 700 22px/1 var(--f-mono); color: var(--accent-text); }
+.tile.er2 { border-color: var(--accent); }
+.cside { display: grid; gap: 12px; align-content: start; }
+.cside .panel { padding: 14px 20px; }
+.cside .st { font: 700 20px/1 var(--f-mono); letter-spacing: 0.1em; color: var(--accent-text); }
+.cside p { margin: 8px 0 0; font-size: 24px; line-height: 1.3; }
+.flow3 { display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr; margin-top: 20px; align-items: stretch; }
+.flow3 .panel { padding: 22px 26px; }
+.flow3 .ar { align-self: center; text-align: center; font: 700 46px/1 var(--f-mono); color: var(--accent-text); }
+.flow3 .k { font: 700 20px/1 var(--f-mono); letter-spacing: 0.12em; color: var(--accent-text); }
+.flow3 h3 { margin: 10px 0 12px; font-size: 36px; }
+.flow3 .l { margin: 0 0 12px; font-size: 25px; line-height: 1.3; color: var(--muted); }
+.flow3 .l b, .flow3 .y b { color: var(--accent-text); font-family: var(--f-mono); font-size: 18px; letter-spacing: 0.08em; }
+.flow3 .y { margin: 0; font-size: 27px; line-height: 1.3; }
+.bens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 10px; }
+.ben { padding: 20px 20px; font-size: 28px; background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 5px; font: 700 25px/1.25 var(--f-body); }
+.lens { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr 34px 1fr; margin-top: 18px; align-items: stretch; }
+.lens .panel { padding: 18px 18px; display: flex; flex-direction: column; gap: 8px; }
+.lens .tm { align-self: flex-start; padding: 6px 11px; background: var(--accent); color: var(--accent-ink); border-radius: 3px; font: 700 19px/1 var(--f-mono); letter-spacing: 0.06em; }
+.lens .ev { font-size: 28px; line-height: 1.28; min-height: 190px; }
+.lens .cb { margin-top: auto; }
+.lens .cb .cl { font: 700 16px/1 var(--f-mono); letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+.lens .cb .mcs { display: flex; flex-wrap: wrap; gap: 6px; }
+.lens .mc { padding: 6px 11px; font-size: 21px; }
+.lens .ar { align-self: center; text-align: center; font: 700 34px/1 var(--f-mono); color: var(--accent-text); }
+.hw { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.hw .lb { font: 700 18px/1.3 var(--f-mono); letter-spacing: 0.08em; color: var(--accent-text); margin-right: 8px; }
+.hw .dm { padding: 16px 26px; background: var(--panel); border: 1.5px solid var(--accent); border-radius: 5px; font: 700 28px/1 var(--f-mono); }
+.hw .op { font: 700 36px/1 var(--f-mono); color: var(--accent-text); }
+.hw .res { padding: 16px 28px; background: var(--accent); color: var(--accent-ink); border-radius: 5px; font: 700 30px/1 var(--f-mono); }
+/* Boeing toolkit */
+.tk4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; }
+.tool { padding: 20px 22px; min-width: 0; display: flex; flex-direction: column; }
+.tool .ac { font: 700 44px/1 var(--f-disp); letter-spacing: 0.02em; color: var(--accent-text); }
+.tool h3 { margin: 10px 0 10px; font-size: 28px; }
+.tool p { margin: 0 0 10px; font-size: 24px; line-height: 1.32; }
+.tool .wh { color: var(--muted); }
+.tool .rf { margin-top: auto; padding-top: 10px; font: 700 17px/1.3 var(--f-mono); letter-spacing: 0.04em; color: var(--accent-text); }
+.bo-rule { margin-top: 20px; padding: 18px 26px; background: var(--accent); color: var(--accent-ink); border-radius: 6px; font: 700 27px/1.3 var(--f-body); }
+.bo-tag { display: inline-block; margin-right: 12px; padding: 3px 9px; border: 1.5px solid var(--accent-ink); border-radius: 3px; font: 700 16px/1 var(--f-mono); letter-spacing: 0.08em; vertical-align: 3px; }
+/* slide: loop */
+.loop { display: grid; grid-template-columns: 1fr 74px 1fr 74px 1fr; grid-template-rows: 218px 62px 218px; gap: 0 0; margin-top: 20px; }
+.node { padding: 14px 22px 12px; min-width: 0; position: relative; }
+.node .no { font: 700 20px/1 var(--f-mono); letter-spacing: 0.1em; color: var(--accent-text); }
+.node .nt { margin: 8px 0 8px; font: 700 31px/1.15 var(--f-body); }
+.node .nd2 { font-size: 26px; line-height: 1.32; color: var(--muted); }
+.node.here { border: 2px solid var(--accent); background: var(--accent-soft); }
+.node.here .nd2 { color: var(--fg); }
+.node .you { position: absolute; right: 14px; top: 12px; padding: 4px 9px; background: var(--accent); color: var(--accent-ink); border-radius: 3px; font: 700 15px/1 var(--f-mono); letter-spacing: 0.08em; }
+.lp-ar { display: grid; place-items: center; font: 700 46px/1 var(--f-mono); color: var(--accent-text); }
+.lp-mid { grid-column: 2 / 5; grid-row: 2; display: grid; place-items: center; font: 700 20px/1 var(--f-mono); letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+
+/* slide 8: how they connect */
+.s8.on { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.s8 .left, .s8 .right { min-width: 0; }
+.layers { display: grid; gap: 14px; margin-top: 22px; }
+.layer { padding: 18px 24px; display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center; }
+.layer .tg { font: 700 19px/1.25 var(--f-mono); letter-spacing: 0.08em; color: var(--accent-text); text-transform: uppercase; }
+.layer .ln { font: 700 28px/1.2 var(--f-body); }
+.layer .ld { margin-top: 4px; font-size: 22px; line-height: 1.3; color: var(--muted); }
+.s8 .rule { font-size: 30px; }
+.ex-h { margin: 0 0 12px; font: 700 20px/1 var(--f-mono); letter-spacing: 0.14em; color: var(--accent-text); text-transform: uppercase; }
+.ex-l { display: grid; gap: 0; }
+.exs { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 28px; line-height: 1.3; }
+.exs:last-child { border-bottom: 0; }
+.exs .k { font: 700 20px/1.6 var(--f-mono); letter-spacing: 0.04em; color: var(--accent-text); }
+.exs b { font-family: var(--f-mono); font-size: 24px; }
+
+/* slide 9: references */
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 26px; }
+.col { min-width: 0; }
+.col .tag { margin: 0 0 14px; font: 700 22px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+.col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.col li { padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 27px; line-height: 1.3; }
+.col li:last-child { border-bottom: 0; }
+.col li b { font-family: var(--f-mono); font-size: 24px; }
+.col li .d { display: block; margin-top: 6px; color: var(--muted); font-size: 23px; }
+.fn { position: absolute; left: 0; right: 0; bottom: 0; font-size: 22px; color: var(--muted); }
+
+/* slide 10: simulator */
+.phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 26px; }
+.phase { min-width: 0; }
+.phase .ph { font: 700 20px/1 var(--f-mono); letter-spacing: 0.12em; color: var(--accent-text); text-transform: uppercase; }
+.phase h3 { margin: 10px 0 14px; font-size: 34px; }
+.phase ul { margin: 0; padding-left: 26px; display: grid; gap: 10px; font-size: 26px; line-height: 1.3; }
+.says { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+.say { padding: 14px 22px; background: var(--accent); color: var(--accent-ink); border-radius: 4px; }
+.say span { display: block; font: 700 18px/1 var(--f-mono); letter-spacing: 0.1em; }
+.say b { display: block; margin-top: 6px; font: 700 26px/1.25 var(--f-body); }
+.pm { margin-top: 16px; font-size: 24px; color: var(--muted); }
+
+/* slide 11: summary */
+.stats { display: grid; grid-template-columns: 1fr 1fr 1fr 1.5fr; gap: 20px; margin-top: 28px; }
+.stat { padding: 22px 26px; }
+.stat .num { font: 700 120px/0.95 var(--f-disp); color: var(--lift); white-space: nowrap; }
+.stat .num.t3 { font-size: 56px; line-height: 1.08; }
+.stat .cap { margin-top: 10px; font-size: 24px; line-height: 1.3; color: var(--muted); }
+.why { margin-top: 26px; font-size: 34px; line-height: 1.35; max-width: 1500px; }
+.remember { margin-top: 22px; padding: 24px 32px; background: var(--accent); color: var(--accent-ink); border-radius: 6px; font: 700 44px/1.2 var(--f-disp); letter-spacing: 0.01em; }
+
+/* controls and notes */
+#controls { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; max-width: calc(100% - 32px); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; z-index: 20; transition: opacity 0.3s; }
+body.idle #controls { opacity: 0; pointer-events: none; }
+#controls button { font: 700 14px/1 var(--f-mono); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; cursor: pointer; }
+#controls button:hover { border-color: var(--accent); }
+#controls button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 44vh; overflow: auto; z-index: 15; background: var(--panel); border-top: 2px solid var(--accent); font: 400 17px/1.5 var(--f-body); color: var(--fg);
+  padding: 16px max(24px, env(safe-area-inset-right, 0px)) 72px max(24px, env(safe-area-inset-left, 0px)); }
+#notes h4 { margin: 0 0 6px; font: 700 14px/1 var(--f-mono); letter-spacing: 0.14em; color: var(--accent-text); text-transform: uppercase; }
+#notes p { margin: 0 0 8px; max-width: 110ch; }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <header class="top">
+      <div class="brand">NOK AIR · TRAINING</div>
+      <ol class="stages" aria-label="CBTA stages">
+        <li data-s="1"><b>1</b> Competencies</li>
+        <li data-s="2"><b>2</b> Questions</li>
+        <li data-s="3"><b>3</b> Knowledge</li>
+        <li data-s="4"><b>4</b> Simulator</li>
+      </ol>
+      <div class="topic">CBTA · TEM · B737-800</div>
+    </header>
+
+    <!-- 1 TITLE -->
+    <section class="slide s1" data-stage="0" data-comp="">
+      <p class="eyebrow">Competency-based training · introduction briefing</p>
+      <h1>CBTA</h1>
+      <p class="sub">The nine competencies · the safety-to-training loop · threat and error management</p>
+      <p class="by">Prepared by Capt. Supakit Punyangam <span class="ver" style="opacity:.75;font-weight:400">· Version 1.0 · Released 22 Oct 2026</span></p>
+      <div class="roadmap">
+        <div class="panel"><div class="num">1</div><div class="t">Competencies</div><div class="d">The Boeing competencies picture</div></div>
+        <div class="panel"><div class="num">2</div><div class="t">Questions</div><div class="d">What you already know</div></div>
+        <div class="panel"><div class="num">3</div><div class="t">Knowledge</div><div class="d">How the whole system fits together</div></div>
+        <div class="panel"><div class="num">4</div><div class="t">Simulator</div><div class="d">What to do and say in the session</div></div>
+      </div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>About 15 minutes, before the first simulator session of a cycle. Controls: arrow keys or page keys to step, N notes (keep notes off the projector), F fullscreen, A reveal everything on a slide, T light or dark.</p>
+        <p>The grid and pyramid in the bottom-right corner are the standard nine-competency map. On each slide the competencies in focus are highlighted: solid for primary, outlined for secondary.</p>
+        <p>Message for the whole briefing: the simulator is not a test of whether you make errors. It is a place to practise seeing threats, catching errors and managing them, and the data from this session helps decide what the next pilot trains.</p>
+      </div>
+    </section>
+
+    <!-- 2 BOEING COMPETENCIES (MAIN REFERENCE) -->
+    <section class="slide s2c" data-stage="1" data-comp="KNO*,FPM*,FPA*,PRO*,WLM*,SAW*,PSD*,COM*,LTW*">
+      <div class="left">
+        <p class="eyebrow">Stage 1 · The Boeing competencies</p>
+        <h1>The nine competencies</h1>
+        <svg id="compSvg" viewBox="0 0 1180 590" role="img" aria-label="Boeing competency pyramid: Knowledge at the base, then manual flight path, automation, procedures, workload, situation awareness and problem solving at the top, with Communication and Leadership and Teamwork circling all of them"></svg>
+      </div>
+      <div class="right">
+        <div class="panel rd"><div class="rt">BUILD FROM THE BASE</div><p>Knowledge supports flying skills. Flying skills support procedures, workload, awareness and decisions.</p></div>
+        <div class="panel rd"><div class="rt">AROUND EVERYTHING</div><p>Communication and Leadership and Teamwork wrap around every layer. They are not extra layers.</p></div>
+        <div class="panel rd"><div class="rt">THIS BRIEFING</div><p>These are the words we will use all session. Nothing here is graded.</p></div>
+      </div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>This is the Boeing competency picture and the main reference for the whole briefing: seven stacked competencies, with Communication and Leadership and Teamwork circling all of them. The small version of the same picture sits in the bottom-right corner of every slide, with the competencies in focus highlighted. Press A to show it all at once, or step through from the base upwards.</p>
+        <p>The nine competencies and their observable behaviours (OBs) are listed in the NOK Flight Training Manual (MN3-LAD-0032 §3.1.10.2). <b>CONFIRMED</b>. The one-line meanings on the picture are plain-language paraphrases for this briefing, not the manual wording.</p>
+        <p>Ask: which layer do you lean on most when the workload goes up? Instrument scanning belongs to SAW and WLM, not FPM.</p>
+      </div>
+    </section>
+
+    <!-- 3 QUESTIONS -->
+    <section class="slide s3 focus" data-stage="2" data-comp="KNO*,SAW,PSD">
+      <p class="eyebrow">Stage 2 · Discussion questions</p>
+      <h1>What do you already know?</h1>
+      <p class="hint">Not graded. Think first, then answer aloud before the next question appears.</p>
+      <div class="qs">
+        <div class="q rv h" data-step="1" data-comp="KNO*"><span class="lv">Recall</span><p>Name the nine competencies.</p><span class="chip">KNO</span></div>
+        <div class="q rv h" data-step="2" data-comp="KNO*,SAW"><span class="lv">Understand</span><p>What is the difference between a threat and an error?</p><span class="chip">SAW</span></div>
+        <div class="q rv h" data-step="3" data-comp="KNO*,PRO"><span class="lv">Understand</span><p>Where does today's scenario come from, and why was it chosen?</p><span class="chip">KNO</span></div>
+        <div class="q rv h" data-step="4" data-comp="PSD*,SAW,COM"><span class="lv">Apply</span><p>You notice you have made an error. What do you do, and what does the instructor look at?</p><span class="chip">PSD</span></div>
+      </div>
+      <div class="notes">
+        <h4>Expected answers and probes (discussion only, not graded)</h4>
+        <p><b>Q1 (KNO).</b> KNO, PRO, FPA, FPM, SAW, WLM, PSD, COM, LTW. Do not insist on the full names; ask the pilot to say what each one means in a sentence. Probe: which one is hardest to see from outside the cockpit?</p>
+        <p><b>Q2 (KNO, SAW).</b> A threat comes from outside the crew's control and adds complexity (weather, a late runway change, an MEL item, time pressure). An error is something the crew does or fails to do that leads to a deviation. Probe: a late runway change is a threat. Accepting it without re-briefing is an error.</p>
+        <p><b>Q3 (KNO).</b> The scenario is not random. It comes from operational evidence (flight data, safety reports, line observation, training results) that has been through risk assessment, then into the training program. Probe: who decides? Training Standards and L&amp;D set the program; the instructor selects within it. <b>VERIFY</b> against HB3-LAD-0154 §1.2.3 and §1.2.4 for what the instructor may choose today.</p>
+        <p><b>Q4 (PSD, SAW, COM).</b> Say it, fix it, brief the other pilot, carry on. The instructor looks at whether you detected it, communicated it and recovered, expressed through the competencies. Maneuver standards on the grade slip still apply. <b>VERIFY</b> how your grade slip treats an error that was caught and managed.</p>
+        <p>Pause after each question and let the pilot talk. These are conversation starters, not a test; do not record answers.</p>
+      </div>
+    </section>
+
+    <!-- 4 WHAT CBTA CHANGES -->
+    <section class="slide s4" data-stage="3" data-comp="KNO*,PRO">
+      <p class="eyebrow">Stage 3 · Theoretical knowledge</p>
+      <h1>What CBTA changes</h1>
+      <div class="cmp2">
+        <div class="panel box rv h" data-step="1">
+          <svg viewBox="0 0 250 250" role="img" aria-label="A task checklist with ticks and a cross">
+            <g>
+              <rect class="tk" x="14" y="26" width="42" height="42" rx="4"/><path class="tk-ok" d="M24 48 L33 58 L48 36"/><text class="tk-l" x="72" y="56">Task 1</text>
+              <rect class="tk" x="14" y="104" width="42" height="42" rx="4"/><path class="tk-ok" d="M24 126 L33 136 L48 114"/><text class="tk-l" x="72" y="134">Task 2</text>
+              <rect class="tk" x="14" y="182" width="42" height="42" rx="4"/><path class="tk-no" d="M24 192 L46 214 M46 192 L24 214"/><text class="tk-l" x="72" y="212">Task 3</text>
+            </g>
+          </svg>
+          <div>
+            <p class="tag">Before</p>
+            <h3>Task-based</h3>
+            <ul><li>Did the maneuver meet the standard?</li><li>One result per task</li><li>Same scripted event every time</li></ul>
+          </div>
+        </div>
+        <div class="panel box on2 rv h" data-step="2">
+          <svg id="radar" viewBox="0 0 250 250" role="img" aria-label="Illustrative radar profile across the nine competencies"></svg>
+          <div>
+            <p class="tag">CBTA</p>
+            <h3>Competency-based</h3>
+            <ul><li>How did you get the result?</li><li>Nine competencies, graded from what we can see you do</li><li>Training built around real threats <span class="v">PROFILE ILLUSTRATIVE</span></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="panel st rv h" data-step="3"><div class="k">Competency</div><div class="e">e.g. Situation Awareness</div></div>
+        <div class="ar rv" data-step="3">→</div>
+        <div class="panel st rv h" data-step="4"><div class="k">Observable behaviour</div><div class="e">e.g. calls out the changed wind before the approach</div></div>
+        <div class="ar rv" data-step="4">→</div>
+        <div class="panel st rv h" data-step="5"><div class="k">Assessment</div><div class="e">how many, how often, and the TEM outcome</div></div>
+        <div class="ar rv" data-step="5">→</div>
+        <div class="panel st rv h" data-step="6"><div class="k">Debrief</div><div class="e">why it happened, what next</div></div>
+      </div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>Left: a checklist tells us whether a task was done to standard. Right: CBTA also asks how the result was achieved, using nine competencies and the behaviours we can observe. The radar is a made-up profile to show the idea; it is not a real pilot or fleet result.</p>
+        <p>Then build the chain one box at a time: a competency is only useful if it is tied to a behaviour we can see, a grade, and a debrief conversation. Example behaviour is a paraphrase; use the framework's exact OB wording.</p>
+        <p>In the NOK Flight Training Manual (MN3-LAD-0032 §3.1.10, p.3-13 to 3-18) the competency assessment combines how many observable behaviours were shown, how often, and the outcome of threat and error management. §3.1.10.1 says this method applies when TCAR PEL Part FCL enters into force, and §3.1.11 still describes the task-based proficiency check. <b>VERIFY</b> with Training Standards which applies to which session today.</p>
+      </div>
+    </section>
+
+    <!-- 5 TEM -->
+    <section class="slide s6" data-stage="3" data-comp="SAW*,KNO,PSD">
+      <div class="left">
+        <p class="eyebrow">Stage 3 · Threat and error management</p>
+        <h1>Anticipate, Monitor, Respond</h1>
+        <svg id="temSvg" viewBox="0 0 1130 610" role="img" aria-label="Threat and error management in three phases. Anticipate: threat and actions to manage. Monitor: error. Respond: actions to manage, undesired aircraft state, recovery. Managed actions lead to an inconsequential outcome.">
+          <defs>
+            <marker id="mkT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
+          </defs>
+          <g class="rv" data-step="1" data-comp="SAW*,KNO,PRO,COM">
+            <circle class="ph1" cx="250" cy="335" r="235"/>
+            <polygon class="hd1" points="14,12 360,12 400,47 360,82 14,82"/>
+            <text class="hd-t" x="34" y="45">ANTICIPATE</text><text class="hd-s" x="34" y="68">NOK OM-A: AVOID</text>
+            <rect class="nb" x="40" y="150" width="190" height="70" rx="10"/><text class="nb-t" x="135" y="193">Threat</text>
+            <rect class="ab" x="40" y="300" width="190" height="90" rx="10"/><text class="ab-t" x="135" y="338">Action(s)</text><text class="ab-t" x="135" y="366">to manage</text>
+            <line class="eg" x1="135" y1="222" x2="135" y2="296" marker-end="url(#mkT)"/>
+            <path class="eg" d="M110 392 V545 H296" marker-end="url(#mkT)"/><text class="lb" x="124" y="520">managed</text>
+            <rect class="ab" x="300" y="510" width="390" height="70" rx="10"/><text class="ab-t" x="495" y="553">Inconsequential outcome</text>
+          </g>
+          <g class="rv" data-step="2" data-comp="SAW*,WLM,PRO">
+            <circle class="ph2" cx="565" cy="335" r="235"/>
+            <polygon class="hd2" points="380,12 726,12 766,47 726,82 380,82 420,47"/>
+            <text class="hd-t" x="446" y="45">MONITOR</text><text class="hd-s" x="446" y="68">NOK OM-A: TRAP</text>
+            <path class="eg" d="M232 185 H305 V267 H378" marker-end="url(#mkT)"/><text class="lb" x="238" y="172">not managed</text>
+            <rect class="nb" x="380" y="232" width="170" height="70" rx="10"/><text class="nb-t" x="465" y="275">Error</text>
+            <path class="eg" d="M232 345 H465 V306" marker-end="url(#mkT)"/><text class="lb" x="262" y="334">if it fails</text>
+          </g>
+          <g class="rv" data-step="3" data-comp="PSD*,FPM,FPA,WLM">
+            <circle class="ph3" cx="880" cy="335" r="235"/>
+            <polygon class="hd3" points="744,12 1090,12 1130,47 1090,82 744,82 784,47"/>
+            <text class="hd-t" x="810" y="45">RESPOND</text><text class="hd-s" x="810" y="68">NOK OM-A: MITIGATE</text>
+            <line class="eg" x1="552" y1="267" x2="636" y2="258" marker-end="url(#mkT)"/>
+            <rect class="ab" x="640" y="205" width="190" height="90" rx="10"/><text class="ab-t" x="735" y="243">Action(s)</text><text class="ab-t" x="735" y="271">to manage</text>
+            <line class="eg" x1="832" y1="250" x2="896" y2="250" marker-end="url(#mkT)"/><text class="lb" x="840" y="238">fails</text>
+            <rect class="nb" x="900" y="190" width="200" height="120" rx="10"/><text class="nb-t" x="1000" y="238">Undesired</text><text class="nb-t" x="1000" y="266">Aircraft State</text>
+            <line class="eg" x1="1000" y1="312" x2="1000" y2="378" marker-end="url(#mkT)"/>
+            <rect class="ab" x="910" y="382" width="180" height="62" rx="10"/><text class="ab-t" x="1000" y="421">Recovery</text>
+            <path class="eg" d="M735 297 V545 H694" marker-end="url(#mkT)"/><text class="lb" x="745" y="520">managed</text>
+          </g>
+          <text class="bl-m" x="0" y="604">Phase names follow the NOK OM-A words Avoid, Trap, Mitigate (DERIVED).</text>
+        </svg>
+      </div>
+      <div class="right">
+        <div class="defs">
+          <div class="panel def rv h" data-step="1" data-comp="SAW*,KNO,PRO,COM">
+            <div class="dt">THREAT</div>
+            <p>An event or condition outside the crew's control that adds complexity or reduces safety margins.</p>
+            <p class="ex">Weather, a late runway change, an MEL item, terrain, time pressure.</p>
+          </div>
+          <div class="panel def rv h" data-step="2" data-comp="SAW*,WLM,PRO">
+            <div class="dt">ERROR</div>
+            <p>A crew action or inaction that leads to a deviation from the crew's or the company's intentions.</p>
+          </div>
+          <div class="panel def rv h" data-step="3" data-comp="PSD*,FPM,FPA,WLM">
+            <div class="dt">UNDESIRED AIRCRAFT STATE (UAS)</div>
+            <p>An aircraft position, speed, attitude or configuration, caused by a crew action or inaction, that reduces the margin of safety.</p>
+          </div>
+          <div class="rule rv h" data-step="4" data-comp="KNO*,SAW,PSD">Errors are expected. The aim is to catch and manage them early.</div>
+        </div>
+      </div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>Read it left to right. <b>Anticipate:</b> see the threat coming and act on it. If the actions work, the outcome is inconsequential. <b>Monitor:</b> if the threat is not managed, or the actions fail, an error follows; keep watching so the error is caught. <b>Respond:</b> actions to manage the error. If they work, the outcome is inconsequential; if they fail, the aircraft is in an undesired state and the crew must recover.</p>
+        <p>Competencies in play (the corner grid follows each step): Anticipate uses SAW, KNO, PRO and COM; Monitor uses SAW, WLM and PRO; Respond uses PSD, FPM, FPA and WLM. This mapping is a teaching link (<b>DERIVED</b>).</p>
+        <p>The three phases line up with NOK's own OM-A wording: Avoid (good briefings, early identification of threats), Trap (effective monitoring and following SOPs) and Mitigate (reduce the consequences of errors to acceptable levels), OM-A Chapter 8 p.8-274 and 8-276. <b>CONFIRMED</b> for the OM-A words; the matching of phase to word is <b>DERIVED</b>.</p>
+        <p>Definitions paraphrase the ICAO threat and error management model (Doc 9803, Doc 9995). <b>VERIFY</b> exact wording before quoting.</p>
+      </div>
+    </section>
+
+    <!-- N2 ERRORS AND COMPETENCIES -->
+    <section class="slide sn2" data-stage="3" data-comp="KNO*,PRO*,FPA*,FPM*,PSD*,WLM*,SAW*,COM*,LTW*">
+      <p class="eyebrow">Stage 3 · How TEM connects to CBTA</p>
+      <h1>Every error type points to a competency</h1>
+      <div class="emap">
+        <div class="er rv h" data-step="1" data-comp="PRO*,FPA*,FPM*">
+          <div class="panel et"><div class="tg">SKILL-BASED</div><div class="ds">A slip in a practised action. The wrong mode, the wrong speed set.</div></div><div class="ea">→</div>
+          <div class="ec"><div class="cp"><b>PRO</b><span>Application of Procedures</span></div><div class="cp"><b>FPA</b><span>Flight Path Management, Automation</span></div><div class="cp"><b>FPM</b><span>Flight Path Management, Manual Control</span></div></div>
+        </div>
+        <div class="er rv h" data-step="2" data-comp="KNO*,PSD*">
+          <div class="panel et"><div class="tg">DECISION</div><div class="ds">A wrong choice. Pressing on with an approach that is not stable.</div></div><div class="ea">→</div>
+          <div class="ec"><div class="cp"><b>KNO</b><span>Application of Knowledge</span></div><div class="cp"><b>PSD</b><span>Problem Solving and Decision Making</span></div></div>
+        </div>
+        <div class="er rv h" data-step="3" data-comp="WLM*">
+          <div class="panel et"><div class="tg">PERCEPTUAL</div><div class="ds">A cue missed or misjudged, usually when the workload is high.</div></div><div class="ea">→</div>
+          <div class="ec"><div class="cp"><b>WLM</b><span>Workload Management</span></div></div>
+        </div>
+        <div class="er rv h" data-step="4" data-comp="LTW*,COM*,SAW*">
+          <div class="panel et"><div class="tg">CRM</div><div class="ds">A teamwork breakdown. A concern not voiced, or not heard.</div></div><div class="ea">→</div>
+          <div class="ec"><div class="cp"><b>LTW</b><span>Leadership and Teamwork</span></div><div class="cp"><b>COM</b><span>Communication</span></div><div class="cp"><b>SAW</b><span>Situational Awareness</span></div></div>
+        </div>
+      </div>
+      <div class="rule2 rv h" data-step="5" data-comp="KNO*,SAW,PSD">An error is never just a mistake. It points to the competency to practise.</div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>The four error groups and the competencies beside them are exactly as printed on the NOK TEM Card, section "ERROR and MITIGATION" (FM4-LAD-1448 Issue 01 Rev 00). <b>CONFIRMED</b>. This is the link between TEM and CBTA on NOK's own form: the card sorts errors by the same competencies that CBTA uses. Note the card puts Workload Management under Perceptual and Situational Awareness under CRM.</p>
+        <p>The one-line descriptions of each error type are plain-language examples written for this briefing (<b>DERIVED</b>); the card lists only the group names and competencies.</p>
+        <p>Ask: think of an error you made recently. Which group was it? Which competency would you practise?</p>
+      </div>
+    </section>
+
+    <!-- 7 BOEING TEM TOOLKIT -->
+    <section class="slide s6b" data-stage="3" data-comp="PSD*,SAW,COM,LTW">
+      <p class="eyebrow">Stage 3 · Boeing concepts</p>
+      <h1>Boeing's TEM toolkit</h1>
+      <div class="tk4">
+        <div class="panel tool rv h" data-step="1" data-comp="WLM*,PSD*,FPM,FPA,COM">
+          <div class="ac">A · N · C</div><h3>Aviate, Navigate, Communicate</h3>
+          <p>The flight deck priorities, plus managing systems. They are the foundation of TEM.</p>
+          <p class="wh">Use: whenever workload rises.</p>
+          <div class="rf">FCTM B737 NG · Ch.1 · p.1.3</div>
+        </div>
+        <div class="panel tool rv h" data-step="2" data-comp="SAW*,COM*,LTW">
+          <div class="ac">TEM CARD</div><h3>Brief and debrief tool</h3>
+          <p>Guides the crew in evaluating risk. Boeing supports its use in flight operations and in training.</p>
+          <p class="wh">Use: before the session, and again at the debrief.</p>
+          <div class="rf">FCTM B737 NG · Ch.1 · p.1.3</div>
+        </div>
+        <div class="panel tool rv h" data-step="3" data-comp="PSD*,WLM,SAW">
+          <div class="ac">FLY·FOCUS·ACT</div><h3>Startle and surprise</h3>
+          <p>Fly the airplane. Stay composed and observe. Then identify and manage the event.</p>
+          <p class="wh">Use: the moment something unexpected happens.</p>
+          <div class="rf">FCTM B737 NG · Ch.1 · p.1.3</div>
+        </div>
+        <div class="panel tool rv h" data-step="4" data-comp="LTW*,COM*,SAW">
+          <div class="ac">A · R · T</div><h3>Ask, Recommend, Take control</h3>
+          <p>Escalating intervention when shared awareness is lost or the airplane state is unsafe.</p>
+          <p class="wh">Use: when monitoring shows a problem.</p>
+          <div class="rf">FCTM B737 NG · Ch.1 · p.1.7</div>
+        </div>
+      </div>
+      <div class="bo-rule rv h" data-step="5" data-comp="SAW*,FPA,PSD"><span class="bo-tag">DESIGN ASSUMPTION</span>Both pilots monitor the flight instruments and mode annunciations, anticipate what comes next, and think critically when indications are not as expected.</div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>These four concepts are all in the Boeing 737 NG FCTM, Chapter 1 General Information, and match the threat and error language on the previous slide. A-N-C, TEM card and Fly-Focus-Act are on p.1.3 (Flight Deck Pilot Responsibilities); ART is on p.1.7 (Intervention). <b>CONFIRMED</b> against MN3-LAD-0031 Rev 25 (page footer dated 27 Feb 2026).</p>
+        <p>The FCTM says Boeing supports TEM cards in operations and training but does not give a card layout. NOK has its own TEM Card, form FM4-LAD-1448 (see the TEM card slides). NOK SOP Chapter 18 (Preparation for Approach Briefing) does list TEM as a briefing item.</p>
+        <p>The design-assumption line paraphrases the FCTM list of what the flight deck design assumes the pilot will do (p.1.3). Link it to SAW: monitor, anticipate, cross-check.</p>
+        <p>Many airlines adapt intervention policy (the FCTM says so). Check the NOK policy before telling pilots ART is the company standard. <b>VERIFY</b>.</p>
+      </div>
+    </section>
+
+    <!-- N3 TEM CARD AT A GLANCE -->
+    <section class="slide sn3" data-stage="3" data-comp="SAW*,COM,LTW">
+      <p class="eyebrow">Stage 3 · NOK TEM Card · FM4-LAD-1448</p>
+      <h1>Your TEM card at a glance</h1>
+      <div class="card">
+        <div>
+          <div class="rv h" data-step="1" data-comp="SAW*,KNO">
+            <p class="ch">THREATS AND MITIGATION</p>
+            <div class="tiles4">
+              <div class="panel tile"><div class="tn">AIRPORT / RUNWAY</div><div class="ti">Runway condition, hotspots, NOTAMs</div></div>
+              <div class="panel tile"><div class="tn">AIR TRAFFIC CONTROL</div><div class="ti">Runway changes, ATC errors, similar call signs</div></div>
+              <div class="panel tile"><div class="tn">AIRCRAFT</div><div class="ti">MELs, logbook, automation performance</div></div>
+              <div class="panel tile"><div class="tn">ADVERSE WEATHER</div><div class="ti">Visibility, windshear, thunderstorms</div></div>
+              <div class="panel tile"><div class="tn">ENVIRONMENT</div><div class="ti">Terrain, traffic</div></div>
+              <div class="panel tile"><div class="tn">OPERATIONAL</div><div class="ti">Time pressure, missed approach, non-normal</div></div>
+              <div class="panel tile"><div class="tn">CREW / CABIN</div><div class="ti">Recency, route familiarity, distractions</div></div>
+              <div class="panel tile"><div class="tn">PHYSIOLOGY</div><div class="ti">Fatigue, stress, hydration</div></div>
+            </div>
+          </div>
+          <div class="rv h" data-step="2" data-comp="PRO*,FPA*,FPM*,KNO*,PSD*,WLM*,LTW*,COM*,SAW*" style="margin-top:14px">
+            <p class="ch">ERROR AND MITIGATION</p>
+            <div class="tiles4">
+              <div class="panel tile er2"><div class="tn">SKILL-BASED</div><div class="tc">PRO · FPA · FPM</div></div>
+              <div class="panel tile er2"><div class="tn">DECISION</div><div class="tc">KNO · PSD</div></div>
+              <div class="panel tile er2"><div class="tn">PERCEPTUAL</div><div class="tc">WLM</div></div>
+              <div class="panel tile er2"><div class="tn">CRM</div><div class="tc">LTW · COM · SAW</div></div>
+            </div>
+          </div>
+          <div class="rule2 rv h" data-step="6" data-comp="SAW*,PSD">Each threat shall have mitigation. This is printed on the card.</div>
+        </div>
+        <div class="cside">
+          <div class="panel rv h" data-step="3" data-comp="SAW*,COM,LTW,PRO"><div class="st">TAKEOFF BRIEFING</div><p>Threats for PM and PF with a basic mitigation plan: taxi path, route, return to the airport, takeoff performance, engine failure plan.</p></div>
+          <div class="panel rv h" data-step="4" data-comp="SAW*,COM,LTW,FPA"><div class="st">APPROACH BRIEFING</div><p>Threats with a basic plan: weather, FMC, flaps and VREF, automation, minimums, landing distance, missed approach.</p></div>
+          <div class="panel rv h" data-step="5" data-comp="KNO*,SAW,LTW,COM"><div class="st">DEBRIEFING</div><p>Were safety margins compromised? Were standards compromised? Any unresolved questions? Where could we perform higher?</p></div>
+        </div>
+      </div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>This is a map of the NOK TEM Card, form FM4-LAD-1448 Issue 01 Rev 00 (effective 21 Jul 2025), listed in HB4-LAD-0013. The card is marked "For Training Purposes Only". Section names, categories, example items and the four debrief questions are taken from the card; the examples are shortened for the slide. <b>CONFIRMED</b>. This is a schematic, not a copy of the form: show the real card alongside it.</p>
+        <p>Walk the card in the order it is used: threats, errors, takeoff brief, approach brief, debrief. The competencies printed beside each error group are the same ones used in CBTA, which is how the card and CBTA meet.</p>
+        <p>Boeing also supports TEM cards in operations and in training (FCTM p.1.3) but gives no layout, so this card is NOK's own design. NOK SOP Chapter 18 lists TEM as an approach-briefing item.</p>
+        <p>Whether the card is used outside training, and by whom, is <b>VERIFY</b> with Training Standards.</p>
+      </div>
+    </section>
+
+    <!-- N4 HOW THE CARD HELPS -->
+    <section class="slide sn4" data-stage="3" data-comp="SAW*,COM,LTW">
+      <p class="eyebrow">Stage 3 · Why use the card</p>
+      <h1>How the TEM card helps you</h1>
+      <div class="flow3">
+        <div class="panel rv h" data-step="1" data-comp="SAW*,COM*,LTW,PRO">
+          <div class="k">BEFORE</div><h3>Brief with the card</h3>
+          <p class="l"><b>CARD</b> Takeoff and approach briefing: threats for PM and PF, each with a mitigation.</p>
+          <p class="y"><b>FOR YOU</b> You decide what you will do about a threat before you are busy.</p>
+        </div>
+        <div class="ar rv" data-step="2">→</div>
+        <div class="panel rv h" data-step="2" data-comp="SAW*,WLM,PRO">
+          <div class="k">DURING</div><h3>Fly with the plan</h3>
+          <p class="l"><b>CARD</b> The mitigations you both agreed.</p>
+          <p class="y"><b>FOR YOU</b> You know what to look for, so you trap an error earlier.</p>
+        </div>
+        <div class="ar rv" data-step="3">→</div>
+        <div class="panel rv h" data-step="3" data-comp="KNO*,SAW,LTW,COM">
+          <div class="k">AFTER</div><h3>Debrief with the card</h3>
+          <p class="l"><b>CARD</b> Four debrief questions: margins, standards, open questions, improvement.</p>
+          <p class="y"><b>FOR YOU</b> The flight becomes learning, in words both pilots share.</p>
+        </div>
+      </div>
+      <p class="ch rv h" data-step="4" style="margin:22px 0 0">WHAT IT DOES FOR YOU · DERIVED</p>
+      <div class="bens rv h" data-step="4" data-comp="SAW*,COM*,LTW*,KNO">
+        <div class="ben">See threats early</div><div class="ben">Every threat gets a plan</div><div class="ben">Both pilots, one picture</div><div class="ben">Shared words for errors</div>
+      </div>
+      <div class="rule2 rv h" data-step="5" data-comp="KNO*,SAW,PSD">Plan before trouble. Common language during. Learning after.</div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>The CARD lines come from FM4-LAD-1448: threats for PM and PF with mitigation, takeoff and approach briefing sections, and the four debrief questions. The OM-A says to identify and discuss threats early, before and during the flight, to prevent them becoming errors (p.8-276). <b>CONFIRMED</b>.</p>
+        <p>The FOR YOU lines and the four benefits are the training interpretation for this briefing (<b>DERIVED</b>); they are not quoted from a manual. Ask the pilot which of the four they find hardest to do without the card.</p>
+        <p>Link to CBTA: the card's error groups use the competency names, so a debrief on the card is already a competency conversation.</p>
+      </div>
+    </section>
+
+    <!-- N5 ONE EVENT TWO LENSES -->
+    <section class="slide sn5" data-stage="3" data-comp="SAW*,PSD,KNO">
+      <p class="eyebrow">Stage 3 · TEM and CBTA together</p>
+      <h1>One event, two lenses</h1>
+      <div class="lens">
+        <div class="panel rv h" data-step="1" data-comp="SAW*,COM">
+          <span class="tm">TEM · THREAT</span><div class="ev">Late runway change and a tailwind.</div>
+          <div class="cb"><div class="cl">CBTA</div><div class="mcs"><span class="mc p">SAW</span><span class="mc">COM</span></div></div>
+        </div>
+        <div class="ar rv" data-step="2">→</div>
+        <div class="panel rv h" data-step="2" data-comp="COM*,LTW*,SAW*">
+          <span class="tm">TEM · ERROR</span><div class="ev">The new plan is not briefed. Configuration is late.</div>
+          <div class="cb"><div class="cl">CBTA</div><div class="mcs"><span class="mc p">COM</span><span class="mc p">LTW</span><span class="mc">SAW</span></div></div>
+        </div>
+        <div class="ar rv" data-step="3">→</div>
+        <div class="panel rv h" data-step="3" data-comp="FPA*,FPM*,WLM*">
+          <span class="tm">TEM · UAS</span><div class="ev">High and fast. The approach is unstable.</div>
+          <div class="cb"><div class="cl">CBTA</div><div class="mcs"><span class="mc p">FPA</span><span class="mc p">FPM</span><span class="mc">WLM</span></div></div>
+        </div>
+        <div class="ar rv" data-step="4">→</div>
+        <div class="panel rv h" data-step="4" data-comp="PSD*,PRO*,COM,FPA,FPM">
+          <span class="tm">TEM · RECOVERY</span><div class="ev">Go-around called and flown.</div>
+          <div class="cb"><div class="cl">CBTA</div><div class="mcs"><span class="mc p">PSD</span><span class="mc p">PRO</span><span class="mc">COM</span><span class="mc">FPA</span></div></div>
+        </div>
+        <div class="ar rv" data-step="5">→</div>
+        <div class="panel rv h" data-step="5" data-comp="KNO*,SAW,LTW">
+          <span class="tm">TEM · LEARNING</span><div class="ev">Debrief with the TEM card.</div>
+          <div class="cb"><div class="cl">CBTA</div><div class="mcs"><span class="mc p">KNO</span><span class="mc">SAW</span><span class="mc">LTW</span></div></div>
+        </div>
+      </div>
+      <p class="hint rv h" data-step="5" style="font-size:22px;margin-top:10px">Illustrative event, made up to show the idea. Top label is the TEM word, bottom chips are the competencies in play.</p>
+      <div class="hw rv h" data-step="6" data-comp="KNO*,SAW,PSD">
+        <span class="lb">NOK FTM<br>§3.1.10.4</span>
+        <span class="dm">HOW MANY OBs</span><span class="op">+</span><span class="dm">HOW OFTEN</span><span class="op">+</span><span class="dm">OUTCOME of TEM</span><span class="op">=</span><span class="res">HOW WELL</span>
+      </div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>Same event, two ways to describe it. The TEM word says what is happening to the crew (threat, error, undesired state, recovery). The competencies say which behaviours the crew is using or missing. The event is illustrative and not from NOK data.</p>
+        <p>Bottom strip: the NOK Flight Training Manual (MN3-LAD-0032 Issue 08 Rev 00, §3.1.10.4, p.3-16) says the competency assessment (HOW WELL) combines how many observable behaviours were demonstrated, how often, and the outcome of the threat and error management relating specifically to that competency. <b>CONFIRMED</b>. So TEM is built into how competencies are judged.</p>
+        <p>§3.1.10.5 (p.3-18) covers the case where the TEM outcome is not relevant, for example a session for psychomotor practice with the trainer handling the threats and errors. Then only the OBs are assessed. Observations that are not relevant are recorded as N/O (not observable), §3.1.10.3.</p>
+        <p><b>Status check:</b> FTM §3.1.10.1 says this Competency Based Assessment method applies when TCAR PEL Part FCL enters into force; §3.1.11 is the task-based proficiency check standard, and §3.1.10.7 gives one overall pass or fail for a lesson. Confirm with Training Standards where each applies today before you tell pilots how their session is graded. <b>VERIFY</b>.</p>
+      </div>
+    </section>
+
+    <!-- 8 THE LOOP -->
+    <section class="slide s7" data-stage="3" data-comp="KNO*,SAW,PSD">
+      <p class="eyebrow">Stage 3 · Risk management feeding the training</p>
+      <h1>The whole system is one loop</h1>
+      <div class="loop">
+        <div class="panel node rv h" style="grid-column:1;grid-row:1" data-step="1" data-comp="KNO*">
+          <div class="no">1 · EVIDENCE</div><div class="nt">Operational data</div>
+          <div class="nd2">Flight data (FDAP), safety and hazard reports, line observation, training results.</div>
+        </div>
+        <div class="lp-ar rv" style="grid-column:2;grid-row:1" data-step="2">→</div>
+        <div class="panel node rv h" style="grid-column:3;grid-row:1" data-step="2" data-comp="KNO*,SAW">
+          <div class="no">2 · RISK</div><div class="nt">Safety risk management</div>
+          <div class="nd2">Identify the hazard, rate it on the risk matrix, decide how to reduce it. FDAP events get the same process.</div>
+        </div>
+        <div class="lp-ar rv" style="grid-column:4;grid-row:1" data-step="3">→</div>
+        <div class="panel node rv h" style="grid-column:5;grid-row:1" data-step="3" data-comp="KNO*,PRO">
+          <div class="no">3 · DESIGN</div><div class="nt">Training needs</div>
+          <div class="nd2">Training can be a mitigation. Choose the threats and scenarios for the next cycle.</div>
+        </div>
+        <div class="lp-ar rv" style="grid-column:5;grid-row:2" data-step="4">↓</div>
+        <div class="panel node here rv h" style="grid-column:5;grid-row:3" data-step="4" data-comp="SAW*,PSD*,WLM,COM">
+          <span class="you">YOU ARE HERE</span>
+          <div class="no">4 · SIMULATOR</div><div class="nt">Your session</div>
+          <div class="nd2">A scenario with threats. Errors may happen. TEM in action.</div>
+        </div>
+        <div class="lp-ar rv" style="grid-column:4;grid-row:3" data-step="5">←</div>
+        <div class="panel node rv h" style="grid-column:3;grid-row:3" data-step="5" data-comp="KNO*,FPM*,FPA*,PRO*,WLM*,SAW*,PSD*,COM*,LTW*">
+          <div class="no">5 · ASSESS</div><div class="nt">Competency assessment</div>
+          <div class="nd2">Instructor grades observable behaviours across the nine competencies, then debriefs.</div>
+        </div>
+        <div class="lp-ar rv" style="grid-column:2;grid-row:3" data-step="6">←</div>
+        <div class="panel node rv h" style="grid-column:1;grid-row:3" data-step="6" data-comp="KNO*,SAW">
+          <div class="no">6 · FEEDBACK</div><div class="nt">Training data goes back</div>
+          <div class="nd2">Grade trends and TEM observations return to the data. Review until the risk is acceptable.</div>
+        </div>
+        <div class="lp-ar rv" style="grid-column:1;grid-row:2" data-step="6">↑</div>
+        <div class="lp-mid rv" data-step="6">One closed loop · repeats every cycle</div>
+      </div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>Walk the loop clockwise. 1: evidence from the operation. 2: risk management turns evidence into priorities. 3: those priorities decide what is trained. 4: the pilot meets them in the simulator. 5: the instructor assesses competencies. 6: the results go back into the data, so the company can see whether the training reduced the risk.</p>
+        <p>This is NOK's own process, from the Safety Management Manual (MN4-SSQ-0002 Issue 10 Rev 02). Hazards and risks are rated with the Risk Matrix Index in Ch.6 §6.5. For every FDAP event or trend, §7.10.1 (p.7-23) requires the FDAP Committee to apply the same risk assessment, find contributing factors, and where the risk is unacceptable define mitigation that can be operational, training, technical or procedural. Each action has a responsible department and date in the FDAP Mitigation Tracking Log, and effectiveness is reviewed until the risk is acceptable or escalated. <b>CONFIRMED</b> from the manual.</p>
+        <p>The malfunction groups in HB3-LAD-0154 §1.2.4 are where scenario choice is set today. The manual describes training as a possible mitigation, but how grade data from the simulator returns into the safety data (step 6) is not described in what I read. Confirm with Training Standards and Safety before telling pilots that step is closed in practice. <b>VERIFY</b>.</p>
+        <p>Say clearly: what the pilot does in step 4 is the only part of this loop the pilot controls, and it is the part that creates the data for step 6.</p>
+      </div>
+    </section>
+
+    <!-- 8 HOW THEY CONNECT -->
+    <section class="slide s8" data-stage="3" data-comp="KNO*,SAW,PSD">
+      <div class="left">
+        <p class="eyebrow">Stage 3 · How it all relates</p>
+        <h1>Three tools, one job</h1>
+        <div class="layers">
+          <div class="panel layer rv h" data-step="1" data-comp="KNO*"><div class="tg">Risk<br>mgmt</div><div><div class="ln">Picks what to train</div><div class="ld">Which threats matter most, from the data.</div></div></div>
+          <div class="panel layer rv h" data-step="2" data-comp="SAW*,KNO"><div class="tg">TEM</div><div><div class="ln">Describes what happens</div><div class="ld">Threat, error, undesired state, how it was managed.</div></div></div>
+          <div class="panel layer rv h" data-step="3" data-comp="KNO*,FPM*,FPA*,PRO*,WLM*,SAW*,PSD*,COM*,LTW*"><div class="tg">CBTA</div><div><div class="ln">Grades how it was handled</div><div class="ld">Nine competencies, from observable behaviours.</div></div></div>
+        </div>
+        <div class="rule rv h" data-step="4" data-comp="KNO*,SAW,PSD">Risk management picks it. TEM describes it. Competencies grade it.</div>
+      </div>
+      <div class="right">
+        <p class="ex-h">Worked example · illustrative, not NOK data</p>
+        <div class="ex-l">
+          <div class="exs rv h" data-step="5" data-comp="KNO*"><span class="k">DATA</span><span>Reports show a rise in unstable approaches.</span></div>
+          <div class="exs rv h" data-step="6" data-comp="KNO*,SAW"><span class="k">RISK</span><span>Rated high, so it goes into the next cycle's scenarios.</span></div>
+          <div class="exs rv h" data-step="7" data-comp="SAW*,KNO"><span class="k">THREAT</span><span>Scenario adds a late runway change and a tailwind.</span></div>
+          <div class="exs rv h" data-step="8" data-comp="SAW*,WLM"><span class="k">ERROR</span><span>Possible: too high and fast, late configuration.</span></div>
+          <div class="exs rv h" data-step="9" data-comp="SAW*,PSD*,PRO*,COM*"><span class="k">GRADE</span><span><b>SAW</b> sees it, <b>PSD</b> decides on a go-around, <b>PRO</b> flies the procedure, <b>COM</b> calls it.</span></div>
+          <div class="exs rv h" data-step="10" data-comp="KNO*,SAW"><span class="k">LOOP</span><span>Results return to the data. Did the unstable approaches fall?</span></div>
+        </div>
+      </div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>Left: the three tools do different jobs and should not be confused. Risk management is about the organisation deciding what to train. TEM is the shared language for what happens in the scenario. CBTA is how the crew's handling is assessed.</p>
+        <p>Right: a worked example. It is made up to show the chain and is not a finding from NOK data. Do not present it as a real trend.</p>
+        <p>Optional question: if the pilot goes around correctly, which competencies did you see? Let them answer before you reveal the GRADE line.</p>
+      </div>
+    </section>
+
+    <!-- 9 REFERENCES -->
+    <section class="slide s9" data-stage="3" data-comp="KNO*,PRO">
+      <p class="eyebrow">Stage 3 · References</p>
+      <h1>Where it is written</h1>
+      <div class="cols3">
+        <section class="col rv h" data-step="1">
+          <p class="tag">Company</p>
+          <ul>
+            <li><b>FM4-LAD-1448</b> TEM Card<span class="d">Issue 01 Rev 00, listed in HB4-LAD-0013</span></li>
+            <li><b>OM-A</b> Ch.8, Issue 08<span class="d">TEM briefings: Avoid, Trap, Mitigate, p.8-274 and 8-276</span></li>
+            <li><b>HB3-LAD-0154</b>, Issue 02 Rev 04<span class="d">Recurrent training: cycle §1.2, malfunction groups §1.2.4</span></li>
+            
+            
+          </ul>
+        </section>
+        <section class="col rv h" data-step="2">
+          <p class="tag">Safety, regulation, ICAO</p>
+          <ul>
+            <li><b>SMM MN4-SSQ-0002</b>, Issue 10 Rev 02<span class="d">§6.5 risk matrix; §7.10.1 FDAP risk analysis and mitigation, p.7-23</span></li>
+            <li><b>FTM MN3-LAD-0032</b>, Issue 08 Rev 00<span class="d">§3.1.10 Competency Based Assessment, p.3-13 to 3-18; §3.2.1 PPC content</span></li>
+            <li><b>ORO.FC.231</b> Evidence-based training<span class="d">EASA basis for EBT; check CAAT equivalent <span class="v">VERIFY</span></span></li>
+            <li><b>ICAO Doc 9995 · 9868 · 9803 · 9859</b><span class="d">EBT manual, PANS-TRG, LOSA (TEM model), Safety Management Manual <span class="v">VERIFY EDITIONS</span></span></li>
+          </ul>
+        </section>
+        <section class="col rv h" data-step="3">
+          <p class="tag">Boeing</p>
+          <ul>
+            <li><b>FCOM B737-800</b><span class="d">Limitations and normal procedures the PRO behaviours refer to</span></li>
+            <li><b>FCTM B737 NG</b>, MN3-LAD-0031 Rev 25<span class="d">Ch.1: TEM, A-N-C, Fly-Focus-Act p.1.3 · CRM p.1.6 · ART p.1.7</span></li>
+            <li><b>QRH MN1-FLO-0023</b>, Rev 23<span class="d">Non-Normal Checklists and Maneuvers: where scenario events come from</span></li>
+          </ul>
+        </section>
+      </div>
+      <p class="fn">VERIFY marks items taken from general knowledge or project notes. Confirm against the current manual revision before the session.</p>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>Show one column at a time. The FCTM pages (Ch.1, p.1.3, 1.6, 1.7), SMM sections (§6.5, §7.10.1), FTM §3.1.10, OM-A Ch.8 TEM briefings, the TEM Card FM4-LAD-1448 and SOP Chapter 18 were read directly in the current manuals on the instructor's computer. The nine competencies and their observable behaviours are listed in NOK FTM §3.1.10.2; they come from the ICAO and industry framework, not a Boeing manual.</p>
+        <p>Items still tagged VERIFY: the ICAO document editions, the CAAT equivalent of ORO.FC.231, and which assessment method applies to which session today (FTM §3.1.10.1).</p>
+      </div>
+    </section>
+
+    <!-- 10 SIMULATOR -->
+    <section class="slide s10" data-stage="4" data-comp="SAW*,PSD*,COM,LTW">
+      <p class="eyebrow">Stage 4 · How to perform in the simulator</p>
+      <h1>Your part in the loop</h1>
+      <div class="phases">
+        <div class="panel phase rv h" data-step="1" data-comp="SAW*,COM*,LTW,PRO">
+          <div class="ph">Before</div><h3>Name the threats</h3>
+          <ul><li>Brief what could go wrong today</li><li>Brief the threats on the TEM card</li><li>Agree who calls what</li></ul>
+        </div>
+        <div class="panel phase rv h" data-step="2" data-comp="SAW*,WLM*,FPM,FPA">
+          <div class="ph">During</div><h3>Watch for both</h3>
+          <ul><li>Look for new threats</li><li>Check your own actions</li><li>Monitor the other pilot</li></ul>
+        </div>
+        <div class="panel phase rv h" data-step="3" data-comp="PSD*,COM*,LTW,FPM,FPA">
+          <div class="ph">Error</div><h3>Say it, fix it</h3>
+          <ul><li>Fly, Focus, Act when startled</li><li>Aviate, Navigate, Communicate</li><li>Say it, agree the plan, then act</li></ul>
+        </div>
+        <div class="panel phase rv h" data-step="4" data-comp="KNO*,SAW,LTW,COM">
+          <div class="ph">After</div><h3>Debrief</h3>
+          <ul><li>Go back over the TEM card</li><li>When did we notice the error?</li><li>What worked, what next time?</li></ul>
+        </div>
+      </div>
+      <div class="says">
+        <div class="say rv h" data-step="5" data-comp="SAW*,COM*"><span>THREAT</span><b>"Tailwind and a runway change. I will brief a go-around."</b></div>
+        <div class="say rv h" data-step="5" data-comp="PSD*,COM*"><span>ERROR</span><b>"I set the wrong speed. Correcting it now."</b></div>
+        <div class="say rv h" data-step="5" data-comp="LTW*,COM*"><span>ASK (ART)</span><b>"We are above the profile. Do you want to go around?"</b></div>
+      </div>
+      <p class="pm rv h" data-step="5">Examples of speaking up, not SOP calls. ART steps up: Ask, Recommend, Take control. Maneuver and SOP standards on the grade slip still apply. <span class="v">VERIFY GRADING RULES</span></p>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>The Boeing tools from the previous slides sit in these moments: TEM card before and after, Fly-Focus-Act and Aviate-Navigate-Communicate when something goes wrong, ART when the other pilot needs to be challenged.</p>
+        <p>Four moments: before (brief the threats), during (scan for threats and errors, yours and the other pilot's), error (fly the aircraft first, then say it and fix it), after (debrief). Tell the pilots plainly: an error you catch and manage is good TEM; an error you hide or ignore is the one that costs you.</p>
+        <p>The example calls are plain-language illustrations of the behaviour (naming a threat, owning an error, challenging). They are not company standard callouts; use the SOP callouts where one exists.</p>
+        <p>Competency tags follow the phase on screen. Instrument scanning is assessed under SAW and WLM, not FPM.</p>
+      </div>
+    </section>
+
+    <!-- 11 SUMMARY -->
+    <section class="slide s11" data-stage="0" data-comp="KNO*,SAW,PSD">
+      <p class="eyebrow">Summary</p>
+      <h1>What to take away</h1>
+      <div class="stats">
+        <div class="panel stat"><div class="num">9</div><div class="cap">Competencies we assess</div></div>
+        <div class="panel stat"><div class="num">3</div><div class="cap">Threat, error, undesired aircraft state</div></div>
+        <div class="panel stat"><div class="num">6</div><div class="cap">Steps in the data-to-training loop</div></div>
+        <div class="panel stat"><div class="num t3">See it<br>Say it · Fix it</div><div class="cap">What you do in the session</div></div>
+      </div>
+      <p class="why rv h" data-step="1">Risk management picks the threats. TEM names what happens. The competencies grade how you handled it, and the result feeds the next cycle.</p>
+      <div class="remember rv h" data-step="2">Errors will happen. Catch them early, say them aloud.</div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>Close with the one sentence to remember, then move to the simulator. Invite one question from the pilot about how the session will be graded and answer it from the grade slip, not from memory.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="count" id="count"></div>
+      <div class="credit">© Capt. Supakit Punyangam · Do not copy or distribute without permission</div>
+      <div class="corner">
+        <svg class="wheel" id="wheel" viewBox="0 0 200 200" role="img" aria-label="Competency pyramid with communication and leadership arrows, assessed ones highlighted"></svg>
+        <div class="cgrid" id="cgrid" aria-label="Nine competencies grid, assessed ones highlighted"></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div id="controls" role="toolbar" aria-label="Presentation controls">
+  <button type="button" data-act="prev" aria-label="Previous">← Prev</button>
+  <button type="button" data-act="next" aria-label="Next">Next →</button>
+  <button type="button" data-act="all" aria-pressed="false" title="Reveal everything on this slide (A)">Reveal all</button>
+  <button type="button" data-act="notes" aria-pressed="false" title="Instructor notes (N)">Notes</button>
+  <button type="button" data-act="theme" title="Light or dark (T)">Theme</button>
+  <button type="button" data-act="full" id="fullBtn" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<aside id="notes" hidden aria-label="Instructor notes"></aside>
+
+<script>
+(function () {
+  var COMPS = [
+    ['KNO', 'Application of Knowledge'], ['FPM', 'Aeroplane Flight Path Management, Manual Control'], ['FPA', 'Aeroplane Flight Path Management, Automation'],
+    ['PRO', 'Application of Procedures and Compliance with Regulations'], ['WLM', 'Workload Management'], ['SAW', 'Situation Awareness and Management of Information'],
+    ['PSD', 'Problem Solving and Decision Making'], ['COM', 'Communication'], ['LTW', 'Leadership and Teamwork']
+  ];
+  var NS = 'http://www.w3.org/2000/svg';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function mk(tag, attrs, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  var stage = $('#stage'), vp = $('#viewport');
+  var slides = $$('.slide');
+  var si = 0, st = 0, all = false;
+
+  function fit() {
+    var s = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+    stage.style.setProperty('--s', s > 0 ? s : 1);
+  }
+
+  function buildGrid(el) {
+    el.innerHTML = COMPS.map(function (c) {
+      return '<div class="cell" data-c="' + c[0] + '" title="' + c[1] + '"><span class="c">' + c[0] + '</span><span class="n">' + c[1] + '</span></div>';
+    }).join('');
+  }
+  function paintGrid(el, spec) {
+    var m = {};
+    (spec || '').split(',').forEach(function (x) {
+      if (!x) return;
+      m[x.replace('*', '')] = x.indexOf('*') > -1 ? 'p' : 's';
+    });
+    $$('.cell, .seg', el).forEach(function (c) {
+      c.classList.remove('p', 's');
+      var k = m[c.dataset.c];
+      if (k) c.classList.add(k);
+    });
+  }
+  function buildWheel(el) {
+    var out = '', order = ['PSD', 'SAW', 'WLM', 'PRO', 'FPA', 'FPM', 'KNO'];
+    var names = {}; COMPS.forEach(function (c) { names[c[0]] = c[1]; });
+    var top = 38, bot = 150, h = (bot - top) / order.length;
+    function wAt(y) { return 46 + 74 * (y - top) / (bot - top); }
+    order.forEach(function (code, i) {
+      var y0 = top + i * h, y1 = y0 + h, w0 = wAt(y0) / 2, w1 = wAt(y1) / 2;
+      var pts = [(100 - w0), y0, (100 + w0), y0, (100 + w1), y1, (100 - w1), y1].map(function (n) { return n.toFixed(1); });
+      var poly = pts[0] + ',' + pts[1] + ' ' + pts[2] + ',' + pts[3] + ' ' + pts[4] + ',' + pts[5] + ' ' + pts[6] + ',' + pts[7];
+      out += '<g class="seg" data-c="' + code + '"><title>' + names[code] + '</title><polygon class="sh" points="' + poly + '"/><text x="100" y="' + ((y0 + y1) / 2 + 4.2).toFixed(1) + '">' + code + '</text></g>';
+    });
+    var R = 92, C = 100;
+    function pt(d) { var a = d * Math.PI / 180; return [C + R * Math.sin(a), C - R * Math.cos(a)]; }
+    function arrow(code, d0, d1, ty) {
+      var a = pt(d0), b = pt(d1), r = d1 * Math.PI / 180;
+      var tx = Math.cos(r), tyv = Math.sin(r), nx = -tyv, ny = tx;
+      var tip = [b[0] + tx * 18, b[1] + tyv * 18], l = [b[0] + nx * 13, b[1] + ny * 13], rr = [b[0] - nx * 13, b[1] - ny * 13];
+      return '<g class="seg" data-c="' + code + '"><title>' + names[code] + '</title>' +
+        '<path class="ar" d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '"/>' +
+        '<polygon class="ah" points="' + tip[0].toFixed(1) + ',' + tip[1].toFixed(1) + ' ' + l[0].toFixed(1) + ',' + l[1].toFixed(1) + ' ' + rr[0].toFixed(1) + ',' + rr[1].toFixed(1) + '"/>' +
+        '<text class="at" x="100" y="' + ty + '">' + code + '</text></g>';
+    }
+    out += arrow('COM', -60, 56, 12.6);
+    out += arrow('LTW', 120, 236, 196.4);
+    el.innerHTML = out;
+  }
+  function maxStep(sl) {
+    var m = 0;
+    $$('[data-step]', sl).forEach(function (e) { m = Math.max(m, +e.dataset.step); });
+    return m;
+  }
+
+  /* slide 4: illustrative radar */
+  (function () {
+    var svg = $('#radar'), cx = 125, cy = 128, R = 84;
+    var vals = [0.8, 0.6, 0.55, 0.85, 0.6, 0.75, 0.6, 0.8, 0.7];
+    function xy(i, r) { var a = (i / 9) * 2 * Math.PI; return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; }
+    [0.5, 1].forEach(function (f) {
+      var p = []; for (var i = 0; i < 9; i++) { var q = xy(i, R * f); p.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); }
+      svg.appendChild(mk('polygon', { 'class': 'rd-ring', points: p.join(' ') }));
+    });
+    for (var i = 0; i < 9; i++) {
+      var q = xy(i, R);
+      svg.appendChild(mk('line', { 'class': 'rd-ax', x1: cx, y1: cy, x2: q[0].toFixed(1), y2: q[1].toFixed(1) }));
+    }
+    var pv = []; for (var j = 0; j < 9; j++) { var v = xy(j, R * vals[j]); pv.push(v[0].toFixed(1) + ',' + v[1].toFixed(1)); }
+    svg.appendChild(mk('polygon', { 'class': 'rd-val', points: pv.join(' ') }));
+    for (var k = 0; k < 9; k++) {
+      var t = xy(k, R + 17);
+      svg.appendChild(mk('text', { 'class': 'rd-t', x: t[0].toFixed(1), y: (t[1] + 5).toFixed(1) }, COMPS[k][0]));
+    }
+  })();
+
+  /* competency picture */
+  (function () {
+    var svg = $('#compSvg');
+    var bands = [
+      ['PSD', 'Problem Solving and Decision Making', 'Finds the problem, chooses a course, acts', 7],
+      ['SAW', 'Situation Awareness', 'Knows what is happening now and what comes next', 6],
+      ['WLM', 'Workload Management', 'Prioritises tasks and keeps spare capacity', 5],
+      ['PRO', 'Application of Procedures', 'Applies the right procedure, correctly', 4],
+      ['FPA', 'Flight Path Management - Automation', 'Controls the flight path with automation', 3],
+      ['FPM', 'Flight Path Management - Manual', 'Controls the flight path by hand', 2],
+      ['KNO', 'Application of Knowledge', 'Knows the aircraft, rules and environment, and uses them', 1]
+    ];
+    var ops = [0.3, 0.4, 0.5, 0.62, 0.8, 0.9, 1];
+    bands.forEach(function (b, i) {
+      var y = i * 84, light = i < 4, w = 700 + i * 16.7, x0 = 400 - w / 2;
+      var g = mk('g', { 'class': 'rv h', 'data-step': b[3], 'data-comp': b[0] + '*' });
+      g.appendChild(mk('rect', { x: x0, y: y, width: w, height: 78, rx: 4, fill: 'var(--band)', 'fill-opacity': ops[i] }));
+      g.appendChild(mk('rect', { 'class': 'cb-c', x: x0 + 12, y: y + 14, width: 88, height: 50, rx: 4 }));
+      g.appendChild(mk('text', { 'class': 'cb-ct', x: x0 + 56, y: y + 48 }, b[0]));
+      g.appendChild(mk('text', { 'class': 'cb-n', x: x0 + 118, y: y + 36, fill: light ? 'var(--fg)' : '#fff' }, b[1]));
+      g.appendChild(mk('text', { 'class': 'cb-d', x: x0 + 118, y: y + 62, fill: light ? 'var(--muted)' : 'rgba(255,255,255,0.88)' }, b[2]));
+      svg.appendChild(g);
+    });
+    var cx = 990, cy = 295, r = 150;
+    function P(deg, rr) { var a = deg * Math.PI / 180; return [cx + (rr || r) * Math.cos(a), cy + (rr || r) * Math.sin(a)]; }
+    function arc(d0, d1, sweep, rr) { var a = P(d0, rr), b = P(d1, rr); return 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' A' + (rr || r) + ' ' + (rr || r) + ' 0 0 ' + sweep + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1); }
+    function head(deg, color) {
+      var q = P(deg), a = deg * Math.PI / 180, tx = -Math.sin(a), ty = Math.cos(a), nx = -ty, ny = tx;
+      var tip = [q[0] + tx * 36, q[1] + ty * 36], l = [q[0] + nx * 30, q[1] + ny * 30], rr2 = [q[0] - nx * 30, q[1] - ny * 30];
+      return mk('polygon', { points: tip.map(function (n) { return n.toFixed(1); }).join(',') + ' ' + l.map(function (n) { return n.toFixed(1); }).join(',') + ' ' + rr2.map(function (n) { return n.toFixed(1); }).join(','), fill: color });
+    }
+    var com = mk('g', { 'class': 'rv', 'data-step': 8, 'data-comp': 'COM*' });
+    com.appendChild(mk('path', { d: arc(200, 334, 1), fill: 'none', stroke: 'var(--com)', 'stroke-width': 40 }));
+    com.appendChild(head(334, 'var(--com)'));
+    com.appendChild(mk('path', { id: 'tpCom', d: arc(200, 334, 1), fill: 'none' }));
+    var t1 = mk('text', { 'class': 'arc-t' }); var tp1 = mk('textPath', { href: '#tpCom', startOffset: '50%', 'text-anchor': 'middle' }, 'COMMUNICATION');
+    t1.appendChild(tp1); com.appendChild(t1); svg.appendChild(com);
+    var ltw = mk('g', { 'class': 'rv', 'data-step': 9, 'data-comp': 'LTW*' });
+    ltw.appendChild(mk('path', { d: arc(20, 154, 1), fill: 'none', stroke: 'var(--weight)', 'stroke-width': 40 }));
+    ltw.appendChild(head(154, 'var(--weight)'));
+    ltw.appendChild(mk('path', { id: 'tpLtw', d: arc(166, 14, 0), fill: 'none' }));
+    var t2 = mk('text', { 'class': 'arc-t' }); var tp2 = mk('textPath', { href: '#tpLtw', startOffset: '50%', 'text-anchor': 'middle' }, 'LEADERSHIP AND TEAMWORK');
+    t2.appendChild(tp2); ltw.appendChild(t2); svg.appendChild(ltw);
+    var ic = mk('g', { opacity: 0.7 });
+    [[958, 'var(--fg)'], [1022, 'var(--fg)']].forEach(function (h) {
+      ic.appendChild(mk('circle', { cx: h[0], cy: 268, r: 21, fill: 'none', stroke: h[1], 'stroke-width': 3 }));
+      ic.appendChild(mk('path', { d: 'M' + (h[0] - 32) + ' 330 Q' + (h[0] - 30) + ' 300 ' + h[0] + ' 298 Q' + (h[0] + 30) + ' 300 ' + (h[0] + 32) + ' 330', fill: 'none', stroke: h[1], 'stroke-width': 3 }));
+    });
+    svg.appendChild(ic);
+  })();
+
+  var cgrid = $('#cgrid'), notes = $('#notes');
+  var wheel = $('#wheel');
+  buildGrid(cgrid); buildWheel(wheel);
+
+  function render() {
+    var sl = slides[si], max = maxStep(sl), eff = all ? max : st;
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === si); });
+    $$('[data-step]', sl).forEach(function (e) {
+      var n = +e.dataset.step;
+      e.classList.toggle('on', n <= eff);
+      e.classList.toggle('cur', eff > 0 && n === eff);
+    });
+    var spec = sl.dataset.comp;
+    if (eff > 0) {
+      var cur = $$('[data-step]', sl).filter(function (e) { return +e.dataset.step === eff && e.dataset.comp; })[0];
+      if (cur) spec = cur.dataset.comp;
+    }
+    paintGrid(cgrid, spec);
+    paintGrid(wheel, spec);
+    $$('.stages li').forEach(function (li) { li.classList.toggle('on', li.dataset.s === sl.dataset.stage); });
+    var n = si + 1;
+    $('#count').innerHTML = '<b>' + (n < 10 ? '0' + n : n) + '</b> / ' + (slides.length < 10 ? '0' + slides.length : slides.length) + (max > 0 ? '  ·  ' + eff + '/' + max : '');
+    var nt = $('.notes', sl);
+    notes.innerHTML = nt ? nt.innerHTML : '';
+    $('[data-act="all"]').setAttribute('aria-pressed', String(all));
+  }
+  function next() {
+    var max = maxStep(slides[si]);
+    if (!all && st < max) { st++; }
+    else if (si < slides.length - 1) { si++; st = 0; }
+    render();
+  }
+  function prev() {
+    if (!all && st > 0) { st--; }
+    else if (si > 0) { si--; st = maxStep(slides[si]); }
+    render();
+  }
+
+  function effTheme() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  function toggleTheme() {
+    var nt = effTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nt);
+    try { localStorage.setItem('cbtaIntroTheme', nt); } catch (e) {}
+  }
+  function toggleNotes() {
+    notes.hidden = !notes.hidden;
+    $('[data-act="notes"]').setAttribute('aria-pressed', String(!notes.hidden));
+  }
+  function toggleFull() {
+    try {
+      if (document.fullscreenElement) { document.exitFullscreen(); }
+      else if (document.documentElement.requestFullscreen) {
+        var p = document.documentElement.requestFullscreen();
+        if (p && p.catch) p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+  if (!document.fullscreenEnabled) $('#fullBtn').hidden = true;
+
+  $('#controls').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var a = b.dataset.act;
+    if (a === 'next') next();
+    else if (a === 'prev') prev();
+    else if (a === 'all') { all = !all; render(); }
+    else if (a === 'notes') toggleNotes();
+    else if (a === 'theme') toggleTheme();
+    else if (a === 'full') toggleFull();
+    b.blur();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tg = e.target, tag = tg && tg.tagName;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (tag === 'INPUT') return;
+    if (tag === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') { e.preventDefault(); si = 0; st = 0; render(); }
+    else if (k === 'End') { e.preventDefault(); si = slides.length - 1; st = 0; render(); }
+    else if (k === 'n' || k === 'N') toggleNotes();
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === 't' || k === 'T') toggleTheme();
+    else if (k === 'a' || k === 'A') { all = !all; render(); }
+  });
+
+  var tx0 = null;
+  document.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx0 === null) return;
+    var dx = e.changedTouches[0].clientX - tx0; tx0 = null;
+    if (Math.abs(dx) > 60 && !e.target.closest('input,button,#notes')) { if (dx < 0) next(); else prev(); }
+  }, { passive: true });
+
+  var idleT;
+  function wake() {
+    document.body.classList.remove('idle');
+    clearTimeout(idleT);
+    idleT = setTimeout(function () { document.body.classList.add('idle'); }, 3000);
+  }
+  ['pointermove', 'pointerdown'].forEach(function (ev) { document.addEventListener(ev, wake); });
+
+  try {
+    var saved = localStorage.getItem('cbtaIntroTheme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  } catch (e) {}
+
+  window.addEventListener('resize', fit);
+  fit(); render(); wake();
+})();
+</script>
+</body>
+</html>

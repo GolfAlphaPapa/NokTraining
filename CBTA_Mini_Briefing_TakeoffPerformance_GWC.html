@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takeoff Performance and GWC Briefing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Capt. Supakit Punyangam">
+<meta name="version" content="2.0">
+<meta name="release-date" content="2026-11-15">
+<meta name="copyright" content="© Capt. Supakit Punyangam">
+<!-- © Capt. Supakit Punyangam. Takeoff Performance and GWC mini briefing. Do not copy or distribute without permission. -->
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0D1521; --panel:#152033; --panel2:#1D2C45; --line:#2E3F5C; --fg:#EDF1F7; --muted:#9BA9BD;
+  --accent:#FFC72C; --accent-ink:#13171F; --accent-text:#FFC72C; --accent-soft:rgba(255,199,44,0.16);
+  --lift:#6DB7FF; --weight:#FF8F66; --ok:#5ED39A; --bad:#FF6B6B;
+  --f-body:'B612',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --f-mono:'B612 Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --f-disp:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:#F2F5F9; --panel:#FFFFFF; --panel2:#E6ECF4; --line:#C5D0DF; --fg:#111B2B; --muted:#53617A;
+    --accent:#FFC72C; --accent-ink:#13171F; --accent-text:#7A5200; --accent-soft:rgba(255,199,44,0.35);
+    --lift:#0B5FC0; --weight:#BF3B0B; --ok:#0E7A4B; --bad:#B3261E; color-scheme:light;
+  }
+}
+:root[data-theme="light"] {
+  --bg:#F2F5F9; --panel:#FFFFFF; --panel2:#E6ECF4; --line:#C5D0DF; --fg:#111B2B; --muted:#53617A;
+  --accent:#FFC72C; --accent-ink:#13171F; --accent-text:#7A5200; --accent-soft:rgba(255,199,44,0.35);
+  --lift:#0B5FC0; --weight:#BF3B0B; --ok:#0E7A4B; --bad:#B3261E; color-scheme:light;
+}
+html { height:100%; box-sizing:border-box; }
+body { height:100%; box-sizing:border-box; margin:0; overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:var(--bg); color:var(--fg); font-family:var(--f-body); }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+body.idle { cursor:none; }
+#viewport { position:relative; width:100%; height:100%; overflow:hidden; }
+#stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; margin:-540px 0 0 -960px; transform:scale(var(--s,1)); transform-origin:50% 50%; }
+
+.top { position:absolute; left:96px; right:96px; top:36px; height:60px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.brand, .topic { font:700 20px/1 var(--f-mono); letter-spacing:.16em; color:var(--muted); white-space:nowrap; }
+.stages { display:flex; gap:10px; list-style:none; margin:0; padding:0; }
+.stages li { display:flex; gap:10px; align-items:baseline; font:400 20px/1 var(--f-mono); padding:12px 18px; border:1.5px solid var(--line); border-radius:4px; color:var(--muted); }
+.stages li b { font-weight:700; }
+.stages li.on { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+
+.foot { position:absolute; left:96px; right:96px; bottom:30px; height:174px; display:flex; align-items:flex-end; justify-content:space-between; }
+.credit { position:absolute; left:0; bottom:40px; font:400 17px/1 var(--f-mono); letter-spacing:.06em; color:var(--muted); white-space:nowrap; opacity:.85; user-select:none; }
+.count { font:400 22px/1 var(--f-mono); color:var(--muted); } .count b { color:var(--fg); font-weight:700; }
+.corner { display:flex; align-items:flex-end; gap:24px; }
+.cgrid { display:grid; grid-template-columns:repeat(3,54px); grid-auto-rows:54px; gap:6px; }
+.wheelc { display:block; width:174px; height:174px; }
+.seg .sh { fill:var(--panel); stroke:var(--line); stroke-width:1.5; transition:fill .25s, stroke .25s; }
+.seg .ar { fill:none; stroke:var(--line); stroke-width:14; transition:stroke .25s; }
+.seg .ah { fill:var(--line); transition:fill .25s; }
+.seg text { font:700 12.5px var(--f-mono); fill:var(--muted); text-anchor:middle; } .seg text.at { font-size:10.5px; letter-spacing:.04em; }
+.seg.p .sh { fill:var(--accent); stroke:var(--accent); } .seg.p .ar { stroke:var(--accent); } .seg.p .ah { fill:var(--accent); } .seg.p text { fill:var(--accent-ink); }
+.seg.s .sh { fill:var(--accent-soft); stroke:var(--accent); } .seg.s .ar { stroke:var(--accent); stroke-opacity:.45; } .seg.s .ah { fill:var(--accent); fill-opacity:.45; } .seg.s text { fill:var(--accent-text); }
+.cell { display:grid; place-items:center; align-content:center; border:1.5px solid var(--line); border-radius:3px; color:var(--muted); transition:background .25s,color .25s,border-color .25s; }
+.cell .c { font:700 16px/1 var(--f-mono); } .cell .n { display:none; }
+.cell.p { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+.cell.s { background:var(--accent-soft); border-color:var(--accent); color:var(--accent-text); }
+.cgrid.big { grid-template-columns:repeat(3,1fr); grid-auto-rows:172px; gap:10px; }
+.cgrid.big .cell { padding:10px 12px; gap:8px; text-align:left; justify-items:start; }
+.cgrid.big .cell .c { font-size:24px; }
+.cgrid.big .cell .n { display:block; font:400 17px/1.25 var(--f-body); }
+
+.slide { position:absolute; left:96px; right:96px; top:128px; height:742px; display:none; }
+.slide.on { display:block; }
+.eyebrow { margin:0 0 16px; font:700 22px/1 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); }
+h1 { margin:0; font:700 76px/1 var(--f-disp); letter-spacing:.005em; text-wrap:balance; }
+h3 { margin:0 0 14px; font:700 26px/1.2 var(--f-body); }
+.hint { margin:14px 0 0; font-size:26px; color:var(--muted); }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:24px 28px; }
+.v { display:inline-block; margin-left:8px; padding:3px 8px; border:1.5px solid var(--accent); border-radius:3px; font:700 15px/1 var(--f-mono); color:var(--accent-text); letter-spacing:.06em; vertical-align:2px; white-space:nowrap; }
+.v.ok { border-color:var(--ok); color:var(--ok); }
+.rv { opacity:0; transition:opacity .35s ease, transform .35s ease; }
+.rv.h { transform:translateY(14px); }
+.rv.on { opacity:1; } .rv.h.on { transform:none; }
+.focus .rv.on:not(.cur) { opacity:.5; }
+.notes { display:none; }
+@media (prefers-reduced-motion: reduce) { .rv,.cell { transition:none; } .rv.h { transform:none; } }
+
+/* 1 */
+.s1 h1 { font-size:176px; line-height:.92; text-transform:uppercase; letter-spacing:.01em; }
+.s1 .sub { margin:22px 0 0; font-size:38px; color:var(--muted); }
+.s1 .by { margin:14px 0 0; font:700 24px/1.2 var(--f-mono); letter-spacing:.08em; color:var(--accent-text); }
+.roadmap { position:absolute; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.roadmap .panel { padding:22px 26px; }
+.roadmap .num { font:700 44px/1 var(--f-mono); color:var(--accent-text); }
+.roadmap .t { margin:12px 0 6px; font:700 30px/1.15 var(--f-body); }
+.roadmap .d { font-size:22px; line-height:1.35; color:var(--muted); }
+/* 2 */
+.s2 .wrap { display:grid; grid-template-columns:1fr 640px; gap:56px; margin-top:28px; }
+.comp-list { display:grid; gap:14px; align-content:start; min-width:0; }
+.comp { display:grid; grid-template-columns:120px 1fr; gap:24px; align-items:center; padding:18px 24px; }
+.chip { display:grid; place-items:center; height:64px; border:1.5px solid var(--accent); border-radius:4px; font:700 28px/1 var(--f-mono); color:var(--accent-text); background:var(--accent-soft); }
+.chip.p { background:var(--accent); color:var(--accent-ink); }
+.comp .nm { font:700 28px/1.2 var(--f-body); }
+.comp .ob { margin-top:6px; font-size:24px; line-height:1.35; color:var(--muted); }
+.outcome { margin-top:4px; padding:20px 28px; background:var(--accent); color:var(--accent-ink); border-radius:6px; font:700 28px/1.3 var(--f-body); }
+/* 3 */
+.qs { display:grid; gap:14px; margin-top:22px; }
+.q { display:grid; grid-template-columns:210px 1fr 130px; gap:28px; align-items:center; padding:18px 28px; background:var(--panel); border:1px solid var(--line); border-radius:6px; }
+.q .lv { font:700 20px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.q p { margin:0; font-size:36px; line-height:1.22; }
+.q .chip { height:52px; font-size:22px; }
+.q.cur { border-color:var(--accent); }
+
+/* shared drawing styles */
+.lbl { font:700 24px var(--f-mono); } .lbl.lift { fill:var(--lift); } .lbl.weight { fill:var(--weight); } .lbl.muted { fill:var(--muted); } .lbl.acc { fill:var(--accent-text); } .lbl.bad { fill:var(--bad); }
+.dgl { font:700 15px var(--f-mono); fill:var(--muted); text-anchor:middle; letter-spacing:.08em; }
+.dg { fill:var(--bg); stroke:var(--line); stroke-width:2; }
+.dgt { font:700 24px var(--f-mono); fill:var(--fg); text-anchor:middle; } .dgt.s { font-size:20px; } .dgt.xs { font-size:16px; }
+.msg { font:700 19px var(--f-mono); fill:var(--accent-text); text-anchor:middle; } .msg.ok { fill:var(--ok); } .msg.bad { fill:var(--bad); }
+.w-rim { fill:none; stroke:var(--fg); stroke-width:10; } .w-arm { fill:none; stroke:var(--fg); stroke-width:10; stroke-linecap:round; }
+.w-grip { fill:var(--fg); } .w-idx { fill:var(--accent); } .w-ref { fill:var(--fg); }
+.ped { fill:var(--panel2); stroke:var(--fg); stroke-width:3; } .ped.act { fill:var(--accent); stroke:var(--accent); }
+.slat { stroke:var(--fg); stroke-width:3; opacity:.45; } .ped-c { fill:var(--panel2); stroke:var(--fg); stroke-width:3; }
+.pbar { fill:var(--weight); }
+.sc { stroke:var(--muted); stroke-width:2; } .sct { font:400 15px var(--f-mono); fill:var(--muted); text-anchor:middle; }
+.ptr-tri { fill:var(--accent); }
+.shake { animation:shk .22s infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes shk { 0%,100% { transform:translate(0,0) rotate(0); } 25% { transform:translate(-1.5px,1px) rotate(-2deg); } 75% { transform:translate(1.5px,-1px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .shake { animation:none; } }
+.track { height:14px; background:var(--panel2); border-radius:2px; overflow:hidden; }
+
+/* 4 rudder input */
+.s4.on { display:grid; grid-template-columns:900px 1fr; gap:60px; }
+.s4 .left, .s4 .right { min-width:0; }
+#rudSvg { display:block; width:900px; height:560px; }
+.t-body { fill:var(--fg); } .t-eng { fill:var(--muted); } .t-engop { fill:var(--panel2); stroke:var(--lift); stroke-width:3; }
+.t-thr { stroke:var(--lift); stroke-width:8; stroke-linecap:round; fill:none; } .t-rud { stroke:var(--weight); stroke-width:8; stroke-linecap:round; fill:none; }
+.t-yaw { stroke:var(--accent-text); stroke-width:5; fill:none; stroke-linecap:round; } .t-rudder { fill:var(--weight); } .t-x { stroke:var(--bad); stroke-width:6; stroke-linecap:round; }
+.hd-ref { stroke:var(--muted); stroke-width:2; stroke-dasharray:6 8; }
+.rud-ctl { display:flex; align-items:center; gap:12px; margin-top:10px; }
+.rud-ctl label { font:700 18px/1 var(--f-mono); color:var(--muted); letter-spacing:.1em; white-space:nowrap; }
+.rud-ctl input[type=range] { flex:1; min-width:60px; accent-color:var(--accent); height:28px; }
+.pre { display:flex; gap:8px; }
+.pre button { font:700 18px/1 var(--f-mono); padding:12px 12px; color:var(--fg); background:var(--panel); border:1.5px solid var(--line); border-radius:4px; cursor:pointer; white-space:nowrap; }
+.pre button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+.readout2 { margin-top:16px; padding:16px 26px; }
+.readout2 .rn { font:700 64px/1 var(--f-disp); text-transform:uppercase; letter-spacing:.02em; color:var(--ok); }
+.readout2 .rn.bad { color:var(--bad); }
+.readout2 .kv2 { display:grid; grid-template-columns:230px 1fr; gap:8px 12px; margin-top:10px; font-size:24px; line-height:1.25; }
+.readout2 .kv2 span { color:var(--muted); font:400 19px/1.5 var(--f-mono); }
+.chain { list-style:none; margin:12px 0 0; padding:0; }
+.chain li { display:grid; grid-template-columns:48px 1fr; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-size:24px; line-height:1.25; }
+.chain li .k { font:700 22px/1 var(--f-mono); color:var(--accent-text); }
+.chain li:last-child { border-bottom:0; }
+
+/* 5 animation */
+.s5.on { display:grid; grid-template-columns:1080px 1fr; gap:36px; }
+.s5 .left, .s5 .right { min-width:0; }
+.s5 h1 { font-size:56px; } .s5 .eyebrow { margin-bottom:10px; }
+.pt { display:flex; align-items:center; gap:12px; margin:0 0 6px; font:700 17px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.pt i { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-style:normal; font-size:17px; }
+.pt em { margin-left:auto; font-style:normal; color:var(--accent-text); font-size:14px; border:1.5px solid var(--accent); border-radius:3px; padding:3px 7px; }
+.s5 .panel { padding:10px 14px; }
+#profSvg { display:block; width:1052px; height:321px; }
+.ground { stroke:var(--line); stroke-width:2; } .rwy { fill:var(--panel2); stroke:var(--line); } .rwy-m { stroke:var(--muted); stroke-width:3; stroke-dasharray:14 12; }
+.pth { fill:none; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; opacity:.55; }
+.pth.l { stroke:var(--muted); } .pth.d { stroke:var(--lift); } .pth.f { stroke:var(--accent); } .pth.g { stroke:var(--weight); }
+.chp rect { fill:var(--panel2); stroke:var(--line); stroke-width:1.5; } .chp text { font:700 17px var(--f-mono); fill:var(--muted); text-anchor:middle; letter-spacing:.06em; }
+.chp.on rect { fill:var(--accent); stroke:var(--accent); } .chp.on text { fill:var(--accent-ink); }
+.a-body { fill:var(--fg); } .a-wing { fill:var(--muted); } .a-eng { fill:var(--muted); stroke:var(--bg); stroke-width:2; } .a-glow { fill:var(--weight); }
+.ptxt { font:400 18px var(--f-mono); fill:var(--muted); } .ptxt.acc { fill:var(--accent-text); font-weight:700; }
+.actl { display:flex; align-items:center; gap:10px; margin-top:8px; }
+.actl button { font:700 17px/1 var(--f-mono); color:var(--fg); background:var(--panel); border:1.5px solid var(--line); border-radius:4px; padding:11px 14px; cursor:pointer; white-space:nowrap; }
+.actl button:hover { border-color:var(--accent); }
+.actl button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+.actl input[type=range] { flex:1; min-width:80px; accent-color:var(--accent); height:26px; }
+.cap { margin-top:8px; padding:12px 18px; }
+.cap .ct { font:700 28px/1.1 var(--f-disp); letter-spacing:.04em; text-transform:uppercase; color:var(--accent-text); margin-bottom:8px; }
+.cap .cg { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.cap .cg div { font-size:21px; line-height:1.3; }
+.cap .cg b { display:block; font:700 15px/1 var(--f-mono); letter-spacing:.12em; color:var(--muted); margin-bottom:5px; }
+#ctlSvg, #instSvg { display:block; width:100%; height:auto; }
+.d-track { fill:none; stroke:var(--line); stroke-width:9; stroke-linecap:round; } .d-red { fill:none; stroke:var(--bad); stroke-width:9; }
+.d-tick { stroke:var(--muted); stroke-width:2; } .d-num { font:400 14px var(--f-mono); fill:var(--muted); text-anchor:middle; }
+.d-ptr { stroke:var(--accent); stroke-width:5; stroke-linecap:round; } .d-hub { fill:var(--fg); }
+.eh { font:700 20px var(--f-mono); letter-spacing:.1em; } .eh.op { fill:var(--accent-text); } .eh.id { fill:var(--muted); }
+
+/* 6 trim */
+.s6.on { display:grid; grid-template-columns:900px 1fr; gap:60px; }
+.s6 .left, .s6 .right { min-width:0; }
+#trimSvg { display:block; width:900px; height:516px; margin-top:6px; }
+.note-box { margin-top:16px; padding:16px 22px; border:1.5px solid var(--bad); border-radius:6px; font-size:23px; line-height:1.3; }
+.note-box b { color:var(--bad); font-family:var(--f-mono); font-size:19px; letter-spacing:.08em; display:block; margin-bottom:4px; }
+
+/* 7 refs */
+.cols3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:22px; }
+.col { min-width:0; }
+.col .tag { margin:0 0 12px; font:700 22px/1 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); }
+.col ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.col li { padding-bottom:11px; border-bottom:1px solid var(--line); font-size:23px; line-height:1.28; }
+.col li:last-child { border-bottom:0; }
+.col li b { font-family:var(--f-mono); font-size:21px; }
+.col li .d { display:block; margin-top:4px; color:var(--muted); font-size:21px; }
+.fn { position:absolute; left:0; right:0; bottom:0; font-size:21px; color:var(--muted); }
+/* 8 sim */
+.phases { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:22px; }
+.phase { min-width:0; padding:20px 22px; }
+.phase .ph { font:700 20px/1 var(--f-mono); letter-spacing:.12em; color:var(--accent-text); text-transform:uppercase; }
+.phase h3 { margin:10px 0 12px; font-size:32px; }
+.phase ul { margin:0; padding-left:24px; display:grid; gap:9px; font-size:23px; line-height:1.28; }
+.cond { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:20px; }
+.cond .panel { padding:14px 22px; font-size:22px; line-height:1.35; }
+.cond b { font:700 18px var(--f-mono); letter-spacing:.1em; color:var(--accent-text); text-transform:uppercase; }
+.tols { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:18px; }
+.tol { display:flex; align-items:baseline; gap:12px; padding:10px 20px; background:var(--accent); color:var(--accent-ink); border-radius:4px; }
+.tol span { font:700 19px/1 var(--f-mono); letter-spacing:.1em; } .tol b { font:700 36px/1 var(--f-disp); }
+.pm { margin-top:12px; font-size:23px; color:var(--muted); }
+/* 9 */
+.s9.on { display:grid; grid-template-columns:1120px 1fr; gap:56px; }
+.s9 .left, .s9 .right { min-width:0; }
+.errs { display:grid; gap:10px; margin-top:20px; }
+.erow { display:grid; grid-template-columns:300px 400px 1fr; gap:18px; padding:13px 18px; background:var(--panel); border:1px solid var(--line); border-radius:6px; font-size:22px; line-height:1.28; }
+.erow.head { background:transparent; border-color:transparent; padding:0 18px; font:700 17px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.erow .fx { color:var(--accent-text); font-weight:700; }
+.debrief { margin-top:20px; padding:26px; background:var(--panel); border:1px solid var(--accent); border-radius:6px; }
+.debrief ol { margin:0; padding-left:34px; display:grid; gap:24px; font-size:30px; line-height:1.3; }
+.debrief ol li::marker { font:700 26px var(--f-mono); color:var(--accent-text); }
+/* 10 */
+.stats { display:grid; grid-template-columns:1fr 1fr 1fr 1.4fr; gap:20px; margin-top:28px; }
+.stat { padding:22px 26px; }
+.stat .num { font:700 100px/.95 var(--f-disp); color:var(--lift); white-space:nowrap; text-transform:uppercase; }
+.stat .num.tol3 { font-size:54px; line-height:1.08; }
+.stat .capt { margin-top:10px; font-size:24px; line-height:1.3; color:var(--muted); }
+.why { margin-top:26px; font-size:34px; line-height:1.35; max-width:1500px; }
+.remember { margin-top:22px; padding:24px 32px; background:var(--accent); color:var(--accent-ink); border-radius:6px; font:700 46px/1.2 var(--f-disp); letter-spacing:.01em; }
+
+#controls { position:fixed; left:50%; transform:translateX(-50%); bottom:max(12px,env(safe-area-inset-bottom,0px)); display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:6px; max-width:calc(100% - 32px); background:var(--panel); border:1px solid var(--line); border-radius:6px; z-index:20; transition:opacity .3s; }
+body.idle #controls { opacity:0; pointer-events:none; }
+#controls button { font:700 14px/1 var(--f-mono); color:var(--fg); background:transparent; border:1px solid var(--line); border-radius:4px; padding:10px 12px; cursor:pointer; }
+#controls button:hover { border-color:var(--accent); }
+#controls button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+#notes { position:fixed; left:0; right:0; bottom:0; max-height:44vh; overflow:auto; z-index:15; background:var(--panel); border-top:2px solid var(--accent); font:400 17px/1.5 var(--f-body); color:var(--fg); padding:16px max(24px,env(safe-area-inset-right,0px)) 72px max(24px,env(safe-area-inset-left,0px)); }
+#notes h4 { margin:0 0 6px; font:700 14px/1 var(--f-mono); letter-spacing:.14em; color:var(--accent-text); text-transform:uppercase; }
+#notes p { margin:0 0 8px; max-width:110ch; }
+/* GWC briefing additions */
+.s1 h1{font-size:128px;line-height:.95;letter-spacing:.01em}
+.s1 .sub{font-size:34px}
+.two.on{display:grid;grid-template-columns:900px 1fr;gap:56px}
+.two .left,.two .right{min-width:0}
+.two h1{font-size:60px;line-height:1.02}
+.g{display:block;width:900px;height:600px}
+.gax{stroke:var(--line);stroke-width:2;fill:none}
+.gt{font:700 21px var(--f-mono);fill:var(--muted)}
+.gt.a{fill:var(--accent-text)}.gt.l{fill:var(--lift)}.gt.w{fill:var(--weight)}.gt.f{fill:var(--fg)}
+.gt.s{font-size:18px;font-weight:400}.gt.m{text-anchor:middle}.gt.e{text-anchor:end}
+.gl{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.gl.l{stroke:var(--lift)}.gl.w{stroke:var(--weight)}.gl.a{stroke:var(--accent-text)}.gl.m{stroke:var(--muted)}.gl.d{stroke-dasharray:10 8}.gl.th{stroke-width:11;opacity:.45}
+.gl.n{stroke-width:3}
+.gf{fill:var(--panel2);stroke:var(--line);stroke-width:2}
+.gfa{fill:var(--accent-soft);stroke:var(--accent-text);stroke-width:2}
+.gfl{fill:var(--lift);opacity:.85}.gfw{fill:var(--weight);opacity:.85}.gfm{fill:var(--muted);opacity:.7}.gfx{fill:var(--accent);}
+.gfd{fill:none;stroke:var(--accent-text);stroke-width:3;stroke-dasharray:8 6}
+.tbl{width:100%;border-collapse:collapse;font-size:22px;line-height:1.3;margin-top:18px}
+.tbl th{font:700 18px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 12px}
+.tbl td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:700;width:210px}
+.tbl td .v{margin-left:0}
+.rng{flex:1;min-width:0;accent-color:var(--accent);height:28px}
+.stat-word{font:700 84px/1 var(--f-disp);color:var(--accent-text);text-transform:uppercase}
+.kvs{font-size:26px;line-height:1.35;margin-top:10px}
+.mini{margin-top:14px;font-size:22px;color:var(--muted);line-height:1.35}
+.ph-box{display:grid;place-items:center;align-content:center;gap:14px;border:3px dashed var(--accent-text);border-radius:6px;color:var(--accent-text);font:700 28px/1.3 var(--f-mono);text-align:center;padding:24px;height:560px;box-sizing:border-box}
+.ph-box small{font:400 22px/1.35 var(--f-body);color:var(--muted)}
+.fld{display:inline-block;min-width:260px;border-bottom:2px solid var(--accent-text);height:1em;vertical-align:-4px}
+.chain.tight li{font-size:25px;padding:8px 0}
+.chain.tight li .k{font-size:20px}
+.cols3.c2{grid-template-columns:repeat(2,1fr)}
+.col li.sm{font-size:25px}
+.ex{display:grid;grid-template-columns:70px 1fr 360px;gap:18px;align-items:center;padding:14px 22px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:28px;line-height:1.25}
+.ex .n{font:700 34px/1 var(--f-mono);color:var(--accent-text)}
+.ex .ans{font:400 20px/1.2 var(--f-mono);color:var(--muted);border-bottom:2px dashed var(--line);padding-bottom:4px}
+.exs{display:grid;gap:12px;margin-top:20px}
+.scen{margin-top:16px;padding:16px 24px;background:var(--accent);color:var(--accent-ink);border-radius:6px;font:700 28px/1.3 var(--f-body)}
+.q p{font-size:30px}
+.s2 .comp{padding:12px 20px;gap:20px}.s2 .comp .nm{font-size:24px}.s2 .comp .ob{font-size:20px;margin-top:2px}.s2 .comp .chip{height:52px;font-size:24px}.s2 .outcome{font-size:24px;padding:14px 22px}.s2 .comp-list{gap:10px}
+.q{grid-template-columns:190px 1fr 120px;padding:12px 24px}
+.bank-ctl{display:flex;align-items:center;gap:16px;margin-top:6px}
+.bank-ctl label{font:700 20px/1 var(--f-mono);color:var(--muted);letter-spacing:.1em}
+.bars{display:grid;grid-template-columns:90px 1fr 70px;gap:6px 14px;align-items:center;font:400 18px/1 var(--f-mono);color:var(--muted);margin-top:4px}
+.track{height:14px;background:var(--panel2);border-radius:2px;overflow:hidden}
+.fill{height:100%;transition:width .2s}.fill.a{background:var(--muted)}.fill.b{background:var(--lift)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cmp .panel{display:grid;justify-items:center;gap:12px;text-align:center;padding:22px 16px}
+.cmp .big{font:700 30px/1.15 var(--f-body)}.cmp .small{font-size:22px;color:var(--muted)}
+.rule{margin-top:20px;padding:22px 26px;background:var(--accent);color:var(--accent-ink);border-radius:6px}
+.rule h3{margin-bottom:10px}.rule p{margin:0 0 10px;font-size:25px;line-height:1.35}
+.s1 h1{font-size:128px}
+
+
+/* v2 reduced thrust additions */
+.v.dv{border-color:var(--muted);color:var(--muted)}
+.v.bad{border-color:var(--bad);color:var(--bad)}
+.v.io{border-color:var(--lift);color:var(--lift)}
+.r{display:block;margin-top:4px;font:400 17px/1.3 var(--f-mono);color:var(--muted)}
+.qt{font-style:italic}
+.q4{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.q4 .panel{padding:16px 24px;font-size:22px;line-height:1.3}
+.q4 .panel h3{font-size:25px;margin-bottom:8px}
+.q4 .panel.no{border-color:var(--bad)}
+.q4 .panel.no h3{color:var(--bad)}
+.q4 .panel ul{margin:0;padding-left:22px;display:grid;gap:6px}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.q3 .panel{padding:16px 22px;font-size:22px;line-height:1.3}
+.q3 .panel h3{font-size:25px;margin-bottom:8px;color:var(--accent-text)}
+.q3 .panel .why{margin:10px 0 0;font-size:21px;color:var(--muted);max-width:none}
+.mtbl{width:100%;border-collapse:collapse;font-size:21px;line-height:1.25;margin-top:6px}
+.mtbl th{font:700 15px/1.25 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 10px 10px}
+.mtbl td{padding:10px 10px;border-top:1px solid var(--line);vertical-align:top}
+.mtbl td:first-child{font-weight:700;width:150px}
+.mtbl td b{font-family:var(--f-mono);font-size:20px}
+.atm{display:grid;gap:6px}
+.atm-ctl{display:grid;grid-template-columns:1.05fr .95fr 1.1fr 1.2fr;gap:10px 14px;align-items:end}
+.atm-ctl label{display:grid;gap:5px;font:700 14px/1.1 var(--f-mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.atm-ctl select,.atm-ctl input[type=number]{font:700 23px/1 var(--f-mono);color:var(--fg);background:var(--panel);border:1.5px solid var(--line);border-radius:4px;padding:9px 8px;width:100%;box-sizing:border-box}
+.atm-ctl select:focus-visible,.atm-ctl input:focus-visible{outline:3px solid var(--accent)}
+.stp{display:flex;align-items:center;gap:8px}
+.stp button{font:700 24px/1 var(--f-mono);width:46px;height:46px;color:var(--fg);background:var(--panel);border:1.5px solid var(--line);border-radius:4px;cursor:pointer}
+.stp button:hover{border-color:var(--accent)}
+.stp b{font:700 28px/1 var(--f-mono);min-width:50px;text-align:center;color:var(--accent-text)}
+.atm-ctl .chk{grid-column:1 / span 4;display:flex;align-items:center;gap:12px;text-transform:none;letter-spacing:.02em;font:400 19px/1.2 var(--f-body);color:var(--muted)}
+.atm-ctl .chk input{width:24px;height:24px;accent-color:var(--accent)}
+.atm-st{display:grid;grid-template-columns:44px 1fr 170px;gap:14px;align-items:center;padding:6px 16px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.atm-st .k{font:700 26px/1 var(--f-mono);color:var(--accent-text)}
+.atm-st .t{font:700 22px/1.2 var(--f-body)}
+.atm-st .s{margin-top:3px;font-size:17px;line-height:1.25;color:var(--muted)}
+.atm-st .vv{font:700 36px/1 var(--f-mono);text-align:right;color:var(--fg);white-space:nowrap}
+.atm-st .vv small{display:block;margin-top:4px;font:400 15px/1.2 var(--f-mono);color:var(--muted)}
+.atm-res{display:grid;grid-template-columns:1fr 200px;gap:14px;align-items:center;padding:10px 20px;background:var(--accent);color:var(--accent-ink);border-radius:6px}
+.atm-res .t{font:700 22px/1.2 var(--f-body)}
+.atm-res .vv{font:700 54px/1 var(--f-disp);text-align:right;letter-spacing:.02em}
+.atm-msg{min-height:28px;font:700 19px/1.3 var(--f-mono);color:var(--bad)}
+.atm-msg.ok{color:var(--ok)}
+.chk-list{list-style:none;margin:10px 0 0;padding:0}
+.chk-list li{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line);font-size:25px;line-height:1.25}
+.chk-list li:last-child{border-bottom:0}
+.chk-list .k{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--accent);border-radius:4px;background:var(--accent-soft);font:700 24px/1 var(--f-mono);color:var(--accent-text)}
+.chk-list li.cur .k{background:var(--accent);color:var(--accent-ink)}
+.chk-list b{font-weight:700}
+.sum2{margin-top:16px;font-size:30px;line-height:1.35;max-width:1500px}
+.atm-h{font:700 14px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.pi{position:relative;height:560px;width:100%}
+.pi img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;object-position:left top;background:#fff;border:1px solid var(--line);border-radius:4px}
+.s3 .qs{gap:8px!important;margin-top:12px!important}
+.s3 .q{padding:8px 22px;grid-template-columns:150px 1fr 100px}
+.s3 .q p{font-size:26px;line-height:1.2}
+.s3 .hint{margin-top:10px;font-size:24px}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <header class="top">
+      <div class="brand">NOK AIR · TRAINING</div>
+      <ol class="stages" aria-label="CBTA stages">
+        <li data-s="1"><b>1</b> Competencies</li><li data-s="2"><b>2</b> Questions</li><li data-s="3"><b>3</b> Knowledge</li><li data-s="4"><b>4</b> Application</li>
+      </ol>
+      <div class="topic">TAKEOFF PERFORMANCE · GWC · B737-800</div>
+    </header>
+
+    <!-- 1 TITLE -->
+    <section class="slide s1" data-stage="0" data-comp="">
+      <p class="eyebrow">Competency-based training · mini briefing</p>
+      <h1>Takeoff Performance<br>and the GWC</h1>
+      <p class="sub">Balanced takeoff · limits · reduced thrust · engine-out acceleration height · Gross Weight Chart · OPT</p>
+      <p class="by">Prepared by Capt. Supakit Punyangam <span class="ver" style="opacity:.75;font-weight:400">· Version 2.0 · Released 15 Nov 2026</span></p>
+      <div class="roadmap">
+        <div class="panel"><div class="num">1</div><div class="t">Competencies</div><div class="d">What we will assess</div></div>
+        <div class="panel"><div class="num">2</div><div class="t">Questions</div><div class="d">What you already know</div></div>
+        <div class="panel"><div class="num">3</div><div class="t">Knowledge</div><div class="d">Performance theory, GWC and OPT</div></div>
+        <div class="panel"><div class="num">4</div><div class="t">Application</div><div class="d">Use it on the flight deck and in the simulator</div></div>
+      </div>
+      <div class="notes">
+        <h4>Instructor notes</h4>
+        <p>About 55 minutes in full. To shorten, skip slides 8 and 10, run slides 11 to 16 and 22 as a separate reduced-thrust module, or run slides 18 to 20 as a separate GWC and OPT workshop. Controls: arrow keys to step, N notes (keep notes off the projector), F fullscreen, A reveal everything, T light or dark.</p>
+        <p>"GWC" in this briefing means Gross Weight Chart (OM-A and OM-B abbreviation list: Gross Weight Chart Manual). The GWC itself is not in the 02 Current Manuals folder, so slides 18 and 19 are built as a frame for the real pages. Items tagged VERIFY are not confirmed by the manuals in the library, or must be re-read on the controlled copy, and must be checked before presenting. Labels used: CONFIRMED, DERIVED, INSTRUCTOR OPTION, VERIFY, SOURCE NOT CONFIRMED. Slides 11 to 17, 23 and 25 are the reduced thrust section added in v2.</p>
+      </div>
+    </section>
+
+    <!-- 2 COMPETENCIES -->
+    <section class="slide s2" data-stage="1" data-comp="KNO*,PRO*,PSD,SAW">
+      <p class="eyebrow">Stage 1 · Assessment competencies</p>
+      <h1>What we are assessing</h1>
+      <div class="wrap">
+        <div class="comp-list">
+          <div class="panel comp"><div class="chip p">KNO</div><div><div class="nm">Application of Knowledge</div><div class="ob">Explains balanced takeoff, the five weight limits, the two reduced-thrust methods and why engine-out acceleration height exists.</div></div></div>
+          <div class="panel comp"><div class="chip p">PRO</div><div><div class="nm">Application of Procedures and Compliance with Regulations</div><div class="ob">Takes takeoff weight, speeds and thrust method from the GWC or OPT, enters them in the FMC and cross-checks %N1.</div></div></div>
+          <div class="panel comp"><div class="chip">PSD</div><div><div class="nm">Problem Solving and Decision Making</div><div class="ob">Decides how to use a weight margin: thrust, flap, improved climb, or keep full thrust.</div></div></div>
+          <div class="panel comp"><div class="chip">SAW</div><div><div class="nm">Situation Awareness and Management of Information</div><div class="ob">Cross-checks chart or tool output against runway, weather and FMC entries.</div></div></div>
+          <div class="outcome">Outcome: the pilot reads a GWC page, names the limiting factor, chooses and checks the thrust method, and briefs the engine-out departure.</div>
+        </div>
+        <div class="cgrid big" id="bigGrid" aria-label="Boeing nine competencies"></div>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>KNO and PRO are primary (solid). PSD and SAW are secondary. The reduced thrust section (slides 11 to 16) adds method choice and its limits (KNO), when reduced thrust is not allowed and how to enter and cross-check it (PRO), and the decision on how to use the margin (PSD). Observable behaviors shown are examples: replace with the exact OB wording from the current grade slip and competency framework.</p></div>
+    </section>
+
+    <!-- 3 QUESTIONS -->
+    <section class="slide s3 focus" data-stage="2" data-comp="KNO*,PRO,PSD,SAW">
+      <p class="eyebrow">Stage 2 · Assessment questions</p>
+      <h1>What do you already know?</h1>
+      <p class="hint">Think first. Answer aloud before the next question appears.</p>
+      <div class="qs" style="gap:10px;margin-top:14px">
+        <div class="q rv h" data-step="1" data-comp="KNO*"><span class="lv">Recall</span><p>What is a balanced takeoff? What goes wrong if V1 is too low or too high?</p><span class="chip">KNO</span></div>
+        <div class="q rv h" data-step="2" data-comp="KNO*,PRO"><span class="lv">Recall</span><p>Name the five limits. Which one sets your maximum takeoff weight?</p><span class="chip">KNO</span></div>
+        <div class="q rv h" data-step="3" data-comp="KNO*,PSD"><span class="lv">Understand</span><p>When would you choose improved climb, and what does it cost?</p><span class="chip">KNO</span></div>
+        <div class="q rv h" data-step="4" data-comp="KNO*,SAW"><span class="lv">Understand</span><p>Why does engine-out acceleration height exist? What bounds it?</p><span class="chip">KNO</span></div>
+        <div class="q rv h" data-step="5" data-comp="PRO*,PSD"><span class="lv">Apply</span><p>Your TOW is below the GWC limit. What can you do with the margin, and what must you check first?</p><span class="chip">PRO</span></div>
+        <div class="q rv h" data-step="6" data-comp="KNO*,PSD"><span class="lv">Analyze</span><p>Assumed temperature, fixed derate or both: how do you choose the method?</p><span class="chip">KNO</span></div>
+        <div class="q rv h" data-step="7" data-comp="PRO*,KNO"><span class="lv">Recall</span><p>When is reduced thrust not allowed, and when is it not recommended?</p><span class="chip">PRO</span></div>
+      </div>
+      <div class="notes"><h4>Expected answers and probes</h4>
+        <p><b>Q1.</b> Balanced: V1 where accelerate-stop distance equals accelerate-go distance, giving the shortest runway for a given weight. Low V1: stop is short but go distance is long, so go-limited. High V1: go is short but stop distance is long, so stop-limited. Probe: what does an engine failure at VEF mean for the go case?</p>
+        <p><b>Q2.</b> Field, climb, obstacle, brake energy, tire speed. The maximum takeoff weight is the least of them (FCOM Performance Dispatch). Also ask for the aircraft-only and route limits from OM-A (structural, runway strength, en-route terrain, landing weight).</p>
+        <p><b>Q3.</b> Improved climb uses a higher V2 for better climb gradient. It needs excess runway because acceleration to the higher V2 lengthens the takeoff distance, and it reduces close-in obstacle clearance. Useful when climb or distant obstacles limit.</p>
+        <p><b>Q4.</b> It is the height where the aircraft levels off to accelerate and retract flaps after an engine failure. It is set by obstacle clearance and by the takeoff thrust time limit (5 min, 10 min optional). Minimum 400 ft.</p>
+        <p><b>Q5.</b> Reduced thrust (assumed temperature, up to 25%, or derate) to conserve engine life. First check the GWC confirms the thrust is sufficient for weight, climb and runway, and that the runway and equipment allow it. Full thrust is always an option.</p>
+        <p><b>Q6.</b> ATM: an assumed temperature above OAT; not a takeoff operating limit, levers may go to full rated thrust (FCTM 3.20). Fixed derate: a certified lower rating, needs data for that derate, the setting is a takeoff operating limit, and it lowers VMCG, so it can raise the weight on a contaminated runway or when VMCG limits (FCTM 3.20, 3.21; FCOM PI.16.1). Combination: derate first, then ATM, all limits apply (FCTM 3.21). The choice follows the GWC or OPT and the runway state; if VMCG or VMCA is the problem, the derate helps and ATM does not. Probe: which method can you not use on a contaminated runway?</p>
+        <p><b>Q7.</b> ATM is not allowed with anti-skid inoperative or on runways contaminated with standing water, ice, slush or snow (OM-B 5.5.3(c), 5-12). A fixed derate may still be used on contaminated runways if performance accounts for the surface (FCOM SP.16.1). ATM is not recommended if potential windshear conditions exist (OM-B 5-12); FCTM 3.20 recommends full rated thrust if windshear is suspected unless a fixed derate is needed for dispatch performance. Also when the GWC does not confirm the thrust is sufficient (OM-B 5-13). Probe: and on a wet runway? (allowed with suitable performance accountability, FCOM SP.16.1; FCTM 3.20).</p></div>
+    </section>
+
+    <!-- 4 BALANCED TAKEOFF -->
+    <section class="slide two" id="s-bal" data-stage="3" data-comp="KNO*,PRO">
+      <div class="left">
+        <svg class="g" viewBox="0 0 900 600" role="img" aria-label="Graph of required runway length against V1. Accelerate-stop distance rises with V1, accelerate-go distance falls. They cross at the balanced V1.">
+          <line class="gax" x1="90" y1="540" x2="870" y2="540"/><line class="gax" x1="90" y1="540" x2="90" y2="50"/>
+          <text class="gt" x="480" y="580" text-anchor="middle">V1  →  higher</text>
+          <text class="gt" x="30" y="300" transform="rotate(-90 30 300)" text-anchor="middle">Runway required  →  longer</text>
+          <path id="pAeg" class="gl m d n" d=""/>
+          <path id="pGo" class="gl l" d=""/>
+          <path id="pAsd" class="gl w" d=""/>
+          <path id="pReq" class="gl a th" d=""/>
+          <circle id="balPt" r="12" class="gfx"/>
+          <line id="mkLine" x1="0" y1="60" x2="0" y2="540" stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 6"/>
+          <circle id="mkDot" r="11" fill="var(--fg)"/>
+          <text class="gt l" x="110" y="130">Accelerate-go (engine-out)</text>
+          <text class="gt w" x="860" y="80" text-anchor="end">Accelerate-stop (ASD)</text>
+          <text class="gt" x="110" y="352" style="font-size:18px">All-engine go ×115%</text>
+          <text id="balTxt" class="gt a" text-anchor="middle" x="475" y="395">Balanced V1</text>
+          <text class="gt s" x="870" y="30" text-anchor="end">Schematic shape only, not aircraft data</text>
+        </svg>
+        <div class="bank-ctl">
+          <label for="v1s">V1</label>
+          <input id="v1s" class="rng" type="range" min="5" max="95" step="1" value="50" aria-label="V1 position">
+          <div class="pre"><button type="button" data-v="20">Low</button><button type="button" data-v="50" aria-pressed="true">Balanced</button><button type="button" data-v="80">High</button></div>
+        </div>
+      </div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Theoretical knowledge</p>
+        <h1>Balanced takeoff</h1>
+        <div class="panel" style="margin-top:18px;padding:18px 26px">
+          <div class="stat-word" id="v1Word">Balanced</div>
+          <div class="kvs" id="v1Txt">Stop and go distances are equal. This is the shortest runway for this weight, thrust and flap. Reduced thrust needs more.</div>
+          <div class="bars" style="grid-template-columns:130px 1fr 20px;margin-top:12px"><span>Runway</span><div class="track"><div class="fill b" id="v1Bar" style="width:59%"></div></div><span></span></div>
+        </div>
+        <ol class="chain tight">
+          <li class="rv" data-step="1"><span class="k">1</span><span>Accelerate-stop: all engines to V1, engine failure at VEF, stop with max braking</span></li>
+          <li class="rv" data-step="2"><span class="k">2</span><span>Accelerate-go: fail at VEF (at least 1 s before V1), continue to 35 ft at V2</span></li>
+          <li class="rv" data-step="3"><span class="k">3</span><span>All-engine go: 115% of the all-engine distance to 35 ft</span></li>
+          <li class="rv" data-step="4"><span class="k">4</span><span>Runway needed = the longest of the three</span></li>
+          <li class="rv" data-step="5"><span class="k">5</span><span>Balanced V1: stop = go, the minimum runway for the chosen weight, thrust and flap</span></li>
+        </ol>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Drag the V1 slider (Up and Down keys step by 5). Low V1: the stop curve is low but the go curve is high, so the engine-out go case sets the runway. High V1: the reverse. The thick gold line is the required runway: it is lowest where the two curves cross. That minimum holds for one weight, thrust and flap. Full thrust lowers both curves (shorter runway); reduced thrust raises them (OM-A Ch.15: reduced thrust increases the required runway).</p>
+        <p>Source: OM-A Ch.15 Supplementary Data, "Runway Length Requirements (Balanced Takeoff)". Both TOD and ASD depend on V1. The curve shapes are schematic for teaching and carry no numbers.</p>
+        <p>Link to the GWC: the standard GWC format and speed booklets are based on balanced takeoff (OM-A Ch.15). Ask: "Which of the three distances never changes with V1?" (all-engine go.)</p></div>
+    </section>
+
+    <!-- 5 CLEARWAY STOPWAY -->
+    <section class="slide two" data-stage="3" data-comp="KNO*,PRO">
+      <div class="left">
+        <svg class="g" viewBox="0 0 900 600" style="height:560px" role="img" aria-label="Runway with stopway and clearway beyond the end. Bars show TORA, ASDA and TODA.">
+          <rect class="gf" x="120" y="110" width="480" height="56"/>
+          <text class="gt m" x="360" y="146">RUNWAY (TORA)</text>
+          <g class="rv" data-step="1"><rect class="gfm" x="600" y="110" width="110" height="56"/><text class="gt m" x="655" y="96" style="font-size:19px">STOPWAY</text></g>
+          <g class="rv" data-step="2"><rect class="gfd" x="600" y="66" width="190" height="100"/><text class="gt a m" x="745" y="56" style="font-size:19px">CLEARWAY</text></g>
+          <g class="rv" data-step="3"><rect class="gfl" x="120" y="250" width="480" height="38" rx="3"/><text class="gt f" x="132" y="277" style="fill:var(--bg)">TORA</text></g>
+          <g class="rv" data-step="4"><text class="gt" x="208" y="277" style="fill:var(--bg)">=  runway</text></g>
+          <g class="rv" data-step="5"><rect class="gfw" x="120" y="316" width="590" height="38" rx="3"/><text class="gt" x="132" y="343" style="fill:var(--bg)">ASDA</text></g>
+          <g class="rv" data-step="6"><text class="gt" x="208" y="343" style="fill:var(--bg)">=  runway + stopway</text></g>
+          <g class="rv" data-step="7"><rect class="gfx" x="120" y="382" width="670" height="38" rx="3"/><text class="gt" x="132" y="409" style="fill:var(--accent-ink)">TODA</text></g>
+          <g class="rv" data-step="8"><text class="gt" x="208" y="409" style="fill:var(--accent-ink)">=  runway + clearway</text></g>
+          <g class="rv" data-step="9"><text class="gt a" x="120" y="480">Clearway longer than stopway  →  lower V1</text><text class="gt a" x="120" y="516">Stopway longer than clearway  →  higher V1</text></g>
+        </svg>
+      </div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Unbalanced takeoff</p>
+        <h1>Clearway and stopway</h1>
+        <div class="cols3 c2" style="gap:18px;margin-top:20px">
+          <div class="panel rv h" data-step="1"><h3>Stopway</h3><div style="font-size:24px;line-height:1.35">Beyond the runway end. The aircraft can use it to stop in a rejected takeoff. Same width as the runway.</div></div>
+          <div class="panel rv h" data-step="2"><h3>Clearway</h3><div style="font-size:24px;line-height:1.35">Under ATC control, free of obstacles above a 1.25% slope, 75 m each side of centerline. Does not need to be rollable.</div></div>
+        </div>
+        <div class="rule rv h" data-step="9" style="margin-top:18px">
+          <h3>Rules to remember</h3>
+          <p>Required TOD ≤ TODA and ASD ≤ ASDA. Included clearway is limited to half of TORA.</p>
+          <p>The standard GWC format is based on balanced takeoff. V1 corrections for unbalanced takeoff appear only as exceptions.</p>
+        </div>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Order of reveal: (1) stopway, (2) clearway, each with its explanation first. Then return to the distances. (3) TORA bar appears: ask "What is TORA?" (4) answer: the runway. (5) ASDA bar appears: ask "ASDA is what plus what?" (6) answer: runway + stopway. (7) TODA bar appears: ask "TODA is what plus what?" (8) answer: runway + clearway. (9) V1 effect and rules to remember. Source: OM-A Ch.15, "Runway Length Requirements with Clearway and Stopway (Unbalanced Takeoff)". Some aircraft types are not certified for unbalanced takeoff: then clearway and stopway can be used only when both exist, and the shorter one counts as a runway extension.</p>
+        <p>The drawing is not to scale. An area before the runway threshold declared usable is labelled UNDERRUN in the GWC and treated as a runway extension.</p></div>
+    </section>
+
+    <!-- 6 IMPROVED CLIMB -->
+    <section class="slide two" data-stage="3" data-comp="KNO*,PSD">
+      <div class="left">
+        <svg class="g" viewBox="0 0 900 600" style="height:560px" role="img" aria-label="Two engine-out climb paths. Standard V2 clears the close-in obstacle by more but misses the distant obstacle. Improved climb accelerates first and clears the distant obstacle.">
+          <line class="gax" x1="20" y1="470" x2="880" y2="470"/>
+          <rect class="gf" x="30" y="462" width="220" height="8"/>
+          <rect x="396" y="455" width="22" height="15" class="gfm"/>
+          <text class="gt s m" x="407" y="500">close-in</text>
+          <rect x="772" y="330" width="26" height="140" class="gfm"/>
+          <text class="gt s m" x="785" y="500">distant</text>
+          <path class="gl l" d="M250 462 L860 345"/>
+          <text class="gt l" x="540" y="425" transform="rotate(-11 540 425)">Standard V2</text>
+          <g class="rv" data-step="1">
+            <path class="gl a" d="M300 462 L480 440 L860 215"/>
+            <text class="gt a" x="560" y="300" transform="rotate(-33 560 300)">Improved climb: higher V2</text>
+            <circle cx="480" cy="440" r="9" class="gfx"/>
+          </g>
+          <g class="rv" data-step="3">
+            <text class="gt" x="300" y="560" style="font-size:19px;fill:var(--fg)">Close-in obstacle: margin is smaller with improved climb</text>
+          </g>
+          <g class="rv" data-step="4">
+            <text class="gt" x="360" y="40" style="font-size:19px;fill:var(--fg)">Distant obstacle: only improved climb clears it</text>
+            <line class="gl n m d" x1="680" y1="50" x2="780" y2="318"/>
+          </g>
+          <text class="gt s" x="870" y="590" text-anchor="end">Schematic, not to scale</text>
+        </svg>
+      </div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Improved climb and flap</p>
+        <h1>Trade runway for climb</h1>
+        <div class="cmp" style="margin-top:10px;gap:12px">
+          <div class="panel rv h" data-step="1" style="grid-column:1/-1;justify-items:start;text-align:left;padding:12px 20px;gap:6px"><div class="big" style="font-size:26px">Trainee: explain the picture</div><div class="small" style="font-size:22px;color:var(--fg)">Which path is improved climb? What does each clear? What is traded?</div></div>
+          <div class="panel rv h" data-step="2" style="justify-items:start;text-align:left;padding:16px 16px"><div class="big" style="font-size:26px">Improved climb gives</div><div class="small" style="font-size:22px;color:var(--fg)">Higher V2, better climb gradient. Helps climb-limited and distant-obstacle-limited takeoffs.</div></div>
+          <div class="panel rv h" data-step="3" style="justify-items:start;text-align:left;padding:16px 16px"><div class="big" style="font-size:26px">It costs</div><div class="small" style="font-size:22px;color:var(--fg)">Longer takeoff distance. Needs excess runway. Less close-in obstacle clearance.</div></div>
+        </div>
+        <div class="rule rv h" data-step="5" style="margin-top:12px;padding:14px 22px">
+          <h3>Flap works the same way</h3>
+          <p style="font-size:22px;margin-bottom:6px">Larger flap: shorter takeoff distance, better close-in clearance, lower climb gradient. Use it on wet or contaminated runways or when extra stop margin is needed.</p>
+          <p style="font-size:22px;margin-bottom:0">Smaller flap: better climb gradient, longer takeoff distance. Consider it with a lot of spare runway.</p>
+        </div>
+        <p class="mini" style="margin-top:8px;font-size:20px">When improved climb data is published in the GWC, its effect on runway and obstacles is already in the numbers.</p>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Order of reveal: (1) both climb paths appear with the prompt "Trainee: explain the picture". Let the trainee describe it in their own words before any explanation. Listen for: improved climb is the steeper path with a higher V2; it clears the distant obstacle that standard V2 misses; it leaves less margin over the close-in obstacle; it needs more runway. Correct and complete from the panels, do not lecture first. (2) Improved climb gives. (3) It costs, with the close-in label. (4) Distant obstacle label. (5) Flap works the same way. Sources: OM-A Ch.15 ("Improved Climb" under required runway, obstacle clearance and "Increased Operating Speed"), OM-B 5.5.3(a) takeoff flap.</p>
+        <p>The ask: "Which obstacle limits us, close-in or distant?" That one question decides whether to move toward larger flap and minimum V2, or toward smaller flap and improved climb.</p>
+        <p>In the chart: balanced V1 sets the stop and go distances, improved climb moves V2 and the climb gradient.</p></div>
+    </section>
+
+    <!-- 7 LIMITS -->
+    <section class="slide two" id="s-lim" data-stage="3" data-comp="KNO*,PRO,SAW">
+      <div class="left">
+        <svg class="g" viewBox="0 0 900 600" style="height:560px" role="img" aria-label="Bar chart of five limit weights: field, climb, obstacle, brake energy and tire speed. The lowest bar sets the maximum takeoff weight.">
+          <line class="gax" x1="90" y1="500" x2="880" y2="500"/>
+          <line id="limMt" x1="90" y1="100" x2="880" y2="100" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 6"/>
+          <text class="gt s" x="880" y="90" text-anchor="end">Structural max takeoff weight</text>
+          <g id="limBars"></g>
+          <line id="limLine" x1="90" y1="300" x2="880" y2="300" stroke="var(--accent-text)" stroke-width="4" stroke-dasharray="12 8"/>
+          <text id="limTag" class="gt a" x="90" y="285">MAX TOW</text>
+          <text class="gt s" x="880" y="590" text-anchor="end">Illustration only. Real values come from the GWC or FCOM tables.</text>
+        </svg>
+        <div class="bank-ctl" style="margin-top:0">
+          <div class="pre" id="limPre" role="group" aria-label="Scenario presets">
+            <button type="button" data-p="field" aria-pressed="true">Short runway</button>
+            <button type="button" data-p="climb">Hot and high</button>
+            <button type="button" data-p="obs">Obstacle ahead</button>
+            <button type="button" data-p="brake">V1 above VMBE</button>
+            <button type="button" data-p="tire">High ground speed</button>
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Takeoff limits</p>
+        <h1>Max TOW is the lowest limit</h1>
+        <p class="hint" id="limNote" style="font-size:28px;margin-top:10px"></p>
+        <ol class="chain tight">
+          <li class="rv" data-step="1"><span class="k">F</span><span><b>Field:</b> runway length, slope, wind, wet or contaminated</span></li>
+          <li class="rv" data-step="2"><span class="k">C</span><span><b>Climb:</b> 2.4% second-segment gradient for a twin, altitude, OAT, flap</span></li>
+          <li class="rv" data-step="3"><span class="k">O</span><span><b>Obstacle:</b> net flight path at least 35 ft (15 ft wet, 50 ft if over 15° bank)</span></li>
+          <li class="rv" data-step="4"><span class="k">B</span><span><b>Brake energy:</b> V1 must not exceed VMBE, or weight is reduced</span></li>
+          <li class="rv" data-step="5"><span class="k">T</span><span><b>Tire speed:</b> maximum ground speed of the tires (FCOM table is for 225 MPH tires)</span></li>
+        </ol>
+        <p class="mini rv" data-step="6">Also limiting: structural MTOW, runway strength, en-route terrain, destination landing weight (OM-A).</p>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Press a preset and ask the class to name the limiting bar before reading the note. Sources: FCOM Performance Dispatch, Takeoff: "The maximum allowable takeoff weight will be the least of the Field, Climb, Obstacle, Brake Energy and Tire Speed Limit Weights". Brake energy and tire speed tables appear only where they can limit. OM-A Ch.15 lists the other limits.</p>
+        <p>Obstacle margins and the 2.4% gradient: OM-A Ch.15 (Obstacle Clearance Requirements, Takeoff Climb Requirements). Wind credit: 50% of headwind, 150% of tailwind.</p>
+        <p>Bar heights are invented for the picture.</p></div>
+    </section>
+
+    <!-- 8 WHAT MOVES THE LIMITS -->
+    <section class="slide gc" data-stage="3" data-comp="KNO*,SAW">
+      <p class="eyebrow">Stage 3 · Corrections</p>
+      <h1>What moves the limits</h1>
+      <div class="cols3">
+        <section class="col rv h" data-step="1">
+          <p class="tag">Airport and weather</p>
+          <ul>
+            <li class="sm"><b>Pressure altitude ↑, OAT ↑</b><span class="d">Longer runway, less climb gradient</span></li>
+            <li class="sm"><b>Wind</b><span class="d">50% of headwind and 150% of tailwind credited</span></li>
+            <li class="sm"><b>Uphill slope</b><span class="d">Longer runway needed</span></li>
+            <li class="sm"><b>Wet or contaminated</b><span class="d">Reduced V1, screen height down to 15 ft</span></li>
+          </ul>
+        </section>
+        <section class="col rv h" data-step="2">
+          <p class="tag">Aircraft and thrust</p>
+          <ul>
+            <li class="sm"><b>Larger flap</b><span class="d">Shorter takeoff, lower climb gradient</span></li>
+            <li class="sm"><b>Reduced thrust</b><span class="d">Longer runway, less obstacle clearance</span></li>
+            <li class="sm"><b>Bleed air</b><span class="d">Thrust loss unless compensated</span></li>
+            <li class="sm"><b>Inoperative items</b><span class="d">Anti-skid, spoilers, gear: weight or runway penalty</span></li>
+          </ul>
+        </section>
+        <section class="col rv h" data-step="3">
+          <p class="tag">Procedure and data</p>
+          <ul>
+            <li class="sm"><b>Alignment distance</b><span class="d">Mandatory. Already inside GWC numbers</span></li>
+            <li class="sm"><b>Reverse thrust</b><span class="d">No credit on dry. Included on wet and contaminated</span></li>
+            <li class="sm"><b>Frost and ice</b><span class="d">Ice on the wing: no takeoff</span></li>
+            <li class="sm"><b>Not in the GWC?</b><span class="d">Use FCOM or AOM charts</span></li>
+          </ul>
+        </section>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Source: OM-A Ch.15, "Factors Affecting Required Runway Length" and the obstacle and climb factor lists. Ask the pilot which of these they can see on the day, and which are already inside the GWC tables (alignment distance, improved climb data).</p></div>
+    </section>
+
+    <!-- 9 EO ACCELERATION HEIGHT -->
+    <section class="slide two" data-stage="3" data-comp="KNO*,PRO,SAW">
+      <div class="left">
+        <svg class="g" viewBox="0 0 900 600" style="height:580px" role="img" aria-label="Engine-out flight path: climb at V2 to the engine-out acceleration height, level off to accelerate and retract flaps, then climb at flaps up speed.">
+          <line class="gax" x1="20" y1="500" x2="880" y2="500"/>
+          <rect class="gf" x="30" y="492" width="150" height="8"/>
+          <rect class="gfm" x="420" y="440" width="30" height="60"/>
+          <text class="gt s m" x="435" y="525">obstacle</text>
+          <line class="gl a d n" x1="200" y1="270" x2="870" y2="270"/>
+          <text class="gt a" x="880" y="256" text-anchor="end">EO ACCEL HT</text>
+          <path class="gl l" d="M180 492 L260 430 L530 270"/>
+          <circle cx="180" cy="492" r="8" class="gfw"/><text class="gt w" x="196" y="520" style="font-size:19px">engine fails after V1</text>
+          <g class="rv" data-step="2"><path class="gl w" d="M530 270 L690 270"/><text class="gt w m" x="610" y="244" style="font-size:19px">accelerate, flaps up</text></g>
+          <g class="rv" data-step="3"><path class="gl a" d="M690 270 L860 190"/><text class="gt a" x="860" y="170" text-anchor="end" style="font-size:19px">flaps up speed, max continuous</text></g>
+          <text class="gt l" x="270" y="395" transform="rotate(-30 270 395)" style="font-size:19px">V2 climb, flaps at takeoff setting</text>
+          <g class="rv" data-step="4"><rect class="gf" x="180" y="548" width="680" height="22" rx="3"/><rect class="gfx" x="180" y="548" width="450" height="22" rx="3"/><text class="gt" x="190" y="540" style="font-size:19px;fill:var(--fg)">Takeoff thrust time limit: 5 min (10 min optional)</text></g>
+          <text class="gt s" x="880" y="22" text-anchor="end">Schematic, not to scale</text>
+        </svg>
+      </div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Engine-out acceleration height</p>
+        <h1>Why the height matters</h1>
+        <ol class="chain tight">
+          <li class="rv" data-step="1"><span class="k">1</span><span>Hold V2 climb until the obstacle is behind you: obstacle clearance sets the height</span></li>
+          <li class="rv" data-step="2"><span class="k">2</span><span>Accelerating costs climb gradient, so do it only once clear</span></li>
+          <li class="rv" data-step="3"><span class="k">3</span><span>Retract flaps, reach the Flaps Up speed, set maximum continuous thrust</span></li>
+          <li class="rv" data-step="4"><span class="k">4</span><span>All of this must fit inside the takeoff thrust time limit</span></li>
+        </ol>
+        <div class="panel rv h" data-step="4" style="margin-top:14px;padding:16px 24px;font-size:24px;line-height:1.35">
+          <b>FMC:</b> EO ACCEL HT is entered in feet above the airport. Range 400 to 9999 ft. Example: airport 430 ft + 1120 = acceleration starts at 1550 ft MSL. Take the value from approved performance data (GWC or OPT), not the default.
+        </div>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Sources. FCTM Ch.3: acceleration height after an engine failure after V1 is based on accelerating to the Flaps Up speed while retracting flaps and selecting maximum continuous thrust within 5 minutes (10 minutes optional); some weight, flap and elevation combinations need flap retraction as low as 400 ft; Boeing uses 1,000 ft AFE in training. FCOM FMC preflight: EO ACCEL HT range, example, and "should be obtained from an approved takeoff performance data source". OM-A Ch.15: acceleration reduces climb gradient, so close-in obstacle clearance may reduce.</p>
+        <p>Step 4 and the "too high" risk is derived: the manual ties the height to completing the acceleration within the thrust time limit. Check wording with your Training Standards before using it as a hard rule.</p>
+        <p>Company default: all-engine thrust reduction and acceleration height are 1,000 ft AGL unless a noise abatement procedure applies (SOP Ch.34). If there is no EOSID or special engine failure procedure, OM-A Ch.15 says to hold runway track and retract flaps at the flap retraction height shown on the GWC, until clean and 1,500 ft AGL, whichever is later (OM-A Issue 07 text: VERIFY it is unchanged in Issue 08).</p></div>
+    </section>
+
+    <!-- 10 MARGIN IS MONEY -->
+    <section class="slide two" data-stage="3" data-comp="KNO*,PSD,PRO">
+      <div class="left">
+        <svg class="g" viewBox="0 0 900 600" style="height:560px" role="img" aria-label="Two bars: GWC limit weight and actual takeoff weight. The gap is the margin, which can be spent on reduced thrust.">
+          <line class="gax" x1="60" y1="500" x2="560" y2="500"/>
+          <rect class="gfl" x="110" y="90" width="150" height="410" rx="3"/>
+          <text class="gt m" x="185" y="76" style="fill:var(--fg)">GWC limit</text>
+          <g class="rv" data-step="1">
+            <rect class="gfm" x="340" y="200" width="150" height="300" rx="3"/>
+            <rect class="gfd" x="340" y="90" width="150" height="110"/>
+            <text class="gt m" x="415" y="76" style="fill:var(--fg)">Actual TOW</text>
+            <text class="gt a m" x="415" y="154">MARGIN</text>
+          </g>
+          <g class="rv" data-step="2">
+            <path class="gl a" d="M500 150 L600 150" /><path class="gl a" d="M586 134 L606 150 L586 166"/>
+            <rect class="gfa" x="610" y="90" width="270" height="120" rx="6"/>
+            <text class="gt a" x="626" y="130">Assumed temp</text><text class="gt a" x="626" y="162">or de-rate</text><text class="gt s" x="626" y="192" style="fill:var(--fg)">lower thrust, less wear</text>
+          </g>
+          <g class="rv" data-step="3">
+            <rect class="gf" x="610" y="250" width="270" height="170" rx="6"/>
+            <text class="gt w" x="626" y="290">But it costs</text>
+            <text class="gt s" x="626" y="326" style="fill:var(--fg)">longer runway needed</text>
+            <text class="gt s" x="626" y="356" style="fill:var(--fg)">less climb gradient</text>
+            <text class="gt s" x="626" y="386" style="fill:var(--fg)">less obstacle clearance</text>
+          </g>
+          <text class="gt s" x="880" y="590" text-anchor="end">Schematic, not aircraft data</text>
+        </svg>
+      </div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Engine cost and margin</p>
+        <h1>Margin is money</h1>
+        <ol class="chain tight">
+          <li class="rv" data-step="1"><span class="k">1</span><span>A balanced V1 and the right flap give the most weight the runway allows, so the margin below the limit is real</span></li>
+          <li class="rv" data-step="2"><span class="k">2</span><span>Spend it on reduced thrust: up to 25% by assumed temperature, or a fixed de-rate "to conserve engine life" (OM-B)</span></li>
+          <li class="rv" data-step="3"><span class="k">3</span><span>De-rate only if the GWC confirms thrust is enough for weight, climb and runway</span></li>
+          <li class="rv" data-step="4"><span class="k">4</span><span>ATM not allowed with anti-skid inoperative or on contaminated runways, not recommended with windshear (slide 13). Full thrust is always an option</span></li>
+        </ol>
+        <p class="mini"><span class="v">VERIFY</span> The size of the maintenance saving is not in the manuals. Quote a cost figure only from the engine program data.</p>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Be precise in the room: balanced takeoff itself does not lower engine maintenance cost. What saves engine life is reduced thrust, and the weight margin that a correctly chosen V1, flap and improved climb option leave is what makes reduced thrust possible. OM-B states the conserve-engine-life reason for de-rated thrust (5.5.3(e)); FCTM 3.20 and FCOM 11.32.2 state it for reduced thrust in general. The 25% limit is in OM-B 5.5.3(c) and FCOM 11.32.3. Slides 11 to 17 take this further.</p>
+        <p>Reduced thrust increases the required runway and lowers obstacle clearance and climb gradient (OM-A Ch.15 factor lists), which is why the GWC check comes first. Add the company's engine-cost data if you have it.</p></div>
+    </section>
+
+    <!-- 11 WHY REDUCE THRUST -->
+    <section class="slide two" data-stage="3" data-comp="KNO*,PRO,PSD">
+      <div class="left">
+        <svg class="g" viewBox="0 0 900 600" style="height:560px" role="img" aria-label="Decision path before reducing thrust: is there margin below the limit weight, do the runway and equipment allow it, which method. If not, full takeoff thrust, which is always an option.">
+          <rect class="gf" x="30" y="20" width="500" height="110" rx="6"/>
+          <text class="gt a" x="54" y="64">1  MARGIN BELOW THE LIMIT?</text>
+          <text class="gt s" x="54" y="100" style="fill:var(--fg)">TOW against the GWC or OPT limit weight</text>
+          <rect class="gf" x="30" y="180" width="500" height="110" rx="6"/>
+          <text class="gt a" x="54" y="224">2  CONDITIONS ALLOW IT?</text>
+          <text class="gt s" x="54" y="260" style="fill:var(--fg)">runway state · anti-skid · windshear</text>
+          <rect class="gf" x="30" y="340" width="500" height="110" rx="6"/>
+          <text class="gt a" x="54" y="384">3  WHICH METHOD?</text>
+          <text class="gt s" x="54" y="420" style="fill:var(--fg)">assumed temperature · fixed derate · both</text>
+          <rect class="gfx" x="30" y="500" width="500" height="70" rx="6"/>
+          <text class="gt" x="54" y="545" style="fill:var(--accent-ink)">REDUCED THRUST, CHECKED</text>
+          <path class="gl m n" d="M280 130 L280 172"/><polygon points="270,170 290,170 280,184" fill="var(--muted)"/>
+          <text class="gt s" x="300" y="162">yes</text>
+          <path class="gl m n" d="M280 290 L280 332"/><polygon points="270,330 290,330 280,344" fill="var(--muted)"/>
+          <text class="gt s" x="300" y="322">yes</text>
+          <path class="gl m n" d="M280 450 L280 492"/><polygon points="270,490 290,490 280,504" fill="var(--muted)"/>
+          <text class="gt s" x="300" y="482">yes</text>
+          <rect class="gfa" x="620" y="180" width="260" height="110" rx="6"/>
+          <text class="gt a m" x="750" y="224">FULL TAKEOFF</text>
+          <text class="gt a m" x="750" y="252">THRUST</text>
+          <text class="gt s m" x="750" y="276" style="fill:var(--fg)">always an option</text>
+          <path class="gl m n" d="M530 75 L750 75 L750 170"/><polygon points="740,168 760,168 750,182" fill="var(--muted)"/>
+          <text class="gt s" x="600" y="62">no</text>
+          <path class="gl m n" d="M530 235 L610 235"/><polygon points="608,225 608,245 622,235" fill="var(--muted)"/>
+          <text class="gt s" x="556" y="222">no</text>
+          <path class="gl m n" d="M530 395 L750 395 L750 300"/><polygon points="740,302 760,302 750,288" fill="var(--muted)"/>
+          <text class="gt s" x="600" y="382">no</text>
+        </svg>
+      </div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Reduced thrust</p>
+        <h1>Why reduce thrust</h1>
+        <ol class="chain tight">
+          <li class="rv" data-step="1"><span class="k">1</span><span>The weight margin decides, not habit<span class="r">Instructor emphasis <span class="v io" style="margin-left:6px">INSTRUCTOR OPTION</span></span></span></li>
+          <li class="rv" data-step="2"><span class="k">2</span><span>Lower takeoff thrust lowers EGT, improves reliability, extends engine life<span class="r">FCTM | Reduced and Derated Takeoff Thrust | 3.20</span></span></li>
+          <li class="rv" data-step="3"><span class="k">3</span><span>Company text: de-rated thrust is permitted to conserve engine life, and only if the GWC confirms the thrust is sufficient<span class="r">OM-B | 5.5.3(e) | 5-12, 5-13</span></span></li>
+          <li class="rv" data-step="4"><span class="k">4</span><span>The price: reduced (derated) thrust increases the required runway length<span class="r">OM-A Issue 07 | Ch.15 Takeoff Thrust | 15-20 <span class="v" style="margin-left:6px">VERIFY ISSUE 08</span></span></span></li>
+          <li class="rv" data-step="5"><span class="k">5</span><span>Limit: up to 25% reduction. Full thrust is always an option for the PIC<span class="r">OM-B | 5.5.3(c) | 5-12 · 5.5.3 | 5-13</span></span></li>
+        </ol>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Framing: thrust is chosen from the weight margin the GWC or OPT shows, not from habit. The "habit" wording is instructor emphasis, not manual text. The gates on the left follow the manual rules on the next slides: margin (OM-B 5-13), conditions (slide 13), method (slide 12).</p>
+        <p>CONFIRMED engine-life statements. FCTM 3.20: "Lower takeoff thrust reduces EGT, improves engine reliability, and extends engine life." FCOM 11.32.2: reduced thrust takeoffs "lower EGT and extend engine life", used whenever performance limits and noise abatement procedures permit. OM-B 5.5.3(e): "In order to conserve engine life, de-rated thrust is permitted as specified in the respective FCOM", and it may only be used if a check of the GWC confirms the thrust is sufficient for takeoff weight, climb performance and runway (OM-B 5-13). OM-B states the engine-life reason for de-rated thrust; the Boeing manuals state it for reduced thrust in general.</p>
+        <p>CONFIRMED 25% limit: OM-B 5.5.3(c): "Regulations permit the use of up to 25% takeoff thrust reduction for operation with assumed temperature reduced thrust." FCOM 11.32.3: "The maximum thrust reduction authorized is 25 percent below any certified rating." The 25% number is therefore confirmed in the manuals, no longer a "confirm number" item.</p>
+        <p>Cost: OM-A Chapter 15 (Issue 07 text, page 15-20): "Reduced (derated) takeoff thrust will increase the required runway length." The OM-A Issue 08 file in the library has no Chapter 15 performance text, so confirm where it now sits <span class="v">VERIFY ISSUE 08</span>. OM-B 5-13 also says that if the advisability of reduced thrust is doubtful, pick an assumed temperature lower than the maximum permissible, and that full takeoff thrust is always an option if the PIC deems it more advisable.</p>
+        <p>Assessment: PSD (does the pilot weigh margin against runway state and wind?), KNO (can they say why thrust is reduced?).</p></div>
+    </section>
+
+    <!-- 12 TWO METHODS ONE LIMIT -->
+    <section class="slide two" data-stage="3" data-comp="KNO*,PRO">
+      <div class="left">
+        <svg class="g" viewBox="0 0 900 600" style="height:560px" role="img" aria-label="Schematic thrust bars for full rated thrust, assumed temperature method, fixed derate and derate plus assumed temperature. Dashed areas are thrust the pilot can still select by advancing the levers. A solid cap marks a takeoff operating limit.">
+          <line class="gax" x1="40" y1="470" x2="880" y2="470"/>
+          <line class="gax" x1="40" y1="470" x2="40" y2="110"/>
+          <line x1="40" y1="140" x2="880" y2="140" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 8"/>
+          <text class="gt s" x="52" y="128">full rated takeoff thrust</text>
+          <text class="gt s" x="880" y="40" text-anchor="end">Schematic, not aircraft data</text>
+          <rect class="gfl" x="70" y="140" width="110" height="330"/>
+          <rect class="gfd" x="260" y="140" width="110" height="82.5"/>
+          <rect class="gfl" x="260" y="222.5" width="110" height="247.5"/>
+          <path class="gl a n" d="M382 140 L392 140 L392 222.5 L382 222.5"/>
+          <text class="gt a s" x="402" y="188">up to 25%</text>
+          <rect class="gfl" x="470" y="189.5" width="110" height="280.5"/>
+          <line class="gl a" x1="455" y1="189.5" x2="595" y2="189.5"/>
+          <text class="gt a s" x="604" y="196">limit</text>
+          <rect class="gfd" x="670" y="189.5" width="110" height="70.5"/>
+          <rect class="gfl" x="670" y="260" width="110" height="210"/>
+          <line class="gl a" x1="655" y1="189.5" x2="795" y2="189.5"/>
+          <text class="gt a s" x="804" y="196">limit</text>
+          <text class="gt m" x="125" y="505" style="fill:var(--fg);font-size:20px">FULL RATED</text>
+          <text class="gt m" x="315" y="505" style="fill:var(--fg);font-size:20px">ATM</text>
+          <text class="gt m" x="525" y="505" style="fill:var(--fg);font-size:20px">FIXED DERATE</text>
+          <text class="gt m" x="725" y="505" style="fill:var(--fg);font-size:20px">DERATE + ATM</text>
+          <text class="gt s m" x="315" y="532">not a limit</text>
+          <text class="gt s m" x="315" y="556">full thrust available</text>
+          <text class="gt s m" x="525" y="532">setting is a limit</text>
+          <text class="gt s m" x="525" y="556">(VMCG and VMCA)</text>
+          <text class="gt s m" x="725" y="532">derate is the limit</text>
+          <text class="gt s m" x="725" y="556">ATM applied below it</text>
+          <text class="gt s" x="40" y="590">dashed = thrust still selectable · solid cap = takeoff operating limit</text>
+        </svg>
+      </div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Reduced thrust methods</p>
+        <h1>Two methods, one limit</h1>
+        <div class="panel rv h" data-step="1" style="margin-top:16px;padding:14px 22px"><h3 style="font-size:24px;margin-bottom:6px">Assumed temperature (ATM)</h3><div style="font-size:22px;line-height:1.3">Assumed temperature higher than actual. Not a takeoff operating limit: levers can go to full rated thrust at any time.<span class="r">FCTM | Reduced Takeoff Thrust (ATM) | 3.20</span></div></div>
+        <div class="panel rv h" data-step="2" style="margin-top:12px;padding:14px 22px"><h3 style="font-size:24px;margin-bottom:6px">Fixed derate</h3><div style="font-size:22px;line-height:1.3">A certified rating below full rated. Needs performance data for that derate. The setting is a takeoff operating limit.<span class="r">FCTM | Derated Takeoff Thrust | 3.20, 3.21</span></div></div>
+        <div class="panel rv h" data-step="3" style="margin-top:12px;padding:14px 22px"><h3 style="font-size:24px;margin-bottom:6px">Combination</h3><div style="font-size:22px;line-height:1.3">First a fixed derate, then an assumed temperature higher than actual. All limits of both methods apply.<span class="r">FCTM | Combination ATM and Fixed Derate | 3.21</span></div></div>
+        <div class="rule rv h" data-step="4" style="margin-top:14px;padding:14px 22px"><p style="margin:0;font-size:23px;line-height:1.3"><b>One limit:</b> up to 25% below any certified rating. Always use the takeoff speeds for the selected rating and assumed temperature.<span class="r" style="color:var(--accent-ink)">FCOM 11.32.3 · OM-B 5.5.3(c) 5-12 · FCTM 3.20</span></p></div>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Source: FCTM Chapter 3, Takeoff and Initial Climb, "Reduced and Derated Takeoff Thrust", pages 3.20 to 3.21. CONFIRMED. The bars are a schematic of the logic only: no thrust or N1 values are implied. Dashed areas are thrust that can still be selected by advancing the levers; the solid cap is the takeoff operating limit.</p>
+        <p>ATM (FCTM 3.20): "Reduced takeoff thrust is achieved by selecting an assumed temperature higher than the actual ambient temperature." The ATM thrust setting is not a takeoff operating limit because minimum control speeds (VMCG and VMCA) are based on full rated thrust; thrust levers may be advanced to full rated at any time. Slightly more back pressure may be needed during rotation and initial climb.</p>
+        <p>Fixed derate (FCTM 3.20 to 3.21): a certified rating lower than full rated; derate-specific performance data is required; it is selected in the FMC; VMCG, VMCA and stabilizer trim are based on the derated thrust, so the setting is a takeoff operating limit. It may permit a higher takeoff weight when performance is limited by VMCG, because it allows a lower VMCG, and a lower takeoff weight when limited by the Minimum Takeoff Weight requirement.</p>
+        <p>Combination (FCTM 3.21): "may be combined by first selecting a fixed derate and then an assumed temperature higher than the actual ambient temperature." Note: all limitations and restrictions for ATM and for fixed derate must be observed. With the combination, the ATM tables used are the derate versions (FCOM PI.10.26 for 22K derate, 7B24 package).</p>
+        <p>"One limit": FCOM 11.32.3 says the maximum thrust reduction authorized is 25 percent below any certified rating (a derate counts as a certified rating). FCTM 3.20: regardless of the method, use takeoff speeds based on the selected rating and the selected assumed temperature, from the takeoff analysis or another approved source. Link to the Crosswind Takeoff and Landing briefing for entering the temperature in the CDU (slide 6 there). It is not repeated here.</p></div>
+    </section>
+
+    <!-- 13 WHEN NOT TO REDUCE -->
+    <section class="slide gc" data-stage="3" data-comp="KNO*,PRO,PSD">
+      <p class="eyebrow">Stage 3 · Limits on reduced thrust</p>
+      <h1>When NOT to reduce</h1>
+      <div class="q4">
+        <div class="panel no rv h" data-step="1"><h3>ATM is not allowed</h3>
+          <ul><li>Anti-skid inoperative</li><li>Runway contaminated with standing water, ice, slush or snow</li></ul>
+          <span class="r">OM-B | 5.5.3(c) | 5-12 · FCTM | 3.20</span></div>
+        <div class="panel no rv h" data-step="2"><h3>Not recommended</h3>
+          <ul><li>Potential windshear conditions</li><li>FCTM: full rated thrust unless a fixed derate is needed for dispatch performance</li></ul>
+          <span class="r">OM-B | 5.5.3(c) | 5-12 · FCTM | 3.20 · FCOM | 11.32.3</span></div>
+        <div class="panel rv h" data-step="3"><h3>Wet or contaminated runway <span class="v">VERIFY</span></h3>
+          <ul><li><b>Wet:</b> <span class="qt">"reduced thrust (fixed derate, assumed temperature method, or both) is allowed"</span> with stopping distance accounted for</li>
+          <li><b>Contaminated:</b> derate allowed. ATM <span class="qt">"whether alone or in combination with a fixed derate, is not allowed"</span></li></ul>
+          <span class="r">FCOM | Supplementary Procedures, Adverse Weather | SP.16.1</span></div>
+        <div class="panel rv h" data-step="4"><h3>VMCG or VMCA limited: derate <span class="v">VERIFY</span></h3>
+          <ul><li><span class="qt">"Selecting derate thrust is the preferred method as this will reduce the minimum control speeds."</span></li>
+          <li>ATM <span class="qt">"will not help this condition"</span></li></ul>
+          <span class="r">FCOM | Performance Inflight, Text, Takeoff Speeds | PI.16.1</span></div>
+      </div>
+      <p class="mini rv" data-step="5" style="margin-top:14px">No margin, no reduction: de-rated thrust only if the GWC confirms the thrust is sufficient. Full takeoff thrust is always an option. <span class="r" style="display:inline;margin-left:8px">OM-B | 5.5.3 | 5-13</span></p>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>CONFIRMED wording from the library, with two items the brief asked to mark VERIFY because the pages are uncontrolled copies (the FCOM PDF carries an "Uncontrolled if downloaded or printed" watermark): re-read both on the controlled FCOM before presenting.</p>
+        <p>OM-B 5.5.3(c), page 5-12: "Use of assumed temperature reduced thrust is not allowed with anti-skid inoperative or on runways contaminated with standing water, ice, slush, or snow. Use of assumed temperature reduced thrust is not recommended if potential windshear conditions exist." FCOM 11.32.3 is stricter in wording: "Do not use assumed temperature reduced thrust if conditions exist that affect braking, such as slush, snow, or ice on the runway, or if potential windshear conditions exist." FCTM 3.20 note: "Takeoff with full rated takeoff thrust is recommended if windshear conditions are suspected, unless the use of a fixed derate is required to meet a dispatch performance requirement." Teach the company wording (not recommended) and the Boeing wording together.</p>
+        <p>Wet runway, FCOM Supplementary Procedures, Adverse Weather (SP.16.1), "Takeoff - Wet or Contaminated Runway Conditions": "For wet runways, reduced thrust (fixed derate, assumed temperature method, or both) is allowed provided suitable takeoff performance accountability is made for the increased stopping distance on a wet surface." "For runways contaminated by slush, snow, standing water, or ice, reduced thrust (fixed derate) is allowed provided takeoff performance accounts for the runway surface condition. Reduced thrust using assumed temperature method, whether alone or in combination with a fixed derate, is not allowed." FCTM 3.20 agrees: ATM may be used on a wet runway if approved wet-runway takeoff data is used, and is not permitted on a runway contaminated with standing water, slush, snow or ice; a fixed derate may be used on wet and contaminated runways (FCTM 3.21). Note for the instructor: the restriction on ATM alone or with a derate applies to contaminated runways, not to wet runways, in the text read.</p>
+        <p>VMCG or VMCA limited, FCOM Performance Inflight, Text, Takeoff Speeds (PI.16.1): "The FMC will protect for minimum control speeds by increasing V1, VR and V2 as required. However, the FMC will not compute takeoff speeds for weights where the required speed increase exceeds the maximum certified speed increase. This typically occurs at full rated thrust and light weights. In this case, the message "V SPEEDS UNAVAILABLE" will appear on the FMC scratchpad ... Selecting derate thrust is the preferred method as this will reduce the minimum control speeds. Note that the assumed temperature method will not help this condition as the minimum control speeds are determined at the actual temperature and therefore are not reduced by an assumed temperature selection." Related: FCTM 3.21, a fixed derate may permit a higher takeoff weight when limited by VMCG, such as on a contaminated runway, because it allows a lower VMCG.</p>
+        <p>Overlap with the Crosswind Takeoff and Landing briefing (slide 5, "Assumed temperature: what it is and when not"): the rules are the same; this slide adds the wet and contaminated text and the VMCG case.</p></div>
+    </section>
+
+    <!-- 14 FMC THRUST MODES -->
+    <section class="slide two" data-stage="3" data-comp="KNO*,PRO*,FPA">
+      <div class="left">
+        <p class="eyebrow">Stage 3 · FMC thrust modes</p>
+        <h1 style="font-size:56px">FMC thrust modes</h1>
+        <table class="mtbl rv h" data-step="1" aria-label="Thrust mode annunciations by aircraft group">
+          <tr><th></th><th>HS-DBQ · HS-DBP<br>(YR339, YS823)</th><th>HS-DBT/U/V/W/X/Y/Z<br>(YV081 to YW351)</th></tr>
+          <tr><td>Full takeoff</td><td><b>TO</b></td><td><b>TO</b></td></tr>
+          <tr><td>Derate</td><td><b>TO 1 · TO 2</b></td><td rowspan="3"><b>R-TO</b><br>does not show the type: ATM, derate or both</td></tr>
+          <tr><td>ATM</td><td><b>D-TO</b></td></tr>
+          <tr><td>Derate + ATM</td><td><b>D-TO 1 · D-TO 2</b></td></tr>
+          <tr><td>Climb</td><td><b>CLB</b></td><td><b>CLB</b></td></tr>
+          <tr><td>Reduced climb</td><td><b>CLB 1 · CLB 2</b></td><td><b>R-CLB</b></td></tr>
+        </table>
+        <p class="mini rv h" data-step="1" style="font-size:19px;margin-top:10px">TO 2, D-TO 2: only where the engines are authorized two fixed derates. CDU keys: TO-1, TO-2, CLB-1, CLB-2. <span class="v dv">CONFIRMED</span><span class="r" style="display:inline;margin-left:8px">FCOM | Automatic Flight, Controls and Indicators | 4.10.21, 4.10.22</span></p>
+      </div>
+      <div class="right">
+        <svg id="thrSvg" viewBox="0 0 772 300" style="display:block;width:772px;height:300px" role="img" aria-label="Timeline: TO/GA pressed, autothrottle N1; 84 KIAS, THR HLD; 800 feet above field elevation, THR HLD changes to ARM and the N1 switch gives climb thrust; thrust reduction altitude, takeoff to climb thrust.">
+          <line class="gax" x1="30" y1="150" x2="742" y2="150" style="stroke-width:5"/>
+          <circle cx="100" cy="150" r="10" class="gfx"/><circle cx="290" cy="150" r="10" class="gfx"/><circle cx="480" cy="150" r="10" class="gfx"/><circle cx="670" cy="150" r="10" class="gfx"/>
+          <text class="gt a s m" x="100" y="96" style="font-size:19px">TO/GA</text><text class="gt a s m" x="100" y="120" style="font-size:19px">pressed</text>
+          <text class="gt a s m" x="290" y="96" style="font-size:19px">84 KIAS</text>
+          <text class="gt a s m" x="480" y="96" style="font-size:19px">800 ft AFE</text>
+          <text class="gt a s m" x="670" y="96" style="font-size:19px">Thrust</text><text class="gt a s m" x="670" y="120" style="font-size:19px">reduction alt.</text>
+          <text class="gt s m" x="100" y="190" style="fill:var(--fg);font-size:19px">A/T: N1</text>
+          <text class="gt s m" x="290" y="190" style="fill:var(--fg);font-size:19px">A/T: THR HLD</text>
+          <text class="gt s m" x="480" y="190" style="fill:var(--fg);font-size:19px">THR HLD → ARM</text>
+          <text class="gt s m" x="480" y="214" style="fill:var(--fg);font-size:19px">N1 switch: CLB</text>
+          <text class="gt s m" x="670" y="190" style="fill:var(--fg);font-size:19px">TO → CLB</text>
+          <text class="gt s m" x="385" y="258" style="font-size:18px">THR HLD: levers are moved by hand</text>
+          <text class="gt s m" x="385" y="280" style="font-size:18px">if more thrust is needed</text>
+        </svg>
+        <div class="panel rv h" data-step="2" style="margin-top:10px;padding:14px 20px;font-size:22px;line-height:1.3"><b>Second TO/GA press, reduced thrust takeoff</b>
+          <div>Below 800 ft AFE: limit goes to GA, N1 bugs move to full GA thrust, levers stay still. Above 800 ft AFE: levers advance toward full GA thrust.<span class="r">FCOM | Automatic Flight System Description | 4.20.12</span></div></div>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Annunciations differ by airplane group: the FCOM lists them by tabulation number, and the FCOM effectivity list maps tabulation numbers to registrations (YR339 HS-DBQ, YS823 HS-DBP, YV081 HS-DBT, YV083 HS-DBV, YV084 HS-DBW, YV097 HS-DBU, YV098 HS-DBX, YV099 HS-DBY, YW351 HS-DBZ). FCOM 4.10.21 and 4.10.22, Upper Display Unit, "Thrust mode display annunciations". Group YR339, YS823: TO takeoff, TO 1 derated takeoff one, TO 2 derated takeoff two, D-TO assumed temperature reduced thrust takeoff, D-TO 1 derate one and assumed temperature reduced thrust takeoff, D-TO 2 derate two and assumed temperature reduced thrust takeoff, CLB climb, CLB 1 derated climb one, CLB 2 derated climb two, CRZ, G/A, CON. Group YV081 to YW351: TO, R-TO reduced takeoff, R-CLB reduced climb, CLB, CRZ, G/A, CON. Note: "R-TO does not indicate the type of reduced takeoff. The N1 limit may be reduced due to the entry of an assumed temperature, a takeoff thrust derate or a combination of both assumed temperature and takeoff thrust derate." The same lists repeat in FCOM 7.11.2 and 7.11.3. Grouping the rows of the group-B column against ATM, derate and combination is derived from that note <span class="v dv">DERIVED</span>.</p>
+        <p>The brief listed TO-1, TO-2, D-TO 1, D-TO 2, CLB-1, CLB-2 and R-CLB together. In the manual the hyphenated names are the CDU N1 LIMIT keys (TO-1, TO-2, CLB-1, CLB-2, FCOM 11.40.39 to 11.40.41) and the upper display annunciations are written with a space; R-TO and R-CLB belong to the second airplane group only. Check which group the simulator and the line aircraft follow <span class="v">VERIFY</span>.</p>
+        <p>THR HLD, FCOM 4.20.11 and 4.20.12 (Automatic Flight System Description, TO/GA mode): "At 84 KIAS, the A/T mode annunciates THR HLD." "The A/T remains in THR HLD until 800 feet above field elevation. A/T annunciation then changes from THR HLD to ARM and reduction to climb thrust can be made by pushing the N1 switch." Note: "During a reduced thrust takeoff, a second press of the TO/GA switch below 800 feet above field elevation will change the thrust limit mode to GA and N1 reference bugs to increase to full GA thrust, thrust levers will not be in motion. A second press of the TO/GA switch above 800 feet above field elevation, thrust levers advance toward full GA thrust." Automatic reduction to climb thrust occurs at the selected thrust reduction altitude (TAKEOFF REF page 2/2; entries 800 to 9999 feet) or when the airplane levels off in ALT HOLD or VNAV PTH. Company minimum thrust reduction height 1,000 ft AGL (SOP MN4-FLO-0025 34-1).</p>
+        <p>FCTM 3.21 and 3.22 agree: in THR HLD the levers must be advanced manually if more thrust is needed, up to full rated, and "When the airplane is below 800 feet RA, full GA N1 can be determined by pushing a TO/GA switch a second time." FCTM says 800 feet RA where FCOM says 800 feet above field elevation: teach the FCOM wording and note the difference <span class="v">VERIFY</span>.</p></div>
+    </section>
+
+    <!-- 15 REDUCED CLIMB THRUST -->
+    <section class="slide two" data-stage="3" data-comp="KNO*,PRO,PSD">
+      <div class="left">
+        <svg class="g" viewBox="0 0 900 600" style="height:560px" role="img" aria-label="Schematic of climb thrust limit against altitude. CLB is full rated. CLB-1 starts lower and CLB-2 lower again. Both rise to full rated climb thrust by 15,000 feet.">
+          <line class="gax" x1="60" y1="500" x2="860" y2="500"/>
+          <line class="gax" x1="60" y1="500" x2="60" y2="100"/>
+          <text class="gt s" x="880" y="40" text-anchor="end">Schematic, not aircraft data</text>
+          <text class="gt s" x="450" y="540" text-anchor="middle">pressure altitude  →</text>
+          <text class="gt s" x="30" y="300" transform="rotate(-90 30 300)" text-anchor="middle">climb N1 limit  →</text>
+          <line x1="860" y1="120" x2="860" y2="500" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 8"/>
+          <text class="gt s" x="860" y="116" text-anchor="end">15,000 ft: full rated climb thrust</text>
+          <path class="gl l" d="M60 190 L860 190"/>
+          <text class="gt l" x="76" y="178" style="font-size:21px">CLB  full rated climb</text>
+          <g class="rv" data-step="1"><path class="gl a" d="M60 255 L860 190"/>
+          <text class="gt a" x="76" y="286" style="font-size:21px">CLB-1  −3% N1 (about 10% thrust)</text></g>
+          <g class="rv" data-step="2"><path class="gl w" d="M60 320 L860 190"/>
+          <text class="gt w" x="76" y="351" style="font-size:21px">CLB-2  −6% N1 (about 20% thrust)</text></g>
+          <g class="rv" data-step="3"><text class="gt" x="860" y="440" text-anchor="end" style="fill:var(--fg);font-size:19px">the reduction fades out as the airplane climbs</text>
+          <text class="gt" x="860" y="468" text-anchor="end" style="fill:var(--fg);font-size:19px">a selection is deleted above 15,000 ft</text></g>
+        </svg>
+      </div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Reduced climb thrust</p>
+        <h1 style="font-size:54px">Reduced climb thrust</h1>
+        <ul class="chain tight" style="margin-top:8px">
+          <li class="rv" data-step="1" style="grid-template-columns:1fr"><span><b>What:</b> CLB-1 reduces the climb N1 limit by 3%, CLB-2 by 6%<span class="r">FCOM | FMC Description | 11.32.3 · 11.41.29</span></span></li>
+          <li class="rv" data-step="2" style="grid-template-columns:1fr"><span><b>When the FMC does it:</b> TO-1 arms CLB-1, TO-2 arms CLB-2. After a reduced thrust takeoff the FMC re-computes CLB-1 and CLB-2 so climb N1 never exceeds takeoff N1<span class="r">FCOM | 11.40.40 · 11.32.3</span></span></li>
+          <li class="rv" data-step="3" style="grid-template-columns:1fr"><span><b>Select and check:</b> N1 LIMIT page, REDUCED CLB, <span class="qt">&lt;SEL&gt;</span> shows the choice. Check TO changes to CLB or a reduced climb mode at the selected point<span class="r">FCOM | 11.41.28, 11.41.29 · FCTM | 3.33</span></span></li>
+          <li class="rv" data-step="4" style="grid-template-columns:1fr"><span><b>Watch:</b> if rate of climb drops below about 500 fpm, select the next higher rating. Less engine wear, more trip fuel<span class="r">FCTM | Reduced Climb Thrust | 4.1 · FCOM 11.32.4</span></span></li>
+          <li class="rv" data-step="4" style="grid-template-columns:1fr"><span>When the company wants it and how the GWC or OPT calculates it: <span class="v bad">SOURCE NOT CONFIRMED</span></span></li>
+        </ul>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>CONFIRMED from the library. FCOM 11.32.3 "Derated Thrust Climb": "Two fixed climb thrust derates can be selected on the N1 LIMIT page. CLB-1 provides a climb limit reduced by 3% N1 (approximately 10% thrust). CLB-2 provides a climb limit reduced by 6% N1 (approximately 20% thrust). The reduced climb setting gradually increases to full rated climb thrust by 15,000 feet." "If a reduced thrust takeoff has been specified on the TAKEOFF REF page, the FMC will re-compute CLB-1 and CLB-2 values as required to avoid a climb N1 value greater than the reduced thrust takeoff N1 value." FCOM 11.32.4: "Use of derated climb thrust reduces engine maintenance costs, but increases total trip fuel."</p>
+        <p>CDU, FCOM 11.40.40 and 11.40.41 (preflight N1 LIMIT page, airplane group YR339): "Normally, selecting TO-1 automatically arms CLB-1 and selecting TO-2 automatically arms CLB-2." The FMC selects the highest climb thrust that would not result in a thrust lever push at the transition from takeoff to climb; "Manual selection of a climb thrust rating overrides the automatic selection." In flight, FCOM 11.41.28 and 11.41.29 (N1 LIMIT page, REDUCED CLB, CLB-1 and CLB-2 with &lt;SEL&gt;): the reduced climb N1 is shown on the CLB pages; deleting a selected mode returns to full rated climb thrust; any reduced climb selection is automatically deleted above 15,000 feet; a pilot-selected mode is replaced by AUTO when the autopilot next changes vertical mode. FCOM 11.41.5: a CLB 1 or CLB 2 derate is maintained for the initial part of the climb, and thrust increases to maximum climb thrust by 15,000 feet.</p>
+        <p>FCTM 4.1, Reduced Climb Thrust: "Engine service life may be extended by operating the engines at less than full climb-rated thrust." CLB 1 is approximately a 10% derate of climb thrust and CLB 2 approximately 20%; reduced climb may also be selected automatically by the FMC depending on the takeoff thrust reduction; the reductions are gradually removed; "If the rate of climb drops below approximately 500 fpm, the next higher climb rating should be selected." Note: use of reduced climb thrust increases total trip fuel and should be evaluated by each operator. FCTM 3.33: with VNAV, check that the thrust reference changes from TO to CLB (or any reduced climb mode) at the point selected on the takeoff reference page; without VNAV, verify climb thrust at the thrust reduction altitude and select it if it does not change automatically. FCTM 3.22: with a high derate combined with a high assumed temperature, climb thrust may be higher than takeoff thrust and the levers will advance at the thrust reduction altitude.</p>
+        <p>Annunciation: airplanes in group YR339, YS823 show CLB 1 or CLB 2 on the upper display unit; the YV081 to YW351 group shows R-CLB for reduced climb (FCOM 4.10.22). Which CDU page layout each group has for reduced climb: see the FCOM pages <span class="v">VERIFY</span>.</p>
+        <p><span class="v bad">SOURCE NOT CONFIRMED</span> No company rule was found for when reduced climb thrust is to be used, and how the OPT or GWC calculates climb thrust is not in the library (SOP 34 and OM-B only cover assumed temperature, de-rate and the thrust reduction height). Ask the training manager for the OPT or GWC page that covers climb thrust, and add it here.</p></div>
+    </section>
+
+    <!-- 16 ENGINE FAILURE REDUCED THRUST -->
+    <section class="slide gc" data-stage="3" data-comp="KNO*,PSD,PRO">
+      <p class="eyebrow">Stage 3 · Engine failure on a reduced thrust takeoff</p>
+      <h1>Who may add thrust, and how much</h1>
+      <div class="q3">
+        <div class="panel rv h" data-step="1"><h3>ATM</h3>
+          <div class="qt">"it is not necessary to increase thrust beyond the reduced level on the operating engine in the event of an engine failure"</div>
+          <div class="why">Full rated thrust may be selected if needed: takeoff speeds consider VMCG and VMCA at full rated thrust.</div></div>
+        <div class="panel rv h" data-step="2"><h3>Fixed derate</h3>
+          <div class="qt">"a thrust increase following an engine failure could result in loss of directional control and should not be accomplished unless, in the opinion of the captain, terrain clearance cannot be assured"</div>
+          <div class="why">Speeds consider VMCG and VMCA only at the derate level.</div></div>
+        <div class="panel rv h" data-step="3"><h3>Derate + ATM</h3>
+          <div class="qt">"any thrust increase beyond the fixed derate limit could result in loss of directional control and should not be accomplished unless in the opinion of the captain, terrain clearance cannot be assured"</div>
+          <div class="why">Without double derate: reference N1 bug shows the derate limit, advance to it only.</div></div>
+      </div>
+      <p class="mini rv" data-step="4" style="margin-top:14px;font-size:22px">Brief it before takeoff: which method, what the limit is, who decides. <span class="v">VERIFY</span> Whether our airplanes have the double derate option.<span class="r" style="display:inline;margin-left:8px">FCTM | Engine Failure During a Reduced Thrust (ATM) Takeoff · Fixed Derate · Combined | 3.44</span></p>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Source: FCTM Chapter 3, page 3.44, quoted exactly. CONFIRMED.</p>
+        <p>ATM: "Since the reduced thrust (ATM) takeoff must still comply with all regulatory takeoff performance requirements, it is not necessary to increase thrust beyond the reduced level on the operating engine in the event of an engine failure. However, if more thrust is needed during an ATM takeoff, thrust on the operating engine may be increased to full rated takeoff thrust by manually advancing the thrust lever. This is because the takeoff speeds consider VMCG and VMCA at the full rated takeoff thrust. Increasing thrust on the operating engine to full rated takeoff thrust provides additional performance margin. This additional performance margin is not a requirement for the reduced thrust takeoff and its use is at the discretion of the flight crew."</p>
+        <p>Fixed derate: "During a fixed derate takeoff, a thrust increase following an engine failure could result in loss of directional control and should not be accomplished unless, in the opinion of the captain, terrain clearance cannot be assured. This is because the takeoff speeds consider VMCG and VMCA only at the fixed derate level of thrust."</p>
+        <p>Combined: "Although the ATM takeoff thrust setting is not considered a takeoff operating limit, the selected fixed derate is still considered a takeoff operating limit. This is because takeoff speeds consider VMCG and VMCA only at the fixed derate level of thrust. If an engine failure occurs during takeoff, any thrust increase beyond the fixed derate limit could result in loss of directional control and should not be accomplished unless in the opinion of the captain, terrain clearance cannot be assured." Then: "On airplanes with the double derate option, Boeing recommends that the thrust levers not be advanced since the fixed derate limit is not displayed on engine or flight instruments. However, if operators have developed a procedure that makes the fixed derate immediately available to the crew, thrust may be advanced to the fixed derate limit only." "On airplanes without the double derate option, the reference N1 bug shows the fixed derate limit. Thrust may be advanced to the fixed derate limit only." The FCOM says TO 2 and D-TO 2 exist only for engines authorized two fixed derates (FCOM 4.10.22), so check the fleet and any company procedure for the double derate case <span class="v">VERIFY</span>.</p>
+        <p>Link: engine-out acceleration height and flap retraction are on slide 9; THR HLD manual lever movement on slide 14. Assessment: PSD (does the crew know before takeoff whether thrust may be increased?), COM (does the briefing assign the decision to the captain?).</p></div>
+    </section>
+
+    <!-- 17 WHAT THE GWC GIVES -->
+    <section class="slide gc" data-stage="3" data-comp="KNO*,PRO">
+      <p class="eyebrow">Stage 3 · The Gross Weight Chart</p>
+      <h1>What the GWC gives you</h1>
+      <div class="cols3">
+        <section class="col rv h" data-step="1">
+          <p class="tag">It provides</p>
+          <ul>
+            <li class="sm"><b>Max TOW</b><span class="d">Per airport, runway, intersection (marked by a letter on the airport chart)</span></li>
+            <li class="sm"><b>Speeds and thrust</b><span class="d">Takeoff speeds, reduced V1 on wet and contaminated runways, de-rate and assumed temperature</span></li>
+            <li class="sm"><b>Engine-out data</b><span class="d">Engine failure departure procedure, flap retraction height</span></li>
+          </ul>
+        </section>
+        <section class="col rv h" data-step="2">
+          <p class="tag">Company rules</p>
+          <ul>
+            <li class="sm"><b>Speeds</b><span class="d">Calculate takeoff speeds from the GWC for de-rate and assumed temperature, then set up the FMC (OM-B 5)</span></li>
+            <li class="sm"><b>Engine-out climb</b><span class="d">Use the GWC or OPT (if available) to confirm obstacle and ATC constraints</span></li>
+            <li class="sm"><b>Weight</b><span class="d">Always check TOW against the GWC, with runway conditions</span></li>
+          </ul>
+        </section>
+        <section class="col rv h" data-step="3">
+          <p class="tag">Already inside</p>
+          <ul>
+            <li class="sm"><b>Corrections</b><span class="d">Wind 50% and 150%, alignment distance, bleeds, listed system penalties</span></li>
+            <li class="sm"><b>Improved climb</b><span class="d">Its effect on runway and obstacles</span></li>
+            <li class="sm"><b>Not covered?</b><span class="d">Airport or conditions not in the GWC: calculate from FCOM or AOM charts</span></li>
+          </ul>
+        </section>
+      </div>
+      <p class="fn">Changes to takeoff points listed in the GWC need permission (OM-A, Takeoff). GWC = Gross Weight Chart Manual (OM-A, OM-B abbreviations).</p>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Sources: OM-B Ch.5 Flight Planning (items on takeoff speed and performance documents), OM-B 5.5.2 Intersection Takeoff, 5.5.3 Selection of Takeoff Configuration, Thrust and Speeds; OM-A Ch.15 Takeoff. The contents of each GWC page itself were not available in the manual library, so confirm the "It provides" column against the current GWC before presenting.</p></div>
+    </section>
+
+    <!-- 18 GWC PAGE 1 -->
+    <section class="slide two" data-stage="3" data-comp="PRO*,KNO,SAW">
+      <div class="left">
+        <div class="ph-box"><span>INSERT GWC PAGE 1<br>"How to use"</span><small>Screenshot from the current Gross Weight Chart.<br>Circle the table headings as you teach each step.</small></div>
+      </div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · GWC first page</p>
+        <h1>How to read it</h1>
+        <p class="mini" style="margin-top:8px"><span class="v">DRAFT</span> Order of reading is a frame. Replace with the wording on the GWC "how to use" page.</p>
+        <ol class="chain tight">
+          <li class="rv" data-step="1"><span class="k">1</span><span>Find the airport page, then runway or intersection letter</span></li>
+          <li class="rv" data-step="2"><span class="k">2</span><span>Pick the runway state: dry, wet or contaminated</span></li>
+          <li class="rv" data-step="3"><span class="k">3</span><span>Pick flap and thrust option (full, de-rate, improved climb if shown)</span></li>
+          <li class="rv" data-step="4"><span class="k">4</span><span>Enter OAT, wind, QNH and corrections: read max TOW and which limit sets it</span></li>
+          <li class="rv" data-step="5"><span class="k">5</span><span>Read speeds and any thrust setting</span></li>
+          <li class="rv" data-step="6"><span class="k">6</span><span>Read the engine failure procedure and flap retraction height</span></li>
+        </ol>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>The Gross Weight Chart manual is not in 02 Current Manuals, so this slide has no copied content. Paste a screenshot of the first "how to use" page on the left and match the steps on the right to it. Delete steps the page does not contain and add any it does.</p>
+        <p>Teach with the page on screen, one heading at a time. Ask the pilot to point at where each input goes before moving on.</p></div>
+    </section>
+
+    <!-- 19 EXERCISE -->
+    <section class="slide gc" data-stage="4" data-comp="PRO*,KNO,SAW,PSD">
+      <p class="eyebrow">Stage 4 · Exercise</p>
+      <h1>Open the GWC and answer</h1>
+      <div class="scen">Scenario: <span class="fld" style="min-width:300px"></span> departure, runway <span class="fld" style="min-width:90px"></span>, OAT <span class="fld" style="min-width:90px"></span>, wind <span class="fld" style="min-width:120px"></span>, <span class="fld" style="min-width:110px"></span></div>
+      <div class="exs">
+        <div class="ex rv h" data-step="1" data-comp="PRO*"><span class="n">1</span><span>What is the max TOW for this runway, flap and thrust?</span><span class="ans">answer:</span></div>
+        <div class="ex rv h" data-step="2" data-comp="KNO*"><span class="n">2</span><span>Which limit sets it: field, climb, obstacle, brake energy or tire speed?</span><span class="ans">answer:</span></div>
+        <div class="ex rv h" data-step="3" data-comp="PSD*,PRO"><span class="n">3</span><span>Planned TOW is below it. Can you use de-rate or assumed temperature?</span><span class="ans">answer:</span></div>
+        <div class="ex rv h" data-step="4" data-comp="PRO*,SAW"><span class="n">4</span><span>What are the speeds, and the engine failure procedure and flap retraction height?</span><span class="ans">answer:</span></div>
+        <div class="ex rv h" data-step="5" data-comp="SAW*,KNO"><span class="n">5</span><span>The runway turns wet. What changes in the chart?</span><span class="ans">answer:</span></div>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Before class, choose one real Nok Air departure and fill the scenario line and the answer key from the current GWC. Hand the pilot the GWC and let them find the page themselves. Suggested probes: item 2, where is the limit code shown? Item 3, what in the GWC confirms the thrust is enough? Item 5, which column changes and what happens to V1?</p>
+        <p>Answers are left blank because the GWC pages are not in the manual library and values change with each revision.</p></div>
+    </section>
+
+    <!-- 20 GWC VS OPT -->
+    <section class="slide gc" data-stage="3" data-comp="KNO*,PRO,PSD">
+      <p class="eyebrow">Stage 3 · Boeing OPT</p>
+      <h1>OPT compared with the GWC</h1>
+      <table class="tbl">
+        <tr><th></th><th>GWC</th><th>Boeing OPT</th></tr>
+        <tr class="rv h" data-step="1"><td>What it is</td><td>Gross Weight Chart Manual: published tables per airport and runway</td><td>Onboard Performance Tool (acronym in FCOM and FCTM). Software that computes takeoff data <span class="v">VERIFY</span></td></tr>
+        <tr class="rv h" data-step="2"><td>Company rule</td><td>Use it to calculate takeoff speed with de-rate or assumed temperature, and to check engine-out climb</td><td>May be used with the GWC to check engine-out climb, "if available" (OM-B 5)</td></tr>
+        <tr class="rv h" data-step="3"><td>Inputs</td><td>Look up runway, flap, OAT, wind, corrections in the tables</td><td>Enter actual conditions in the tool <span class="v">VERIFY</span></td></tr>
+        <tr class="rv h" data-step="4"><td>Gives</td><td>Max TOW, speeds, thrust options, engine failure procedure and flap retraction height</td><td>Takeoff weight, speeds, thrust and engine-out data <span class="v">VERIFY</span></td></tr>
+        <tr class="rv h" data-step="5"><td>If they differ</td><td colspan="2"><span class="v">VERIFY</span> Company policy on discrepancies. Do not choose the more favorable answer</td></tr>
+      </table>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>What the manuals confirm: OM-B Ch.5 names GWC or OPT (if available) as approved documents for the engine-out climb check, and requires the GWC for takeoff speeds with de-rate or assumed temperature. FCOM and FCTM list OPT as "Onboard Performance". The library contains no OPT user guide, so the OPT column is general knowledge: confirm it with the Flight Operations performance team and, if you have it, show a live demonstration or screenshots of the tool.</p>
+        <p>Good discussion question: "What would make you trust a tool result over a chart result, or the other way round?" Link to SAW and PSD.</p></div>
+    </section>
+
+    <!-- 21 REFERENCES -->
+    <section class="slide gc" data-stage="3" data-comp="KNO*,PRO">
+      <p class="eyebrow">Stage 3 · References</p>
+      <h1>Where it is written</h1>
+      <div class="cols3">
+        <section class="col rv h" data-step="1">
+          <p class="tag">Company</p>
+          <ul>
+            <li><b>OM-B MN4-FLO-0005</b>, Issue 04 Rev 00<span class="d">Ch.5: GWC use, 5.5.2 intersection takeoff, 5.5.3 thrust, flap, V1</span></li>
+            <li><b>OM-A MN4-FLO-0004</b><span class="d">Ch.15 Supplementary Data, Takeoff: balanced takeoff, limits, obstacle and climb factors <span class="v">VERIFY ISSUE 08</span></span></li>
+            <li><b>SOP MN4-FLO-0025</b>, Issue 04<span class="d">Ch.34 thrust reduction and acceleration height</span></li>
+          </ul>
+        </section>
+        <section class="col rv h" data-step="2">
+          <p class="tag">Regulation</p>
+          <ul>
+            <li><b>Operator performance rules</b><span class="d">Basis for takeoff distance, climb and obstacle clearance requirements quoted in OM-A <span class="v">VERIFY REG REF</span></span></li>
+            <li><b>AFM</b><span class="d">Certified performance data</span></li>
+          </ul>
+        </section>
+        <section class="col rv h" data-step="3">
+          <p class="tag">Boeing</p>
+          <ul>
+            <li><b>FCOM Performance Dispatch</b><span class="d">Takeoff: least of five limits, tire speed and brake energy tables</span></li>
+            <li><b>FCOM FMC preflight</b><span class="d">TAKEOFF REF: ACCEL HT and EO ACCEL HT</span></li>
+            <li><b>FCTM Ch.3</b><span class="d">Flap retraction, engine inoperative; engine failure during reduced thrust takeoff</span></li>
+          </ul>
+        </section>
+      </div>
+      <p class="fn">VERIFY marks items to confirm against the current revision before the session. Gross Weight Chart manual: current edition, not in the manual library.</p>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Revisions used: OM-B Issue 04 Rev 00 (30 Jan 2026), SOP Issue 04 (07 Aug 2026), FCOM Rev 24 (05 Nov 2026; Rev 23 of 02 Jun 2026 is also in the library), FCTM Rev 25 (05 Apr 2026). Reduced thrust references with page numbers are on slide 22. The OM-A Chapter 15 text came from Issue 07; Issue 08 Rev 00 was searched and its text did not show the same chapter, so confirm where it now sits.</p></div>
+    </section>
+
+    <!-- 22 REFERENCES REDUCED THRUST -->
+    <section class="slide gc" data-stage="3" data-comp="KNO*,PRO">
+      <p class="eyebrow">Stage 3 · References</p>
+      <h1>Where reduced thrust is written</h1>
+      <div class="cols3">
+        <section class="col rv h" data-step="1">
+          <p class="tag">Company</p>
+          <ul>
+            <li class="sm"><b>OM-B</b> | 5.5.3(c), (d), (e) | 5-12, 5-13<span class="d">25% limit, ATM method, de-rated thrust, GWC check</span></li>
+            <li class="sm"><b>SOP</b> | 11 Preflight | 11-3<span class="d">Speeds from the GWC for de-rate and assumed temperature, then FMC setup</span></li>
+            <li class="sm"><b>SOP</b> | 34 | 34-1<span class="d">Minimum thrust reduction height 1,000 ft AGL</span></li>
+            <li class="sm"><b>OM-A Issue 07</b> | Ch.15 | 15-20<span class="d">Reduced thrust increases runway length <span class="v">VERIFY ISSUE 08</span></span></li>
+          </ul>
+        </section>
+        <section class="col rv h" data-step="2">
+          <p class="tag">Boeing FCOM Rev 24</p>
+          <ul>
+            <li class="sm"><b>PI</b> | General, ATM tables | PI.10.13, PI.10.14<span class="d">22K derate ATM: PI.10.26. HS-DBP: PI.20</span></li>
+            <li class="sm"><b>PI</b> | Text, Takeoff Speeds | PI.16.1<span class="d">VMCG: derate, not ATM</span></li>
+            <li class="sm"><b>SP</b> | Adverse Weather | SP.16.1<span class="d">Wet and contaminated runway</span></li>
+            <li class="sm"><b>4</b> | Automatic Flight | 4.10.21, 4.10.22, 4.20.11, 4.20.12<span class="d">Thrust modes, THR HLD, second TO/GA press</span></li>
+            <li class="sm"><b>11</b> | FMC | 11.32.2 to 11.32.4, 11.40.39 to 11.40.41, 11.41.28, 11.41.29<span class="d">Thrust limits, N1 LIMIT page, reduced climb</span></li>
+          </ul>
+        </section>
+        <section class="col rv h" data-step="3">
+          <p class="tag">Boeing FCTM Rev 25</p>
+          <ul>
+            <li class="sm"><b>Ch.3</b> | Reduced and Derated Takeoff Thrust | 3.20 to 3.22<span class="d">ATM, fixed derate, combination, THR HLD</span></li>
+            <li class="sm"><b>Ch.3</b> | Thrust reference change | 3.33<span class="d">Check TO changes to CLB or reduced climb</span></li>
+            <li class="sm"><b>Ch.3</b> | Engine failure, reduced thrust | 3.44<span class="d">ATM, fixed derate, combined</span></li>
+            <li class="sm"><b>Ch.4</b> | Reduced Climb Thrust | 4.1<span class="d">CLB 1, CLB 2, 500 fpm</span></li>
+          </ul>
+        </section>
+      </div>
+      <p class="fn">FCOM page numbers are from Rev 24 (effective 05 Nov 2026) and change between revisions: re-check them after any revision. Gross Weight Chart and OPT pages: not in the manual library.</p>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Format [Manual | Section | Page]. Revisions read: FCOM MN2-FLO-0021 Rev 24 (05 Nov 2026), FCTM MN3-LAD-0031 Rev 25 (05 Apr 2026), OM-B MN4-FLO-0005 Issue 04 Rev 00 (30 Jan 2026), SOP MN4-FLO-0025 Issue 04 Rev 00 (07 Aug 2026), OM-A MN4-FLO-0004 Issue 07 Rev 01 for Chapter 15 (the Issue 08 file in the library has no Chapter 15 performance text). The FCOM Rev 23 file is also in the library; Rev 24 is later and is the one used, and its section and page numbers differ from Rev 23 (for example, the PI chapter packages were renumbered).</p>
+        <p>FCOM effectivity: the PI tables read here are performance package 10 (CFM56-7B24) for HS-DBQ, DBT, DBU, DBV, DBW, DBX, DBY, DBZ. HS-DBP uses package 20 (CFM56-7B26). Some FCOM Automatic Flight pages are split by tabulation number (YR339, YS823 versus YV081 to YW351).</p></div>
+    </section>
+
+    <!-- 23 FLIGHT DECK -->
+    <section class="slide gp" data-stage="4" data-comp="PRO*,SAW,PSD,KNO">
+      <p class="eyebrow">Stage 4 · How to perform</p>
+      <h1>Plan, enter, brief, fly</h1>
+      <div class="phases">
+        <div class="panel phase rv h" data-step="1" data-comp="PRO*,KNO">
+          <div class="ph">Plan</div><h3>Get the numbers</h3>
+          <ul><li>Max TOW and limit from GWC or OPT</li><li>Runway state, flap, thrust option</li><li>Check margin before using reduced thrust</li></ul>
+        </div>
+        <div class="panel phase rv h" data-step="2" data-comp="PRO*,SAW">
+          <div class="ph">Enter</div><h3>Set up the FMC</h3>
+          <ul><li>Thrust method, speeds, %N1 check</li><li>ACCEL HT</li><li>EO ACCEL HT from approved data</li><li>Thrust reduction altitude</li></ul>
+        </div>
+        <div class="panel phase rv h" data-step="3" data-comp="SAW*,PSD,COM">
+          <div class="ph">Brief</div><h3>Engine-out plan</h3>
+          <ul><li>EOSID, special engine failure procedure, or flap retraction height</li><li>Who calls what at acceleration height</li></ul>
+        </div>
+        <div class="panel phase rv h" data-step="4" data-comp="PRO*,FPM,WLM">
+          <div class="ph">Fly</div><h3>In the simulator</h3>
+          <ul><li>Engine failure after V1</li><li>Hold V2 to EO ACCEL HT</li><li>Accelerate, retract flaps, max continuous thrust</li></ul>
+        </div>
+      </div>
+      <p class="pm">Simulator exercise: use the same GWC numbers from the exercise, fail an engine just after V1, and debrief the height flown against the briefed one.</p>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>FCOM FMC preflight lists "Verify or enter an acceleration height" and "Verify or enter an engine out acceleration height" in the preflight steps, and FCOM normal procedures call for the flap setting at acceleration height. The default EO ACCEL HT comes from airline policy in the FMC, so verify it against the GWC or OPT.</p>
+        <p>Instructor setup for the simulator part is a suggestion: choose a loaded takeoff on a runway whose GWC page shows an engine failure procedure. Confirm the scenario with the session plan.</p>
+        <p>For a reduced thrust takeoff use the checklist on slide 24.</p></div>
+    </section>
+
+    <!-- 24 REDUCED THRUST CHECKLIST -->
+    <section class="slide gp" data-stage="4" data-comp="PRO*,SAW,KNO,COM">
+      <p class="eyebrow">Stage 4 · Reduced thrust takeoff</p>
+      <h1>Confirm, enter, check, brief, fly</h1>
+      <ol class="chk-list">
+        <li class="rv" data-step="1" data-comp="PRO*,PSD"><span class="k">1</span><span><b>Confirm</b> the thrust method in the GWC or OPT: margin, runway state, method allowed<span class="r">OM-B | 5.5.3(e) | 5-13 · SOP | 11 | 11-3</span></span></li>
+          <li class="rv" data-step="2" data-comp="PRO*"><span class="k">2</span><span><b>Enter</b> derate and/or selected temperature on the N1 LIMIT page, then speeds for that rating<span class="r">FCOM | 11.40.39 to 11.40.41 · Crosswind briefing, slide 6</span></span></li>
+        <li class="rv" data-step="3" data-comp="SAW*,PRO"><span class="k">3</span><span><b>Cross-check</b> the %N1 against the table. CDU and upper display may differ by 0.1%<span class="r">FCOM | PI.10.13, PI.10.14 · 11.40.41</span></span></li>
+        <li class="rv" data-step="4" data-comp="COM*,LTW,KNO"><span class="k">4</span><span><b>Brief</b> the method, what the limit is, and who may add thrust after an engine failure<span class="r">FCTM | 3.44</span></span></li>
+        <li class="rv" data-step="5" data-comp="FPM*,PRO"><span class="k">5</span><span><b>Takeoff:</b> TO/GA, A/T in N1, THR HLD at 84 KIAS<span class="r">FCOM | 4.20.11</span></span></li>
+        <li class="rv" data-step="6" data-comp="FPA*,PRO"><span class="k">6</span><span><b>THR HLD</b> changes to ARM at 800 ft AFE. N1 switch, or thrust reduction altitude, gives climb thrust<span class="r">FCOM | 4.20.12</span></span></li>
+        <li class="rv" data-step="7" data-comp="PRO*,SAW"><span class="k">7</span><span><b>Climb thrust:</b> check TO changes to CLB, or to the reduced climb mode<span class="r">FCTM | 3.33</span></span></li>
+      </ol>
+      <p class="mini">Order assembled from the cited sources, not a company checklist. <span class="v dv">DERIVED</span></p>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p><span class="v dv">DERIVED</span> The sequence is assembled by the instructor from separate manual statements; each line carries its own reference. It is not an approved checklist and does not replace the Before Start, Before Takeoff or Takeoff procedures in the SOP and FCOM. Do not teach it as a call-and-response.</p>
+        <p>1. Confirm: OM-B 5.5.3(e), de-rated thrust only after a check of the GWC confirms the thrust is sufficient for weight, climb performance and runway. SOP MN4-FLO-0025 chapter 11: pilots calculate takeoff speed using the GWC for de-rated thrust and assumed temperature, then complete FMC setup. If the GWC page for the departure is not available, the thrust method cannot be confirmed <span class="v">VERIFY</span>.</p>
+        <p>2. Enter: link to the Crosswind Takeoff and Landing briefing, slide 6, for the CDU entry. Takeoff speeds must be for the selected rating and assumed temperature (FCTM 3.20); a new rating after speeds are set shows NO VSPD (FCOM 11.40.40).</p>
+        <p>3. Cross-check: the printed table is FCOM Performance Inflight, Assumed Temperature Reduced Thrust, PI.10.13 to PI.10.14. The "0.1% N1 difference between the CDU and the upper display unit is permissible" statement is FCOM 11.40.41. The cross-check itself as a step is DERIVED.</p>
+        <p>4. Brief: FCTM 3.44 (slide 16). The brief wording is an INSTRUCTOR OPTION <span class="v io">INSTRUCTOR OPTION</span>.</p>
+        <p>5 to 7: FCOM 4.20.11 and 4.20.12 (84 KIAS THR HLD; 800 ft AFE to ARM; N1 switch; thrust reduction altitude), FCTM 3.33 (verify the thrust reference change). Company minimum thrust reduction height 1,000 ft AGL (SOP 34-1).</p>
+        <p>Observation points: PRO (was the method confirmed before entry?), SAW (cross-check done, thrust mode annunciation read), COM (engine failure thrust decision briefed), FPA (autothrottle modes understood).</p></div>
+    </section>
+
+    <!-- 25 ERRORS -->
+    <section class="slide s9" data-stage="4" data-comp="PRO*,KNO,SAW,PSD">
+      <div class="left">
+        <p class="eyebrow">Stage 4 · Common errors</p>
+        <h1>Read the error back to the chain</h1>
+        <div class="errs">
+          <div class="erow head"><span>What you see</span><span>Why it happens</span><span>Fix</span></div>
+          <div class="erow rv h" data-step="1" data-comp="PRO*,SAW"><b>Weight from the wrong column</b><span>Wrong runway letter, state, flap or OAT</span><span class="fx">Re-read each heading; name the limit</span></div>
+          <div class="erow rv h" data-step="2" data-comp="PRO*,KNO"><b>Reduced thrust without a check</b><span>Margin treated as free</span><span class="fx">GWC must confirm thrust; check runway state and method (slide 13)</span></div>
+          <div class="erow rv h" data-step="3" data-comp="PRO*,SAW"><b>Default EO ACCEL HT left in</b><span>Value not from approved data</span><span class="fx">Enter the GWC or OPT value</span></div>
+          <div class="erow rv h" data-step="4" data-comp="KNO*,PSD"><b>Improved climb chosen on a short runway</b><span>Higher V2 lengthens takeoff distance</span><span class="fx">Check which limit is binding first</span></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="debrief">
+          <h3>Debrief prompts</h3>
+          <ol>
+            <li class="rv h" data-step="5" data-comp="SAW*">Which limit set the weight, and how did you know?</li>
+            <li class="rv h" data-step="6" data-comp="PSD*">What did you do with the margin, and why?</li>
+            <li class="rv h" data-step="7" data-comp="KNO*">Where was the engine-out height flown against the briefed one?</li>
+          </ol>
+        </div>
+      </div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Rows are typical errors drawn from the manual rules in this briefing, not from event data. Ask the pilot to say which row they are most likely to make. Tie answers to PRO (the procedure), KNO (the why), SAW (cross-check) and PSD (the decision on the margin).</p></div>
+    </section>
+
+    <!-- 26 SUMMARY -->
+    <section class="slide sm" data-stage="0" data-comp="KNO*,PRO*,PSD">
+      <p class="eyebrow">Summary</p>
+      <h1>What to take away</h1>
+      <div class="stats">
+        <div class="panel stat"><div class="num">5</div><div class="capt">Limits: field, climb, obstacle, brake energy, tire speed</div></div>
+        <div class="panel stat"><div class="num tol3">ASD =<br>TOD</div><div class="capt">Balanced V1: minimum runway at a given thrust and flap</div></div>
+        <div class="panel stat"><div class="num">400 ft</div><div class="capt">Lowest engine-out acceleration height</div></div>
+        <div class="panel stat"><div class="num tol3">25% max<br>thrust cut</div><div class="capt">Derate or ATM, only if the GWC allows. A derate is a limit, ATM is not</div></div>
+      </div>
+      <p class="why rv h" data-step="1">Max takeoff weight is the lowest of five limits. A balanced V1 gives the most weight; the margin left can buy reduced thrust, but only after the GWC check.</p>
+      <p class="sum2 rv h" data-step="2">Two methods, one limit. ATM is not allowed on contaminated runways; for a VMCG limit choose a derate.</p>
+      <div class="remember rv h" data-step="3">Chart gives the numbers. Enter, brief, then fly it.</div>
+      <div class="notes"><h4>Instructor notes</h4>
+        <p>Close with the one sentence to remember. Then move to the simulator. The 25% is confirmed in OM-B 5.5.3(c) (5-12) and FCOM 11.32.3. Confirm 400 ft against the current FCTM Ch.3 before presenting.</p></div>
+    </section>
+
+    <footer class="foot">
+      <div class="count" id="count"></div>
+      <div class="credit">© Capt. Supakit Punyangam · Do not copy or distribute without permission</div>
+      <div class="corner">
+        <svg class="wheelc" id="wheel" viewBox="0 0 200 200" role="img" aria-label="Competency pyramid with communication and leadership arrows, assessed ones highlighted"></svg>
+        <div class="cgrid" id="cgrid" aria-label="Nine competencies grid, assessed ones highlighted"></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div id="controls" role="toolbar" aria-label="Presentation controls">
+  <button type="button" data-act="prev" aria-label="Previous">← Prev</button>
+  <button type="button" data-act="next" aria-label="Next">Next →</button>
+  <button type="button" data-act="all" aria-pressed="false" title="Reveal everything on this slide (A)">Reveal all</button>
+  <button type="button" data-act="notes" aria-pressed="false" title="Instructor notes (N)">Notes</button>
+  <button type="button" data-act="theme" title="Light or dark (T)">Theme</button>
+  <button type="button" data-act="full" id="fullBtn" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<aside id="notes" hidden aria-label="Instructor notes"></aside>
+
+<script>
+(function () {
+  var COMPS = [
+    ['KNO', 'Application of Knowledge'], ['FPM', 'Aeroplane Flight Path Management, Manual Control'], ['FPA', 'Aeroplane Flight Path Management, Automation'],
+    ['PRO', 'Application of Procedures and Compliance with Regulations'], ['WLM', 'Workload Management'], ['SAW', 'Situation Awareness and Management of Information'],
+    ['PSD', 'Problem Solving and Decision Making'], ['COM', 'Communication'], ['LTW', 'Leadership and Teamwork']
+  ];
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var stage = $('#stage'), vp = $('#viewport');
+  var slides = $$('.slide');
+  var si = 0, st = 0, all = false;
+  function fit() { var s = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080); stage.style.setProperty('--s', s > 0 ? s : 1); }
+  function buildGrid(el) {
+    el.innerHTML = COMPS.map(function (c) {
+      return '<div class="cell" data-c="' + c[0] + '" title="' + c[1] + '"><span class="c">' + c[0] + '</span><span class="n">' + c[1] + '</span></div>';
+    }).join('');
+  }
+  function paintGrid(el, spec) {
+    var m = {};
+    (spec || '').split(',').forEach(function (x) { if (!x) return; m[x.replace('*', '')] = x.indexOf('*') > -1 ? 'p' : 's'; });
+    $$('.cell, .seg', el).forEach(function (c) { c.classList.remove('p', 's'); var k = m[c.dataset.c]; if (k) c.classList.add(k); });
+  }
+  function buildWheel(el) {
+    var out = '', order = ['PSD', 'SAW', 'WLM', 'PRO', 'FPA', 'FPM', 'KNO'];
+    var names = {}; COMPS.forEach(function (c) { names[c[0]] = c[1]; });
+    var top = 38, bot = 150, h = (bot - top) / order.length;
+    function wAt(y) { return 46 + 74 * (y - top) / (bot - top); }
+    order.forEach(function (code, i) {
+      var y0 = top + i * h, y1 = y0 + h, w0 = wAt(y0) / 2, w1 = wAt(y1) / 2;
+      var pts = [(100 - w0), y0, (100 + w0), y0, (100 + w1), y1, (100 - w1), y1].map(function (n) { return n.toFixed(1); });
+      var poly = pts[0] + ',' + pts[1] + ' ' + pts[2] + ',' + pts[3] + ' ' + pts[4] + ',' + pts[5] + ' ' + pts[6] + ',' + pts[7];
+      out += '<g class="seg" data-c="' + code + '"><title>' + names[code] + '</title><polygon class="sh" points="' + poly + '"/><text x="100" y="' + ((y0 + y1) / 2 + 4.2).toFixed(1) + '">' + code + '</text></g>';
+    });
+    var R = 92, C = 100;
+    function pt(d) { var a = d * Math.PI / 180; return [C + R * Math.sin(a), C - R * Math.cos(a)]; }
+    function arrow(code, d0, d1, ty) {
+      var a = pt(d0), b = pt(d1), r = d1 * Math.PI / 180;
+      var tx = Math.cos(r), tyv = Math.sin(r), nx = -tyv, ny = tx;
+      var tip = [b[0] + tx * 18, b[1] + tyv * 18], l = [b[0] + nx * 13, b[1] + ny * 13], rr = [b[0] - nx * 13, b[1] - ny * 13];
+      return '<g class="seg" data-c="' + code + '"><title>' + names[code] + '</title>' +
+        '<path class="ar" d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '"/>' +
+        '<polygon class="ah" points="' + tip[0].toFixed(1) + ',' + tip[1].toFixed(1) + ' ' + l[0].toFixed(1) + ',' + l[1].toFixed(1) + ' ' + rr[0].toFixed(1) + ',' + rr[1].toFixed(1) + '"/>' +
+        '<text class="at" x="100" y="' + ty + '">' + code + '</text></g>';
+    }
+    out += arrow('COM', -60, 56, 12.6);
+    out += arrow('LTW', 120, 236, 196.4);
+    el.innerHTML = out;
+  }
+  function maxStep(sl) { var m = 0; $$('[data-step]', sl).forEach(function (e) { m = Math.max(m, +e.dataset.step); }); return m; }
+  var cgrid = $('#cgrid'), bigGrid = $('#bigGrid'), notes = $('#notes'), wheel = $('#wheel');
+  buildGrid(cgrid); buildGrid(bigGrid); buildWheel(wheel);
+
+  function render() {
+    var sl = slides[si], max = maxStep(sl), eff = all ? max : st;
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === si); });
+    $$('[data-step]', sl).forEach(function (e) {
+      var n = +e.dataset.step;
+      e.classList.toggle('on', n <= eff);
+      e.classList.toggle('cur', eff > 0 && n === eff);
+    });
+    var spec = sl.dataset.comp;
+    if (eff > 0) {
+      var cur = $$('[data-step]', sl).filter(function (e) { return +e.dataset.step === eff && e.dataset.comp; })[0];
+      if (cur) spec = cur.dataset.comp;
+    }
+    paintGrid(cgrid, spec); paintGrid(wheel, spec);
+    if ($('#bigGrid', sl)) paintGrid(bigGrid, sl.dataset.comp);
+    $$('.stages li').forEach(function (li) { li.classList.toggle('on', li.dataset.s === sl.dataset.stage); });
+    var n = si + 1;
+    $('#count').innerHTML = '<b>' + (n < 10 ? '0' + n : n) + '</b> / ' + (slides.length < 10 ? '0' + slides.length : slides.length) + (max > 0 ? '  ·  ' + eff + '/' + max : '');
+    var nt = $('.notes', sl);
+    notes.innerHTML = nt ? nt.innerHTML : '';
+    $('[data-act="all"]').setAttribute('aria-pressed', String(all));
+  }
+  function next() { var max = maxStep(slides[si]); if (!all && st < max) { st++; } else if (si < slides.length - 1) { si++; st = 0; } render(); }
+  function prev() { if (!all && st > 0) { st--; } else if (si > 0) { si--; st = maxStep(slides[si]); } render(); }
+
+  /* balanced takeoff graph (schematic) */
+  var GX0 = 90, GX1 = 860, GY0 = 540, GH = 440;
+  function xp(x) { return GX0 + x * (GX1 - GX0); }
+  function yp(l) { return GY0 - l * GH; }
+  function asd(x) { return 0.30 + 0.70 * x * x; }
+  function go(x) { return 0.80 - 0.65 * x; }
+  var AEG = 0.40;
+  function req(x) { return Math.max(asd(x), go(x), AEG); }
+  function pth(fn) { var d = ''; for (var i = 0; i <= 50; i++) { var x = i / 50; d += (i ? 'L' : 'M') + xp(x).toFixed(1) + ' ' + yp(fn(x)).toFixed(1); } return d; }
+  var v1s = $('#v1s');
+  $('#pAsd').setAttribute('d', pth(asd)); $('#pGo').setAttribute('d', pth(go));
+  $('#pAeg').setAttribute('d', 'M' + xp(0) + ' ' + yp(AEG) + 'L' + xp(1) + ' ' + yp(AEG));
+  $('#pReq').setAttribute('d', pth(req));
+  $('#balPt').setAttribute('cx', xp(0.5)); $('#balPt').setAttribute('cy', yp(0.475));
+  $('#balTxt').setAttribute('x', xp(0.5)); $('#balTxt').setAttribute('y', yp(0.475) + 64);
+  function drawV1(v) {
+    v = Math.max(5, Math.min(95, +v)); var x = v / 100, y = yp(req(x));
+    $('#mkLine').setAttribute('x1', xp(x)); $('#mkLine').setAttribute('x2', xp(x));
+    $('#mkDot').setAttribute('cx', xp(x)); $('#mkDot').setAttribute('cy', y);
+    var w, t;
+    if (x < 0.44) { w = 'Go-limited'; t = 'V1 too low. The stop distance is short, but the engine-out go distance needs more runway.'; }
+    else if (x > 0.56) { w = 'Stop-limited'; t = 'V1 too high. The go distance is short, but the aircraft needs more runway to stop.'; }
+    else { w = 'Balanced'; t = 'Stop and go distances are equal. This is the shortest runway for this weight, thrust and flap. Reduced thrust needs more.'; }
+    $('#v1Word').textContent = w; $('#v1Txt').textContent = t;
+    $('#v1Bar').style.width = Math.min(100, req(x) / 0.8 * 100).toFixed(1) + '%';
+    v1s.value = v;
+    $$('.pre button', $('#s-bal')).forEach(function (b) { b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.v - v) < 1)); });
+  }
+  v1s.addEventListener('input', function () { drawV1(v1s.value); });
+  v1s.addEventListener('change', function () { v1s.blur(); });
+  $$('.pre button', $('#s-bal')).forEach(function (b) { b.addEventListener('click', function () { drawV1(b.dataset.v); b.blur(); }); });
+
+  /* limits chart (illustration) */
+  var LN = ['Field', 'Climb', 'Obstacle', 'Brake energy', 'Tire speed'];
+  var LP = { field: [0.52, 0.85, 0.8, 0.9, 0.95], climb: [0.95, 0.58, 0.85, 0.9, 0.8], obs: [0.9, 0.76, 0.5, 0.88, 0.95], brake: [0.92, 0.85, 0.9, 0.55, 0.95], tire: [0.95, 0.8, 0.9, 0.85, 0.6] };
+  function drawLim(key) {
+    var h = LP[key], mi = 0, out = '';
+    for (var i = 1; i < h.length; i++) if (h[i] < h[mi]) mi = i;
+    for (var j = 0; j < h.length; j++) {
+      var x = 110 + j * 155, top = 500 - h[j] * 400;
+      out += '<rect class="' + (j === mi ? 'gfx' : 'gfl') + '" x="' + x + '" y="' + top.toFixed(1) + '" width="110" height="' + (h[j] * 400).toFixed(1) + '" rx="3"/>' +
+        '<text class="gt m' + (j === mi ? ' a' : '') + '" x="' + (x + 55) + '" y="532" style="font-size:' + (j === 3 ? 18 : 20) + 'px">' + LN[j] + '</text>';
+    }
+    $('#limBars').innerHTML = out;
+    var ly = 500 - h[mi] * 400;
+    $('#limLine').setAttribute('y1', ly); $('#limLine').setAttribute('y2', ly);
+    $('#limTag').setAttribute('y', ly - 14);
+    $('#limNote').textContent = 'Limited by: ' + LN[mi] + '. Max takeoff weight sits at the lowest bar.';
+    $$('#limPre button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.p === key)); });
+  }
+  $$('#limPre button').forEach(function (b) { b.addEventListener('click', function () { drawLim(b.dataset.p); b.blur(); }); });
+
+  /* controls */
+  function effTheme() { var t = document.documentElement.getAttribute('data-theme'); if (t) return t; return window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  function toggleTheme() { var nt = effTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', nt); try { localStorage.setItem('gwcBriefTheme', nt); } catch (e) {} }
+  function toggleNotes() { notes.hidden = !notes.hidden; $('[data-act="notes"]').setAttribute('aria-pressed', String(!notes.hidden)); }
+  function toggleFull() { try { if (document.fullscreenElement) { document.exitFullscreen(); } else if (document.documentElement.requestFullscreen) { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  if (!document.fullscreenEnabled) $('#fullBtn').hidden = true;
+  $('#controls').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var a = b.dataset.act;
+    if (a === 'next') next(); else if (a === 'prev') prev();
+    else if (a === 'all') { all = !all; render(); }
+    else if (a === 'notes') toggleNotes(); else if (a === 'theme') toggleTheme(); else if (a === 'full') toggleFull();
+    b.blur();
+  });
+  document.addEventListener('keydown', function (e) {
+    var tg = e.target, tag = tg && tg.tagName;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    if (tag === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
+    var k = e.key, onBal = slides[si].id === 's-bal';
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') { e.preventDefault(); si = 0; st = 0; render(); }
+    else if (k === 'End') { e.preventDefault(); si = slides.length - 1; st = 0; render(); }
+    else if (k === 'ArrowUp' && onBal) { e.preventDefault(); drawV1(+v1s.value + 5); }
+    else if (k === 'ArrowDown' && onBal) { e.preventDefault(); drawV1(+v1s.value - 5); }
+    else if (k === 'n' || k === 'N') toggleNotes();
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === 't' || k === 'T') toggleTheme();
+    else if (k === 'a' || k === 'A') { all = !all; render(); }
+  });
+  var tx0 = null;
+  document.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx0 === null) return; var dx = e.changedTouches[0].clientX - tx0; tx0 = null;
+    if (Math.abs(dx) > 60 && !e.target.closest('input,button,#notes')) { if (dx < 0) next(); else prev(); }
+  }, { passive: true });
+  var idleT;
+  function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(function () { document.body.classList.add('idle'); }, 3000); }
+  ['pointermove', 'pointerdown'].forEach(function (ev) { document.addEventListener(ev, wake); });
+  try { var saved = localStorage.getItem('gwcBriefTheme'); if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved); } catch (e) {}
+  window.addEventListener('resize', fit);
+  fit(); drawV1(50); drawLim('field'); render(); wake();
+})();
+</script>
+</body>
+</html>

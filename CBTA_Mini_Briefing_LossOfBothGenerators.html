@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loss of Both Generators Briefing</title>
+<meta name="author" content="Capt. Supakit Punyangam">
+<meta name="version" content="1.0">
+<meta name="release-date" content="2026-11-15">
+<meta name="copyright" content="© Capt. Supakit Punyangam">
+<!-- © Capt. Supakit Punyangam. Loss of both engine driven generators mini briefing. Do not copy or distribute without permission. -->
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0D1521;--panel:#152033;--panel2:#1D2C45;--line:#2E3F5C;--fg:#EDF1F7;--muted:#9BA9BD;--accent:#FFC72C;--accent-ink:#13171F;--accent-text:#FFC72C;--accent-soft:rgba(255,199,44,0.16);--lift:#6DB7FF;--weight:#FF8F66;
+--f-body:'B612',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--f-mono:'B612 Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;--f-disp:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;color-scheme:dark;}
+html{height:100%;box-sizing:border-box}
+body{height:100%;box-sizing:border-box;margin:0;overflow:hidden;padding-left:16px;padding-right:16px;background:var(--bg);color:var(--fg);font-family:var(--f-body);}
+#viewport{position:relative;width:100%;height:100%;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;}
+.top{position:absolute;left:96px;right:96px;top:36px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.foot{position:absolute;left:96px;right:96px;bottom:30px;height:174px;display:flex;align-items:flex-end;justify-content:space-between}
+.s1 .by{margin:14px 0 0;font:700 24px/1.2 var(--f-mono);letter-spacing:.08em;color:var(--accent-text)}
+.slide{position:absolute;left:96px;right:96px;top:128px;height:742px;display:none}
+.slide.on{display:block}
+.eyebrow{margin:0 0 16px;font:700 22px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+h1{margin:0;font:700 76px/1 var(--f-disp);letter-spacing:.005em;text-wrap:balance}
+h3{margin:0 0 14px;font:700 26px/1.2 var(--f-body)}
+.hint{margin:14px 0 0;font-size:26px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px 28px}
+.v{display:inline-block;margin-left:8px;padding:3px 8px;border:1.5px solid var(--accent);border-radius:3px;font:700 15px/1 var(--f-mono);color:var(--accent-text);letter-spacing:.06em;vertical-align:2px;white-space:nowrap}
+.notes{display:none}
+.s1 h1{font-size:250px;line-height:.9;text-transform:uppercase;letter-spacing:.01em}
+.s1 .sub{margin:18px 0 0;font-size:40px;color:var(--muted)}
+.roadmap{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.roadmap .panel{padding:22px 26px}
+.roadmap .num{font:700 44px/1 var(--f-mono);color:var(--accent-text)}
+.roadmap .t{margin:12px 0 6px;font:700 30px/1.15 var(--f-body)}
+.roadmap .d{font-size:22px;line-height:1.35;color:var(--muted)}
+.s2 .wrap{display:grid;grid-template-columns:1fr 640px;gap:56px;margin-top:28px}
+.comp-list{display:grid;gap:14px;align-content:start;min-width:0}
+.comp{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;padding:18px 24px}
+.chip{display:grid;place-items:center;height:64px;border:1.5px solid var(--accent);border-radius:4px;font:700 28px/1 var(--f-mono);color:var(--accent-text);background:var(--accent-soft)}
+.chip.p{background:var(--accent);color:var(--accent-ink)}
+.comp .nm{font:700 28px/1.2 var(--f-body)}
+.comp .ob{margin-top:6px;font-size:24px;line-height:1.35;color:var(--muted)}
+.outcome{margin-top:4px;padding:20px 28px;background:var(--accent);color:var(--accent-ink);border-radius:6px;font:700 28px/1.3 var(--f-body)}
+.qs{display:grid;gap:14px;margin-top:22px}
+.q{display:grid;grid-template-columns:210px 1fr 130px;gap:28px;align-items:center;padding:18px 28px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.q .lv{font:700 20px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.q p{margin:0;font-size:38px;line-height:1.22}
+.q .chip{height:52px;font-size:22px}
+.s4.on{display:grid;grid-template-columns:900px 1fr;gap:64px}
+.s4 .left,.s4 .right{min-width:0}
+.chain{list-style:none;margin:14px 0 0;padding:0}
+.chain li{display:grid;grid-template-columns:52px 1fr;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:28px;line-height:1.2}
+.chain li .k{font:700 22px/1 var(--f-mono);color:var(--accent-text)}
+.chain li:last-child{border-bottom:0}
+.chain li:last-child span:last-child{font-weight:700}
+.mk-acc{fill:var(--accent-text)}
+.s5.on{display:grid;grid-template-columns:900px 1fr;gap:64px}
+.s5 .left,.s5 .right{min-width:0}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px}
+.col{min-width:0}
+.col .tag{margin:0 0 14px;font:700 22px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.col li{padding-bottom:16px;border-bottom:1px solid var(--line);font-size:28px;line-height:1.3}
+.col li:last-child{border-bottom:0}
+.col li b{font-family:var(--f-mono);font-size:25px}
+.col li .d{display:block;margin-top:6px;color:var(--muted);font-size:25px}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:26px}
+.phase{min-width:0}
+.phase .ph{font:700 20px/1 var(--f-mono);letter-spacing:.12em;color:var(--accent-text);text-transform:uppercase}
+.phase h3{margin:10px 0 14px;font-size:36px}
+.phase ul{margin:0;padding-left:26px;display:grid;gap:10px;font-size:27px;line-height:1.3}
+.tols{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:22px}
+.tol{display:flex;align-items:baseline;gap:12px;padding:14px 24px;background:var(--accent);color:var(--accent-ink);border-radius:4px}
+.tol span{font:700 20px/1 var(--f-mono);letter-spacing:.1em}
+.tol b{font:700 40px/1 var(--f-disp)}
+.s8.on{display:grid;grid-template-columns:1060px 1fr;gap:68px}
+.s8 .left,.s8 .right{min-width:0}
+.errs{display:grid;gap:10px;margin-top:22px}
+.erow{display:grid;grid-template-columns:330px 400px 1fr;gap:20px;padding:14px 20px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:23px;line-height:1.3}
+.erow.head{background:transparent;border-color:transparent;padding:0 20px;font:700 18px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.erow .fx{color:var(--accent-text);font-weight:700}
+.debrief{margin-top:22px;padding:28px;background:var(--panel);border:1px solid var(--accent);border-radius:6px}
+.debrief ol{margin:0;padding-left:36px;display:grid;gap:26px;font-size:32px;line-height:1.3}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:20px;margin-top:28px}
+.stat{padding:22px 26px}
+.stat .num{font:700 120px/.95 var(--f-disp);color:var(--lift);white-space:nowrap}
+.stat .num.tol3{font-size:60px;line-height:1.05}
+.stat .cap{margin-top:10px;font-size:24px;line-height:1.3;color:var(--muted)}
+.why{margin-top:26px;font-size:34px;line-height:1.35;max-width:1500px}
+.remember{margin-top:22px;padding:24px 32px;background:var(--accent);color:var(--accent-ink);border-radius:6px;font:700 44px/1.2 var(--f-disp)}
+
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#F2F5F9;--panel:#FFFFFF;--panel2:#E6ECF4;--line:#C5D0DF;--fg:#111B2B;--muted:#53617A;--accent:#FFC72C;--accent-ink:#13171F;--accent-text:#7A5200;--accent-soft:rgba(255,199,44,.35);--lift:#0B5FC0;--weight:#BF3B0B;color-scheme:light}}
+:root[data-theme="light"]{--bg:#F2F5F9;--panel:#FFFFFF;--panel2:#E6ECF4;--line:#C5D0DF;--fg:#111B2B;--muted:#53617A;--accent:#FFC72C;--accent-ink:#13171F;--accent-text:#7A5200;--accent-soft:rgba(255,199,44,.35);--lift:#0B5FC0;--weight:#BF3B0B;color-scheme:light}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body.idle{cursor:none}
+#stage{transform:scale(var(--s,1));transform-origin:50% 50%}
+.brand,.topic{font:700 20px/1 var(--f-mono);letter-spacing:.16em;color:var(--muted);white-space:nowrap}
+.stages{display:flex;gap:10px;list-style:none;margin:0;padding:0}
+.stages li{display:flex;gap:10px;align-items:baseline;font:400 20px/1 var(--f-mono);padding:12px 18px;border:1.5px solid var(--line);border-radius:4px;color:var(--muted)}
+.stages li b{font-weight:700}
+.stages li.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.credit{position:absolute;left:0;bottom:40px;font:400 17px/1 var(--f-mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap;opacity:.85;user-select:none}
+.count{font:400 22px/1 var(--f-mono);color:var(--muted)}
+.count b{color:var(--fg);font-weight:700}
+.corner{display:flex;align-items:flex-end;gap:24px}
+.cgrid{display:grid;grid-template-columns:repeat(3,54px);grid-auto-rows:54px;gap:6px}
+.wheel{display:block;width:174px;height:174px}
+.seg .sh{fill:var(--panel);stroke:var(--line);stroke-width:1.5;transition:fill .25s,stroke .25s}
+.seg .ar{fill:none;stroke:var(--line);stroke-width:14;transition:stroke .25s}
+.seg .ah{fill:var(--line);transition:fill .25s}
+.seg text{font:700 12.5px var(--f-mono);fill:var(--muted);text-anchor:middle}
+.seg text.at{font-size:10.5px;letter-spacing:.04em}
+.seg.p .sh{fill:var(--accent);stroke:var(--accent)}.seg.p .ar{stroke:var(--accent)}.seg.p .ah{fill:var(--accent)}.seg.p text{fill:var(--accent-ink)}
+.seg.s .sh{fill:var(--accent-soft);stroke:var(--accent)}.seg.s .ar{stroke:var(--accent);stroke-opacity:.45}.seg.s .ah{fill:var(--accent);fill-opacity:.45}.seg.s text{fill:var(--accent-text)}
+.cell{display:grid;place-items:center;align-content:center;border:1.5px solid var(--line);border-radius:3px;color:var(--muted);transition:background .25s,color .25s,border-color .25s}
+.cell .c{font:700 16px/1 var(--f-mono)}.cell .n{display:none}
+.cell.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cell.s{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text)}
+.cgrid.big{grid-template-columns:repeat(3,1fr);grid-auto-rows:172px;gap:10px}
+.cgrid.big .cell{padding:10px 12px;gap:8px;text-align:left;justify-items:start}
+.cgrid.big .cell .c{font-size:24px}
+.cgrid.big .cell .n{display:block;font:400 17px/1.25 var(--f-body)}
+.rv{opacity:0;transition:opacity .35s ease,transform .35s ease}
+.rv.h{transform:translateY(14px)}.rv.on{opacity:1}.rv.h.on{transform:none}
+.focus .rv.on:not(.cur){opacity:.5}
+.q.cur{border-color:var(--accent)}
+.fn{position:absolute;left:0;right:0;bottom:0;font-size:22px;color:var(--muted)}
+#controls{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:6px;z-index:20;transition:opacity .3s}
+body.idle #controls{opacity:0;pointer-events:none}
+#controls button{font:700 14px/1 var(--f-mono);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:4px;padding:10px 12px;cursor:pointer}
+#controls button:hover{border-color:var(--accent)}
+#controls button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:44vh;overflow:auto;z-index:15;background:var(--panel);border-top:2px solid var(--accent);font:400 17px/1.5 var(--f-body);color:var(--fg);padding:16px 24px 72px}
+#notes h4{margin:0 0 6px;font:700 14px/1 var(--f-mono);letter-spacing:.14em;color:var(--accent-text);text-transform:uppercase}
+#notes p{margin:0 0 8px;max-width:110ch}
+
+.s1 h1.long { font-size: 150px; line-height: 0.92; }
+.s1 .sub { font-size: 36px; }
+.s1 .by { font-size: 20px; }
+.s2 .wrap { margin-top: 20px; gap: 48px; }
+.s2 .comp-list { gap: 10px; }
+.s2 .comp { grid-template-columns: 110px 1fr; gap: 20px; padding: 12px 22px; }
+.s2 .chip { height: 52px; font-size: 26px; }
+.s2 .comp .nm { font-size: 25px; }
+.s2 .comp .ob { font-size: 21px; margin-top: 4px; line-height: 1.3; }
+.s2 .outcome { font-size: 25px; padding: 16px 24px; margin-top: 2px; }
+.s2 .cgrid.big { grid-auto-rows: 150px; }
+.s3 .q { padding: 16px 28px; }
+.s3 .q p { font-size: 34px; }
+.eb { fill: var(--panel); stroke: var(--line); stroke-width: 2; }
+.eb.pw { fill: var(--accent-soft); stroke: var(--accent-text); stroke-width: 2.5; }
+.eb.off { stroke-dasharray: 7 6; }
+.et { font: 700 19px var(--f-mono); fill: var(--fg); text-anchor: middle; }
+.et.m { fill: var(--muted); }
+.et.s { font-size: 17px; font-weight: 400; fill: var(--muted); }
+.et.h { font-size: 24px; fill: var(--accent-text); letter-spacing: 0.04em; }
+.et.l { text-anchor: start; }
+.et.big { font: 700 58px var(--f-disp); fill: var(--accent-text); }
+.ea { fill: none; stroke: var(--accent-text); stroke-width: 3.5; }
+.ea.off { stroke: var(--line); stroke-dasharray: 7 6; }
+.mk-off { fill: var(--line); }
+.dv { stroke: var(--line); stroke-width: 2; stroke-dasharray: 3 7; }
+.bugg { fill: #3FBF7F; } .bugw { fill: var(--fg); } .bugy { fill: var(--accent-text); }
+.stat2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; }
+.stat2 .stat { padding: 18px 22px; }
+.stat2 .num { font-size: 96px; }
+.stat2 .cap { font-size: 21px; }
+.chain li .sb { display: block; margin-top: 4px; font-size: 21px; font-weight: 400; color: var(--muted); }
+.chain.tight li { font-size: 26px; padding: 8px 0; }
+.chain.tight li .k { font-size: 22px; }
+.src { margin-top: 12px; font: 400 17px/1.3 var(--f-mono); color: var(--muted); letter-spacing: 0.02em; }
+.s4 .right h1, .s5 .right h1 { font-size: 66px; }
+.rulebox { margin-top: 18px; padding: 18px 24px; background: var(--accent); color: var(--accent-ink); border-radius: 6px; font: 700 24px/1.3 var(--f-body); }
+.sflow h1 { font-size: 56px; }
+.flow { display: grid; gap: 10px; margin-top: 14px; }
+.fc { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 18px; font-size: 20px; line-height: 1.28; min-width: 0; }
+.fc h3 { margin: 0 0 6px; font: 700 19px/1.2 var(--f-mono); letter-spacing: 0.03em; color: var(--accent-text); }
+.fc .a { display: block; padding: 2px 0; }
+.fc .a b { font-family: var(--f-mono); font-size: 18px; color: var(--accent-text); }
+.fc .nt { display: block; margin-top: 2px; color: var(--muted); font-size: 18px; }
+.fc.focus { border: 2px solid var(--accent); background: var(--panel2); }
+.flow .row3 { display: grid; grid-template-columns: 0.85fr 1.1fr 1.65fr; gap: 12px; }
+.flow .dn { text-align: center; color: var(--accent-text); font: 700 20px/1 var(--f-mono); letter-spacing: 0.1em; }
+.flow .top { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.s6 h1 { font-size: 62px; }
+.s6 .cols3 { margin-top: 18px; gap: 22px; }
+.s6 .col li { font-size: 22px; padding-bottom: 10px; }
+.s6 .col li b { font-size: 20px; }
+.s6 .col li .d { font-size: 20px; margin-top: 3px; }
+.s6 .col ul { gap: 10px; }
+.open { margin-top: 14px; padding: 14px 22px; background: var(--panel); border: 1px solid var(--accent); border-radius: 6px; }
+.open h3 { margin: 0 0 8px; font: 700 20px/1 var(--f-mono); letter-spacing: 0.1em; color: var(--accent-text); text-transform: uppercase; }
+.open ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; font-size: 20px; line-height: 1.3; }
+.s7 h1 { font-size: 62px; }
+.s7 .phases { margin-top: 18px; }
+.s7 .phase h3 { font-size: 30px; margin: 8px 0 10px; }
+.s7 .phase ul { font-size: 22px; gap: 7px; padding-left: 22px; line-height: 1.28; }
+.s7 .tols { margin-top: 14px; gap: 14px; }
+.s7 .tol { padding: 10px 18px; }
+.s7 .tol b { font: 700 24px/1.2 var(--f-body); }
+.s7 .tol span { font-size: 22px; }
+.s8 h1 { font-size: 62px; }
+.s8 .erow { grid-template-columns: 300px 390px 1fr; font-size: 22px; }
+.s8 .debrief ol { font-size: 30px; }
+.s9 .stat .num.tol3 { font-size: 56px; }
+
+.sflow .fc{font-size:27px;padding:14px 22px}.sflow .fc h3{font-size:22px;margin-bottom:8px}.sflow .fc .a b{font-size:26px}.sflow .fc .nt{font-size:21px;margin-top:6px}
+.s7 .phases{margin-top:34px;gap:28px}.s7 .phase h3{font-size:42px;margin:12px 0 18px}.s7 .phase ul{font-size:31px;gap:16px}.s7 .tols{margin-top:48px;gap:18px}.s7 .tol b{font-size:34px}.s7 .tol span{font-size:20px}.s7 .pm{font-size:32px;margin-top:34px}
+.s8 .erow{font-size:25px;padding:14px 22px}.s8 .errs{gap:12px}.s8 .debrief ol{font-size:34px}
+.sflow .flow{gap:14px;margin-top:20px}.sflow .flow .dn{font-size:22px}
+.sflow h1{font-size:50px}.sflow .flow{gap:8px;margin-top:12px}.sflow .fc{font-size:21px;padding:8px 16px;line-height:1.22}.sflow .fc h3{font-size:17px;margin-bottom:4px}.sflow .fc .a b{font-size:20px}.sflow .fc .nt{font-size:17px;margin-top:3px}.sflow .row3{gap:10px}.sflow .row3{grid-template-columns:1fr 1.15fr 1fr}
+.flow .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.flow .row3b{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sflow .fc{font-size:25px;padding:12px 20px}.sflow .fc h3{font-size:20px}.sflow .fc .a b{font-size:24px}.sflow .fc .nt{font-size:20px}.sflow .flow{gap:12px}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <header class="top">
+      <div class="brand">NOK AIR · TRAINING</div>
+      <ol class="stages" aria-label="CBTA stages">
+        <li data-s="1"><b>1</b> Competencies</li>
+        <li data-s="2"><b>2</b> Questions</li>
+        <li data-s="3"><b>3</b> Knowledge</li>
+        <li data-s="4"><b>4</b> Simulator</li>
+      </ol>
+      <div class="topic">LOSS OF BOTH GENERATORS · B737-800</div>
+    </header>
+    <section class="slide s1" data-stage="0" data-comp="">
+      <p class="eyebrow">Competency-based training · mini briefing</p>
+      <h1 class="long">Loss of both generators</h1>
+      <p class="sub">Battery power, APU and the QRH checklist · Boeing 737-800</p>
+      <p class="by">Prepared by Capt. Supakit Punyangam <span class="ver" style="opacity:.75;font-weight:400">· Version 1.0 · Released 15 Nov 2026</span></p>
+      <div class="roadmap">
+        <div class="panel"><div class="num">1</div><div class="t">Competencies</div><div class="d">What we will assess</div></div>
+        <div class="panel"><div class="num">2</div><div class="t">Questions</div><div class="d">What you already know</div></div>
+        <div class="panel"><div class="num">3</div><div class="t">Knowledge</div><div class="d">What is powered, and where it is written</div></div>
+        <div class="panel"><div class="num">4</div><div class="t">Simulator</div><div class="d">How to fly it</div></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>About 15 minutes. Scope from FTPH 1.1.11 (form FM4-LAD-1564): both engine driven generators fail and the battery may be the only source.</p><p>Controls: arrow keys to step, N notes (keep notes off the projector), F fullscreen, A reveal all, T light or dark.</p><p>The grid and pyramid at bottom right show the assessed competencies on each slide: solid is primary, outlined is secondary.</p><p>Instructor checks are on the manual references slide. Confirm them with the FCOM and FTPH before delivery.</p></div></section>
+
+    <section class="slide s2" data-stage="1" data-comp="PRO*,FPM*,KNO,SAW,WLM">
+      <p class="eyebrow">Stage 1 · Assessment competencies</p>
+      <h1>What we are assessing</h1>
+      <div class="wrap">
+        <div class="comp-list">
+          <div class="panel comp"><div class="chip p">PRO</div><div><div class="nm">Application of Procedures and Compliance</div><div class="ob">Completes the QRH checklist in order and applies FTPH 1.1.11.</div></div></div>
+          <div class="panel comp"><div class="chip p">FPM</div><div><div class="nm">Flight Path Management, Manual Control</div><div class="ob">Flies the approach and landing by hand on raw data.</div></div></div>
+          <div class="panel comp"><div class="chip">KNO</div><div><div class="nm">Application of Knowledge</div><div class="ob">Explains what is powered and what is lost.</div></div></div>
+          <div class="panel comp"><div class="chip">SAW</div><div><div class="nm">Situation Awareness and Information</div><div class="ob">Scans the basic flight instruments and tracks battery time.</div></div></div>
+          <div class="panel comp"><div class="chip">WLM</div><div><div class="nm">Workload Management</div><div class="ob">Plans early and sequences tasks with the time available.</div></div></div>
+          <div class="outcome">Outcome: the Captain completes the checklist, sets VREF by hand, and lands manually on raw data.</div>
+        </div>
+        <div class="cgrid big" id="bigGrid" aria-label="Boeing nine competencies"></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Five competencies are shown because the failure tests procedure, hand flying, knowledge, scan and workload together. Primary: PRO and FPM (solid). Secondary: KNO, SAW, WLM.</p><p>The observable behaviors are examples. Replace them with the exact wording from the current grade slip and competency framework.</p><p>Instrument scanning is SAW and WLM. It is not FPM.</p></div></section>
+
+    <section class="slide s3 focus" data-stage="2" data-comp="PRO*,KNO,SAW,WLM,FPM">
+      <p class="eyebrow">Stage 2 · Assessment questions</p>
+      <h1>What do you already know?</h1>
+      <p class="hint">Think first. Answer aloud before the next question appears.</p>
+      <div class="qs">
+        <div class="q rv h" data-step="1" data-comp="PRO*"><span class="lv">Recall</span><p>What is the first step of the QRH checklist?</p><span class="chip">PRO</span></div>
+        <div class="q rv h" data-step="2" data-comp="KNO*,PRO"><span class="lv">Understand</span><p>If the generators do not come back and the APU will not start, what powers the airplane, and for how long?</p><span class="chip">KNO</span></div>
+        <div class="q rv h" data-step="3" data-comp="SAW*,WLM,KNO"><span class="lv">Understand</span><p>Which instruments do you fly with, and what happens to the right IRS after 5 minutes?</p><span class="chip">SAW</span></div>
+        <div class="q rv h" data-step="4" data-comp="FPM*,PRO,WLM"><span class="lv">Apply</span><p>With no FMC speeds, how do you set VREF and fly the approach?</p><span class="chip">FPM</span></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p><b>Q1 (PRO).</b> Engine GEN switches (both) ON, one at a time (QRH NNC 6.3, step 1). Then branch on the SOURCE OFF lights. There are no memory items. Quote the QRH wording from the page in the session.</p><p><b>Q2 (KNO).</b> The batteries, through the standby system. QRH: fully charged batteries supply a minimum of 60 minutes of standby power. Avoid icing, and plan to land at the nearest suitable airport. If the APU can be started, it can restore a main AC source. Probe: what is on the standby bus? (FCOM 6.20.8 to 6.20.13).</p><p><b>Q3 (SAW).</b> Captain side basic flight instruments only (FTPH 1.1.11). The right IRS runs on DC power for 5 minutes only (QRH, FCOM 11.20.6). Probe: how will you scan, and which cross-check is gone?</p><p><b>Q4 (FPM).</b> Speed reference selector: WT for gross weight, VREF for VREF speed, SET (FCOM 10.16.8 and SP.10.4). VREF and go-around N1 come from the QRH Performance Inflight tables. Raw data ILS: FCTM 5.19 to 5.20.</p><p>Pause after each question. Do not advance until the pilot has committed to an answer.</p></div></section>
+
+    <section class="slide s4" data-stage="3" data-comp="KNO*,SAW">
+      <div class="left"><svg id="busSvg" viewBox="0 0 900 664" role="img" aria-label="Electrical power flow, normal versus both engine driven generators lost" style="display:block;width:900px;height:664px"><defs><marker id="mkE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk-acc"/></marker><marker id="mkEo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mk-off"/></marker></defs><text class="et h" x="215" y="30">NORMAL</text><text class="et s" x="215" y="56">engine generators supply the buses</text><rect class="eb pw" x="0" y="80" width="430" height="80" rx="4"/><text class="et" x="215" y="126">ENGINE GENERATORS 1 + 2</text><line class="ea" x1="215" y1="160" x2="215" y2="198" marker-end="url(#mkE)"/><rect class="eb pw" x="0" y="200" width="430" height="80" rx="4"/><text class="et" x="215" y="246">TRANSFER BUSES 1 + 2</text><line class="ea" x1="215" y1="280" x2="215" y2="318" marker-end="url(#mkE)"/><rect class="eb pw" x="0" y="320" width="430" height="96" rx="4"/><text class="et" x="215" y="351">STANDBY BUSES</text><text class="et" x="215" y="374">AC standby · DC standby</text><text class="et" x="215" y="397">battery bus</text><rect class="eb pw" x="80" y="470" width="270" height="80" rx="4"/><text class="et" x="215" y="504">MAIN + AUX BATTERIES</text><text class="et" x="215" y="528">kept charged</text><line class="ea" x1="215" y1="470" x2="215" y2="418" marker-end="url(#mkE)"/><line class="dv" x1="450" y1="14" x2="450" y2="570"/><text class="et h" x="685" y="30">BOTH GENERATORS LOST</text><text class="et s" x="685" y="56">standby buses on battery · APU may restore</text><rect class="eb off" x="470" y="80" width="430" height="80" rx="4"/><text class="et m" x="685" y="114">ENGINE GENERATORS 1 + 2</text><text class="et m" x="685" y="138">no output</text><line class="ea off" x1="685" y1="160" x2="685" y2="198" marker-end="url(#mkEo)"/><rect class="eb off" x="470" y="200" width="430" height="80" rx="4"/><text class="et m" x="685" y="234">TRANSFER BUSES 1 + 2</text><text class="et m" x="685" y="258">no generator power</text><line class="ea off" x1="685" y1="280" x2="685" y2="318" marker-end="url(#mkEo)"/><rect class="eb pw" x="470" y="320" width="430" height="96" rx="4"/><text class="et" x="685" y="351">STANDBY BUSES</text><text class="et" x="685" y="374">AC standby · DC standby</text><text class="et" x="685" y="397">battery bus</text><rect class="eb pw" x="550" y="470" width="270" height="80" rx="4"/><text class="et" x="685" y="504">MAIN + AUX BATTERIES</text><text class="et" x="685" y="528">minimum 60 min planned</text><line class="ea" x1="685" y1="470" x2="685" y2="418" marker-end="url(#mkE)"/><text class="et s l" x="702" y="450">via inverter</text><rect class="eb pw" x="0" y="596" width="30" height="20" rx="3"/><text class="et s l" x="40" y="612">Powered</text><rect class="eb off" x="170" y="596" width="30" height="20" rx="3"/><text class="et s l" x="210" y="612">No source</text><text class="et s l" x="0" y="652">Simplified from FCOM 6.20.8 to 6.20.13 · standby power switch AUTO</text></svg></div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Knowledge</p>
+        <h1>Battery first, then the APU</h1>
+        <div class="stat2">
+          <div class="panel stat"><div class="num">60<small> min</small></div><div class="cap">fully charged batteries supply a minimum of standby power (QRH)</div></div>
+          <div class="panel stat"><div class="num">5<small> min</small></div><div class="cap">right IRS on DC power (QRH)</div></div>
+        </div>
+        <ol class="chain tight">
+          <li><span class="k">1</span><span>Standby power switch stays on AUTO<span class="sb">FTPH 1.1.11 · FCOM 6.20.8</span></span></li>
+          <li><span class="k">2</span><span>Plan to land at the nearest suitable airport<span class="sb">QRH step 15 · avoid icing conditions (step 14)</span></span></li>
+          <li><span class="k">3</span><span>APU start can restore AC power<span class="sb">QRH steps 4 to 6 · not above 25,000 ft</span></span></li>
+        </ol>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Diagram is simplified from the FCOM 6.20 schematic (6.20.13). Check bus names against the FCOM page for the Nok Air airplane effectivity before the session.</p><p>Say it plainly: with both engine generators lost, the batteries (through the standby system) carry the standby buses until a generator or the APU restores power. Time is the limit. QRH note: fully charged batteries supply a minimum of 60 minutes of standby power.</p><p>Do not quote a battery endurance beyond the QRH minimum of 60 minutes.</p></div></section>
+
+    <section class="slide sflow" data-stage="3" data-comp="PRO*,SAW,WLM">
+      <p class="eyebrow">Stage 3 · Knowledge · QRH checklist 1 of 4</p>
+      <h1>Loss of both generators: first steps</h1>
+      <div class="flow">
+<div class="fc focus rv h" data-step="1"><h3>CONDITION</h3><span class="a">GEN 1 &amp; 2 TRANSFER BUS OFF · SOURCE OFF · GEN OFF BUS</span><span class="a"><b>Both engine driven generators are off.</b></span><span class="nt">Note: At high altitude, thrust deterioration or engine flameout can occur.</span></div>
+<div class="fc rv h" data-step="2"><h3>STEP 1</h3><span class="a"><b>Engine GEN switches (both) . . . ON, one at a time</b></span></div>
+<div class="row3b"><div class="fc rv h" data-step="3"><h3>STEP 2 · CHOOSE ONE</h3><span class="a">A single SOURCE OFF light stays illuminated</span><span class="a"><b>Go to step 3</b></span></div><div class="fc rv h" data-step="4"><h3>STEP 2 · CHOOSE ONE</h3><span class="a">Both SOURCE OFF lights stay illuminated</span><span class="a"><b>Go to step 5</b></span></div><div class="fc rv h" data-step="5"><h3>STEP 2 · CHOOSE ONE</h3><span class="a">Both SOURCE OFF lights extinguish</span><span class="a"><b>YAW DAMPER switch . . . ON</b></span><span class="a">Go to step 17</span></div></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Wording in bold is the QRH wording (NNC 6.3). Everything else is a paraphrase. Do not invent switch actions.</p><p>The QRH has no memory items. The checklist starts at step 1. Quote the wording from the QRH page in the session.</p><p>Next slide: why each part is done.</p></div></section>
+<section class="slide sflow" data-stage="3" data-comp="KNO*,PRO,SAW">
+      <p class="eyebrow">Stage 3 · Knowledge · Why 1 of 4</p>
+      <h1>Why: the first steps</h1>
+      <div class="flow">
+<div class="fc focus rv h" data-step="1"><h3>WHY ONE AT A TIME?</h3><span class="a">The QRH gives no reason for switching the GEN switches ON one at a time.</span><span class="nt">VERIFY: ask the engineering or Boeing contact before teaching a reason. What the QRH does confirm: the result of this step decides the branch.</span></div>
+<div class="fc rv h" data-step="2"><h3>WHY BRANCH ON THE SOURCE OFF LIGHTS?</h3><span class="a">A SOURCE OFF light means the transfer bus is not powered by the last selected source. The lights show how much AC power is left.</span><span class="nt">CONFIRMED · QRH NNC 6.10 (SOURCE OFF, condition)</span></div>
+<div class="fc rv h" data-step="3"><h3>WHY MONITOR THE ENGINES AT HIGH ALTITUDE?</h3><span class="a">The QRH warns that thrust deterioration or engine flameout can occur at high altitude.</span><span class="nt">CONFIRMED · QRH NNC 6.3, note under Condition</span></div>
+<div class="fc rv h" data-step="4"><h3>WHY YAW DAMPER ON?</h3><span class="a">The QRH lists YAW DAMPER switch ON in each branch where power returns, but does not give the reason.</span><span class="nt">VERIFY: reason not stated in the QRH</span></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Be honest with the pilot: where the QRH gives no reason, say so. Do not fill the gap from memory.</p><p>Teach the structure: switch both generators ON, then read the lights. The lights decide which branch to follow.</p></div></section>
+<section class="slide sflow" data-stage="3" data-comp="PRO*,SAW,WLM">
+      <p class="eyebrow">Stage 3 · Knowledge · QRH checklist 2 of 4</p>
+      <h1>The APU path</h1>
+      <div class="flow">
+<div class="row2"><div class="fc focus rv h" data-step="1"><h3>ONE SOURCE OFF LIGHT STAYS ON · STEPS 3 AND 4</h3><span class="a"><b>YAW DAMPER switch . . . ON</b></span><span class="a">APU available: <b>APU . . . START</b></span><span class="a">When APU is running: <b>APU GEN switch (affected side) . . . ON</b></span><span class="a">APU not available: Plan to land at the nearest suitable airport. Only one main AC power source remains.</span><span class="nt">Note: APU start attempts are not recommended above 25,000 feet.</span></div><div class="fc rv h" data-step="2"><h3>BOTH LIGHTS STAY ON · APU AVAILABLE · STEPS 5 AND 6</h3><span class="a"><b>BUS TRANSFER switch . . . OFF</b></span><span class="a"><b>ELEC HYD PUMP switches (both) . . . OFF</b></span><span class="a"><b>APU . . . START</b></span><span class="a"><b>APU GEN switches (both) . . . ON, one at a time</b></span><span class="nt">Note: With both buses off, only one start attempt is recommended. Multiple start attempts reduce standby power capacity.</span></div></div>
+<div class="fc rv h" data-step="3"><h3>STEPS 7 TO 13 · CHECK THE RCCB, THEN RESTORE POWER</h3><span class="a">Check the REMOTE CONTROL Circuit Breaker (RCCB Remote P6-SPCU-A-4). If tripped, reset it. Only one reset is allowed.</span><span class="a">If a SOURCE OFF light extinguishes: <b>BUS TRANSFER switch . . . AUTO</b>, <b>ELEC HYD PUMP switches (both) . . . ON, one at a time</b>, <b>YAW DAMPER switch . . . ON</b>. Plan to land at the nearest suitable airport. Only one main AC power source remains.</span><span class="a">Both lights still on: go to step 14 (next checklist slide).</span></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Bold is the QRH wording (NNC 6.4 to 6.6). The rest is a paraphrase.</p><p>The pilot chooses the branch from the SOURCE OFF lights, not from memory. Read each step aloud as the pilot touches the switches.</p></div></section>
+<section class="slide sflow" data-stage="3" data-comp="KNO*,PRO,SAW">
+      <p class="eyebrow">Stage 3 · Knowledge · Why 2 of 4</p>
+      <h1>Why: the APU path</h1>
+      <div class="flow">
+<div class="fc focus rv h" data-step="1"><h3>WHY START THE APU?</h3><span class="a">It can supply a main AC source again. Without it, the QRH says only one main AC power source remains and tells the crew to land at the nearest suitable airport.</span><span class="nt">CONFIRMED · QRH NNC 6.4 steps 4 and 13</span></div>
+<div class="fc rv h" data-step="2"><h3>WHY ONLY ONE START ATTEMPT WITH BOTH BUSES OFF?</h3><span class="a">Multiple start attempts reduce standby power capacity. The battery is the only source in this case.</span><span class="nt">CONFIRMED · QRH NNC 6.5 note</span></div>
+<div class="fc rv h" data-step="3"><h3>WHY BUS TRANSFER OFF AND ELEC HYD PUMPS OFF BEFORE THE START?</h3><span class="a">The QRH does not give the reason. Later, BUS TRANSFER AUTO restores power to the remaining transfer bus if one SOURCE OFF light stays on.</span><span class="nt">BUS TRANSFER AUTO: CONFIRMED · QRH NNC 6.6 step 10. Reason for the OFF selections: VERIFY</span></div>
+<div class="fc rv h" data-step="4"><h3>WHY NO APU START ABOVE 25,000 FEET?</h3><span class="a">The QRH says attempts are not recommended above 25,000 feet. It does not say why.</span><span class="nt">VERIFY: reason not stated · QRH NNC 6.4 and 6.5 notes</span></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Only the first two reasons are in the QRH text. Mark the others VERIFY with the pilot instead of inventing an answer.</p><p>Why the RCCB is checked and why only one reset is allowed: the QRH gives no reason (VERIFY).</p></div></section>
+<section class="slide sflow" data-stage="3" data-comp="PRO*,KNO,SAW,WLM">
+      <p class="eyebrow">Stage 3 · Knowledge · QRH checklist 3 of 4</p>
+      <h1>Both lights stay on, no APU</h1>
+      <div class="flow">
+<div class="fc focus rv h" data-step="1"><h3>STEP 14</h3><span class="a"><b>Avoid icing conditions.</b></span><span class="nt">Note: Flight in icing conditions can result in erroneous flight instrument indications.</span></div>
+<div class="fc rv h" data-step="2"><h3>STEP 15</h3><span class="a"><b>Plan to land at the nearest suitable airport.</b></span><span class="nt">Note: Fully charged batteries supply a minimum of 60 minutes of standby power.</span></div>
+<div class="fc rv h" data-step="3"><h3>STEP 16</h3><span class="a"><b>The right IRS will operate on DC power for 5 minutes.</b></span></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Bold is the QRH wording (NNC 6.7, steps 14 to 16). Notes are paraphrased.</p><p>This is the battery-only case. It reaches here from step 5 (APU not available) or step 9 (both lights stay on).</p><p>VERIFY: the AFM for HS-DBP, HS-DBQ and HS-DBT to HS-DBZ states 30 minutes for a single battery system and 60 minutes with a dual battery system. The QRH and FCOM 6.20.13 state 60 minutes with two fully charged batteries. Confirm the fleet configuration with engineering.</p></div></section>
+<section class="slide sflow" data-stage="3" data-comp="KNO*,SAW,WLM">
+      <p class="eyebrow">Stage 3 · Knowledge · Why 3 of 4</p>
+      <h1>Why: battery only</h1>
+      <div class="flow">
+<div class="fc focus rv h" data-step="1"><h3>WHY AVOID ICING?</h3><span class="a">Flight in icing conditions can result in erroneous flight instrument indications. The crew is flying on basic instruments.</span><span class="nt">CONFIRMED · QRH NNC 6.7 step 14, note</span></div>
+<div class="fc rv h" data-step="2"><h3>WHY LAND AT THE NEAREST SUITABLE AIRPORT?</h3><span class="a">The batteries are the only source. Two fully charged batteries give standby power for a minimum of 60 minutes.</span><span class="nt">CONFIRMED · QRH NNC 6.7 step 15 · FCOM 6.20.13. VERIFY fleet: AFM HS-DBP, DBQ, DBT to DBZ say 30 minutes (single battery)</span></div>
+<div class="fc rv h" data-step="3"><h3>WHY DOES THE RIGHT IRS STOP AFTER 5 MINUTES?</h3><span class="a">Normally the left IRS uses AC standby bus power and the right IRS uses AC transfer bus 2. When AC is lost they switch to DC backup, and the right IRS backup is cut after 5 minutes if AC does not return. The left IRS runs as long as battery power remains.</span><span class="nt">CONFIRMED · FCOM 11.20.5 (IRS Power) · QRH NNC 6.8 step 18</span></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Time is the limit. Plan the approach early and use the time check on the Captain side.</p><p>Do not quote a battery endurance beyond the QRH minimum of 60 minutes.</p></div></section>
+<section class="slide sflow" data-stage="3" data-comp="PRO*,SAW,KNO">
+      <p class="eyebrow">Stage 3 · Knowledge · QRH checklist 4 of 4</p>
+      <h1>Attitude displays</h1>
+      <div class="flow">
+<div class="row3b"><div class="fc focus rv h" data-step="1"><h3>STEP 17 · CHOOSE ONE</h3><span class="a">Both primary attitude displays operative, no ATT flags: continue the checklist.</span></div><div class="fc rv h" data-step="2"><h3>STEP 17 · CHOOSE ONE</h3><span class="a">Both primary attitude displays failed: go to step 19.</span></div><div class="fc rv h" data-step="3"><h3>STEP 17 · CHOOSE ONE</h3><span class="a">Only the first officer’s primary attitude display failed: <b>IRS TRANSFER switch . . . BOTH ON L</b>. Do not engage either autopilot. Go to step 18.</span></div></div>
+<div class="fc rv h" data-step="4"><h3>STEP 19 · ONLY IF BOTH PRIMARY ATTITUDE DISPLAYS ARE FAILED</h3><span class="a">Action is irreversible.</span><span class="a"><b>IRS MODE selectors (both) . . . ATT</b></span><span class="a">Maintain straight and level, constant airspeed flight until attitude displays recover (approximately 30 seconds).</span></div>
+<div class="fc rv h" data-step="5"><h3>STEPS 20 AND 21</h3><span class="a"><b>Enter magnetic heading on the POS INIT page or on the overhead IRS display unit by selecting HDG/STS.</b> Periodically enter updated heading. The MAP display is not available.</span><span class="a"><b>Do not engage either autopilot.</b></span></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Bold is the QRH wording (NNC 6.7 to 6.9, steps 17 to 21).</p><p>Check that both primary displays have failed before step 19. The QRH says the action is irreversible.</p></div></section>
+<section class="slide sflow" data-stage="3" data-comp="KNO*,SAW,PRO">
+      <p class="eyebrow">Stage 3 · Knowledge · Why 4 of 4</p>
+      <h1>Why: attitude mode</h1>
+      <div class="flow">
+<div class="fc focus rv h" data-step="1"><h3>WHY ATT?</h3><span class="a">If alignment is lost in flight, the attitude mode can relevel the system and provide attitude reference. The NAV mode cannot be recovered.</span><span class="nt">CONFIRMED · FCOM 11.20.5 (Loss of Alignment)</span></div>
+<div class="fc rv h" data-step="2"><h3>WHY NOT NAV?</h3><span class="a">An IRS must be aligned with present position before it enters navigation mode, and the airplane must stay stationary during alignment. This cannot be done in flight.</span><span class="nt">CONFIRMED · FCOM 11.20.4 (IRS Alignment)</span></div>
+<div class="fc rv h" data-step="3"><h3>WHY STRAIGHT AND LEVEL FOR ABOUT 30 SECONDS?</h3><span class="a">The attitude mode needs about thirty seconds of straight and level unaccelerated flight to relevel. Attitude errors can occur during acceleration and are removed slowly.</span><span class="nt">CONFIRMED · FCOM 11.20.5</span></div>
+<div class="fc rv h" data-step="4"><h3>WHY ENTER HEADING BY HAND, AND AGAIN LATER?</h3><span class="a">Attitude mode needs the initial magnetic heading entered by the crew. IRS heading can drift up to 15 degrees per hour, so cross-check the compass and update the heading.</span><span class="nt">CONFIRMED · FCOM 11.20.5. Reason for no autopilot: VERIFY (not stated)</span></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Why the action is irreversible: once alignment is lost in flight, the navigation mode is inoperative for the rest of the flight (FCOM 11.20.5). That is a derived link to the QRH warning, not a QRH statement.</p><p>Why the cause of both primary displays failing is not taught: the QRH and FCOM text we read do not state it (VERIFY).</p></div></section>
+
+
+    <section class="slide s5" data-stage="3" data-comp="SAW*,KNO,WLM">
+      <div class="left"><svg id="instSvg" viewBox="0 0 900 664" role="img" aria-label="What stays useful and what is limited with both generators lost" style="display:block;width:900px;height:664px"><text class="et h l" x="0" y="26">CAPTAIN SIDE · WHAT YOU FLY WITH</text><rect class="eb pw" x="0" y="44" width="290" height="132" rx="4"/><text class="et" x="145" y="90">ATTITUDE DISPLAY</text><text class="et s" x="145" y="128">ILS deviation shown</text><text class="et s" x="145" y="154">FCTM 5.19</text><rect class="eb pw" x="305" y="44" width="290" height="132" rx="4"/><text class="et" x="450" y="90">AIRSPEED + ALTITUDE</text><text class="et s" x="450" y="128">basic flight</text><text class="et s" x="450" y="154">instruments</text><rect class="eb pw" x="610" y="44" width="290" height="132" rx="4"/><text class="et" x="755" y="90">STANDBY</text><text class="et s" x="755" y="128">INSTRUMENTS</text><text class="et s" x="755" y="154">FCOM 6.10.5</text><rect class="eb pw" x="0" y="192" width="900" height="64" rx="4"/><text class="et" x="450" y="230">RAW DATA ILS · BASIC FLIGHT INSTRUMENTS · CAPTAIN ONLY (FTPH 1.1.11)</text><text class="et h l" x="0" y="300">LIMITED OR REDUCED</text><rect class="eb off" x="0" y="318" width="290" height="124" rx="4"/><text class="et m" x="145" y="362">FMC / CDU</text><text class="et s" x="145" y="396">limits apply</text><text class="et s" x="145" y="422">FTPH 1.1.11</text><rect class="eb off" x="305" y="318" width="290" height="124" rx="4"/><text class="et m" x="450" y="362">RIGHT IRS</text><text class="et s" x="450" y="396">DC power for 5 minutes</text><text class="et s" x="450" y="422">FCOM 11.20.6</text><rect class="eb off" x="610" y="318" width="290" height="124" rx="4"/><text class="et m" x="755" y="362">FIRST OFFICER PANEL</text><text class="et s" x="755" y="396">clock · comms · lights</text><text class="et s" x="755" y="422">FCOM 6.20.14 to 18</text><rect class="eb" x="0" y="464" width="900" height="84" rx="4"/><text class="et m" x="450" y="500">The FCOM equipment list changes with airplane effectivity</text><text class="et m" x="450" y="524">YK820 · YR339 · YS823 · YV081 to YW351 · confirm the Nok Air fleet</text><rect class="eb pw" x="0" y="596" width="30" height="20" rx="3"/><text class="et s l" x="40" y="612">Available</text><rect class="eb off" x="170" y="596" width="30" height="20" rx="3"/><text class="et s l" x="210" y="612">Limited or reduced</text><text class="et s l" x="0" y="652">Equipment list: FCOM 6.20.14 to 6.20.18 · battery power: FCOM 6.20.8</text></svg></div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Knowledge</p>
+        <h1>What you have left</h1>
+        <ol class="chain tight">
+          <li class="rv h" data-step="1"><span class="k">1</span><span>FMC and CDU: limits apply<span class="sb">FTPH 1.1.11</span></span></li>
+          <li class="rv h" data-step="2"><span class="k">2</span><span>Right IRS: 5 minutes on DC power<span class="sb">QRH · FCOM 11.20.6</span></span></li>
+          <li class="rv h" data-step="3"><span class="k">3</span><span>Stabilizer: trim manually<span class="sb">Trim wheel FCOM 9.20.7 · FTPH cites 4.20</span></span></li>
+          <li class="rv h" data-step="4"><span class="k">4</span><span>VREF and go-around N1 from the QRH<span class="sb">QRH Performance Inflight</span></span></li>
+          <li class="rv h" data-step="5"><span class="k">5</span><span>Speed brakes: manual<span class="sb">FTPH 1.1.11</span></span></li>
+          <li class="rv h" data-step="6"><span class="k">6</span><span>Standby power: AUTO<span class="sb">FTPH 1.1.11 · FCOM 6.20.8</span></span></li>
+        </ol>
+      </div><div class="notes"><h4>Instructor notes</h4><p>The six items are the FTPH 1.1.11 list. They apply to the battery-only profile flown in the simulator. Reveal them one at a time and ask why for each.</p><p>Scan: use the basic flight instruments on the Captain side (SAW and WLM). Do not describe it as FPM.</p><p>FTPH cites FCOM 4.20 for manual trim. FCOM 4.20.1 covers FMC N1 limits and command speeds. The stabilizer trim wheel is in 9.20.7. Confirm which reference the FTPH intends.</p><p>The panel list changes with airplane effectivity. First officer side shows clock, comms and lights only in the FCOM list we read. Confirm for the Nok Air fleet.</p></div></section>
+
+    <section class="slide s5" data-stage="3" data-comp="FPM*,PRO,KNO">
+      <div class="left"><svg id="spdSvg" viewBox="0 0 900 664" role="img" aria-label="Speed reference selector positions and the approach bug sequence" style="display:block;width:900px;height:664px"><text class="et h l" x="0" y="26">SPEED REFERENCE SELECTOR · POSITIONS</text><rect class="eb off" x="0" y="46" width="118" height="76" rx="4"/><text class="et m" x="59" y="92">AUTO</text><rect class="eb off" x="130" y="46" width="118" height="76" rx="4"/><text class="et m" x="189" y="92">V1</text><rect class="eb off" x="260" y="46" width="118" height="76" rx="4"/><text class="et m" x="319" y="92">VR</text><rect class="eb pw" x="390" y="46" width="118" height="76" rx="4"/><text class="et" x="449" y="92">WT</text><circle cx="449" cy="152" r="17" fill="var(--accent)"/><text class="et" style="fill:var(--accent-ink)" x="449" y="158">1</text><rect class="eb pw" x="520" y="46" width="118" height="76" rx="4"/><text class="et" x="579" y="92">VREF</text><circle cx="579" cy="152" r="17" fill="var(--accent)"/><text class="et" style="fill:var(--accent-ink)" x="579" y="158">2</text><rect class="eb off" x="650" y="46" width="118" height="76" rx="4"/><text class="et m" x="709" y="92">BUG 5</text><rect class="eb pw" x="780" y="46" width="118" height="76" rx="4"/><text class="et" x="839" y="92">SET</text><circle cx="839" cy="152" r="17" fill="var(--accent)"/><text class="et" style="fill:var(--accent-ink)" x="839" y="158">3</text><rect class="eb pw" x="0" y="190" width="900" height="64" rx="4"/><text class="et" x="450" y="228">INNER SELECTOR sets the value for the position chosen</text><circle cx="24" cy="312" r="20" fill="var(--accent)"/><text class="et" style="fill:var(--accent-ink)" x="24" y="319">1</text><text class="et l" style="font-size:26px" x="64" y="320">WT</text><text class="et s l" style="font-size:22px" x="170" y="319">inner selector: gross weight</text><circle cx="24" cy="382" r="20" fill="var(--accent)"/><text class="et" style="fill:var(--accent-ink)" x="24" y="389">2</text><text class="et l" style="font-size:26px" x="64" y="390">VREF</text><text class="et s l" style="font-size:22px" x="170" y="389">inner selector: VREF speed from the QRH</text><circle cx="24" cy="452" r="20" fill="var(--accent)"/><text class="et" style="fill:var(--accent-ink)" x="24" y="459">3</text><text class="et l" style="font-size:26px" x="64" y="460">SET</text><text class="et s l" style="font-size:22px" x="170" y="459">last step of the approach bug sequence</text><rect class="eb pw" x="0" y="520" width="900" height="70" rx="4"/><text class="et" x="450" y="561">VREF and go-around N1: QRH Performance Inflight tables</text><text class="et s l" x="0" y="652">FCOM 10.16.8 to 10.16.9 · SP.10.3 to SP.10.4</text></svg></div>
+      <div class="right">
+        <p class="eyebrow">Stage 3 · Knowledge</p>
+        <h1>Set VREF by hand</h1>
+        <ol class="chain tight">
+          <li class="rv h" data-step="1"><span class="k">1</span><span>Selector to WT, set gross weight<span class="sb">FCOM SP.10.4</span></span></li>
+          <li class="rv h" data-step="2"><span class="k">2</span><span>Selector to VREF, set VREF speed<span class="sb">VREF from the QRH table</span></span></li>
+          <li class="rv h" data-step="3"><span class="k">3</span><span>Selector to SET<span class="sb">FCOM SP.10.4</span></span></li>
+        </ol>
+        <div class="rulebox rv h" data-step="4">VREF and go-around N1 come from the QRH, not the FMC.</div>
+        <p class="src rv h" data-step="5">SOURCE NOT CONFIRMED: how the N1 bugs are set on the Captain side without the FMC.</p>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Positions listed in FCOM 10.16.8 to 10.16.9: AUTO, V1, VR, WT, VREF, BUG 5, SET. Approach sequence in SP.10.4: WT for gross weight, VREF for VREF speed, then SET.</p><p>VREF is read from the QRH Performance Inflight table for the landing flap and weight. Flap 40, 30 and 15 columns are in the table. Go-around %N1 is in the same section, and its location varies with airplane and engine type.</p><p>Open point: the exact N1 bug setting steps were not confirmed in the text we read. Do not teach them until checked.</p></div></section>
+
+    <section class="slide s6" data-stage="3" data-comp="KNO*,PRO">
+      <p class="eyebrow">Stage 3 · Manual references</p>
+      <h1>Where it is written</h1>
+      <div class="cols3">
+        <section class="col rv h" data-step="1"><p class="tag">QRH · FCOM</p><ul>
+          <li><b>QRH NNC 6.3 to 6.9</b><span class="d">Loss of both engine driven generators checklist</span></li>
+          <li><b>QRH Performance Inflight</b><span class="d">VREF and go-around %N1</span></li>
+          <li><b>FCOM 6.20.8 to 6.20.18</b><span class="d">Battery power, standby, equipment list</span></li>
+          <li><b>FCOM 10.16.8 · SP.10.3 to 4</b><span class="d">Speed reference selector</span></li>
+          <li><b>FCOM 9.20.7 · 11.20.6</b><span class="d">Stabilizer trim · IRS power</span></li>
+        </ul></section>
+        <section class="col rv h" data-step="2"><p class="tag">FCTM</p><ul>
+          <li><b>FCTM 5.5</b><span class="d">Stabilized approach, 1,000 ft AFE in IMC</span></li>
+          <li><b>FCTM 5.19 to 5.20</b><span class="d">Raw data ILS</span></li>
+          <li><b>FCTM 6.7 to 6.8</b><span class="d">Flare and landing</span></li>
+        </ul></section>
+        <section class="col rv h" data-step="3"><p class="tag">Nok Air</p><ul>
+          <li><b>FTPH 1.1.11</b><span class="d">Scope and the six-item list</span></li>
+          <li><b>FM4-LAD-1564</b><span class="d">Form. Not opened for this deck</span></li>
+        </ul></section>
+      </div>
+      <div class="open rv h" data-step="4"><h3>Instructor checks before delivery</h3><ul>
+        <li>FTPH cites NNC 7. Checklist is NNC 6.3 to 6.9.</li>
+        <li>FTPH cites FCOM 4.20 for trim. Trim wheel is 9.20.7.</li>
+        <li>Fleet effectivity of the FCOM equipment list.</li>
+        <li>How the N1 bugs are set without the FMC.</li>
+      </ul></div><div class="notes"><h4>Instructor notes</h4><p>This slide is the reading list for the pilot and a to-do list for the instructor.</p><p>Memory items checked: none in the QRH checklist. Resolve the remaining checks before delivery. Use the exact QRH, FCOM and FTPH revision in force for the Nok Air fleet.</p></div></section>
+
+    <section class="slide s7" data-stage="4" data-comp="FPM*,PRO*,SAW,WLM">
+      <p class="eyebrow">Stage 4 · How to perform in the simulator</p>
+      <h1>Four phases</h1>
+      <div class="phases">
+        <div class="phase rv h" data-step="1"><div class="ph">Phase 1</div><h3>Recognise</h3><ul><li>Fly the airplane first</li><li>Confirm the electrical lights</li><li>Call for the checklist</li></ul></div>
+        <div class="phase rv h" data-step="2"><div class="ph">Phase 2</div><h3>Checklist</h3><ul><li>GEN switches ON, one at a time</li><li>Follow the SOURCE OFF branch, APU if available</li><li>Standby power AUTO</li></ul></div>
+        <div class="phase rv h" data-step="3"><div class="ph">Phase 3</div><h3>Prepare</h3><ul><li>Nearest suitable airport</li><li>Time check: 60 min, 5 min</li><li>Set WT, VREF, SET</li></ul></div>
+        <div class="phase rv h" data-step="4"><div class="ph">Phase 4</div><h3>Approach and land</h3><ul><li>Raw data ILS</li><li>Stabilized by 1,000 ft</li><li>Manual trim and speed brakes</li></ul></div>
+      </div>
+      <div class="tols rv h" data-step="5"><div class="tol"><span>STABILIZED</span><b>1,000 ft AFE IMC</b></div><div class="tol"><span>LOCALIZER BANK</span><b>5° to 10°</b></div><div class="tol"><span>FLARE</span><b>about 20 ft</b></div><div class="tol"><span>TOUCHDOWN</span><b>VREF − 5 or more</b></div></div>
+      <p class="pm rv h" data-step="5">Scan: attitude, airspeed, altitude. SAW and WLM. Captain only.</p><div class="notes"><h4>Instructor notes</h4><p>Phase 4 details from FCTM: stabilized at 1,000 ft AFE in IMC (5.5). Raw data ILS: ILS deviation is on the attitude display, use 5° to 10° bank on the localizer; when the glide slope is alive, gear down and flaps 15 (5.19 to 5.20). Use VREF + 5 or a wind correction. Flare about 20 ft, 2° to 3° pitch up, thrust to idle, no trim in the flare, touchdown at VREF − 5 or more (6.7 to 6.8).</p><p>Set-up: both generators fail in flight. Brief that a normal landing is the aim and a go-around is possible. Keep the hold to the QRH time.</p><p>Competencies to watch: PRO (order of actions), FPM (raw data tracking), SAW and WLM (scan, time management).</p></div></section>
+
+    <section class="slide s8" data-stage="4" data-comp="PRO*,FPM,SAW,WLM">
+      <div class="left">
+        <p class="eyebrow">Stage 4 · Common errors</p>
+        <h1>What goes wrong</h1>
+        <div class="errs">
+          <div class="erow head"><span>Error</span><span>What you see</span><span>Fix</span></div>
+          <div class="erow rv h" data-step="1"><b>Both GEN switches ON together</b><span>Checklist order lost</span><span class="fx">One at a time</span></div>
+          <div class="erow rv h" data-step="2"><b>Trusting FMC data</b><span>Limits and speeds not reliable</span><span class="fx">QRH VREF and N1</span></div>
+          <div class="erow rv h" data-step="3"><b>Forgetting the 5 minutes</b><span>Right IRS data lost</span><span class="fx">Time check, Captain side</span></div>
+          <div class="erow rv h" data-step="4"><b>Normal trim and speed brake habit</b><span>Late or no trim</span><span class="fx">Manual, as FTPH lists</span></div>
+          <div class="erow rv h" data-step="5"><b>Chasing the ILS</b><span>Large bank swings</span><span class="fx">5° to 10° on the localizer</span></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="debrief rv h" data-step="6"><h3>Debrief questions</h3><ol><li>What was lost, and what stayed?</li><li>How did you manage time?</li><li>What did you scan?</li></ol></div>
+      </div><div class="notes"><h4>Instructor notes</h4><p>Match errors to the competency on the grade slip. Debrief with the pilot first: ask what they saw, then confirm against the reference.</p><p>Row 4: quote only the FTPH list for manual trim and speed brakes.</p></div></section>
+
+    <section class="slide s9" data-stage="0" data-comp="PRO*,FPM*,KNO,SAW,WLM">
+      <p class="eyebrow">Summary</p>
+      <h1>Remember</h1>
+      <div class="stats">
+        <div class="panel stat"><div class="num">60</div><div class="cap">minutes of standby power, fully charged batteries (QRH)</div></div>
+        <div class="panel stat"><div class="num">5</div><div class="cap">minutes of right IRS on DC power</div></div>
+        <div class="panel stat"><div class="num">1,000</div><div class="cap">feet AFE: stabilized in IMC</div></div>
+        <div class="panel stat"><div class="num tol3">VREF − 5</div><div class="cap">touchdown speed, or more</div></div>
+      </div>
+      <p class="why">Do the checklist from the QRH. Set speeds by hand. Fly raw data on the Captain side and land.</p>
+      <div class="remember">Battery time, speed reference, raw data.</div><div class="notes"><h4>Instructor notes</h4><p>Close with the three words: battery time, speed reference, raw data.</p><p>Close with the QRH rule: avoid icing, land at the nearest suitable airport.</p></div></section>
+    <footer class="foot">
+      <div class="count" id="count"></div>
+      <div class="credit">© Capt. Supakit Punyangam · Do not copy or distribute without permission</div>
+      <div class="corner">
+        <svg class="wheel" id="wheel" viewBox="0 0 200 200" role="img" aria-label="Competency pyramid with communication and leadership arrows, assessed ones highlighted"></svg>
+        <div class="cgrid" id="cgrid" aria-label="Nine competencies grid, assessed ones highlighted"></div>
+      </div>
+    </footer>
+  </div>
+</div>
+<div id="controls" role="toolbar" aria-label="Presentation controls">
+  <button type="button" data-act="prev" aria-label="Previous">← Prev</button>
+  <button type="button" data-act="next" aria-label="Next">Next →</button>
+  <button type="button" data-act="all" aria-pressed="false" title="Reveal everything on this slide (A)">Reveal all</button>
+  <button type="button" data-act="notes" aria-pressed="false" title="Instructor notes (N)">Notes</button>
+  <button type="button" data-act="theme" title="Light or dark (T)">Theme</button>
+  <button type="button" data-act="full" id="fullBtn" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<aside id="notes" hidden aria-label="Instructor notes"></aside>
+<script>
+(function () {
+  var COMPS = [
+    ['KNO','Application of Knowledge'],['FPM','Aeroplane Flight Path Management, Manual Control'],['FPA','Aeroplane Flight Path Management, Automation'],
+    ['PRO','Application of Procedures and Compliance with Regulations'],['WLM','Workload Management'],['SAW','Situation Awareness and Management of Information'],
+    ['PSD','Problem Solving and Decision Making'],['COM','Communication'],['LTW','Leadership and Teamwork']
+  ];
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var stage = $('#stage'), vp = $('#viewport'), slides = $$('.slide'), si = 0, st = 0, all = false;
+  function fit() { var s = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080); stage.style.setProperty('--s', s > 0 ? s : 1); }
+  function buildGrid(el) {
+    el.innerHTML = COMPS.map(function (c) { return '<div class="cell" data-c="' + c[0] + '" title="' + c[1] + '"><span class="c">' + c[0] + '</span><span class="n">' + c[1] + '</span></div>'; }).join('');
+  }
+  function paintGrid(el, spec) {
+    var m = {};
+    (spec || '').split(',').forEach(function (x) { if (!x) return; m[x.replace('*', '')] = x.indexOf('*') > -1 ? 'p' : 's'; });
+    $$('.cell, .seg', el).forEach(function (c) { c.classList.remove('p', 's'); var k = m[c.dataset.c]; if (k) c.classList.add(k); });
+  }
+  function buildWheel(el) {
+    var out = '', order = ['PSD','SAW','WLM','PRO','FPA','FPM','KNO'], names = {}; COMPS.forEach(function (c) { names[c[0]] = c[1]; });
+    var top = 38, bot = 150, h = (bot - top) / order.length;
+    function wAt(y) { return 46 + 74 * (y - top) / (bot - top); }
+    order.forEach(function (code, i) {
+      var y0 = top + i * h, y1 = y0 + h, w0 = wAt(y0) / 2, w1 = wAt(y1) / 2;
+      var pts = [(100 - w0), y0, (100 + w0), y0, (100 + w1), y1, (100 - w1), y1].map(function (n) { return n.toFixed(1); });
+      var poly = pts[0] + ',' + pts[1] + ' ' + pts[2] + ',' + pts[3] + ' ' + pts[4] + ',' + pts[5] + ' ' + pts[6] + ',' + pts[7];
+      out += '<g class="seg" data-c="' + code + '"><title>' + names[code] + '</title><polygon class="sh" points="' + poly + '"/><text x="100" y="' + ((y0 + y1) / 2 + 4.2).toFixed(1) + '">' + code + '</text></g>';
+    });
+    var R = 92, C = 100;
+    function pt(d) { var a = d * Math.PI / 180; return [C + R * Math.sin(a), C - R * Math.cos(a)]; }
+    function arrow(code, d0, d1, ty) {
+      var a = pt(d0), b = pt(d1), r = d1 * Math.PI / 180, tx = Math.cos(r), tyv = Math.sin(r), nx = -tyv, ny = tx;
+      var tip = [b[0] + tx * 18, b[1] + tyv * 18], l = [b[0] + nx * 13, b[1] + ny * 13], rr = [b[0] - nx * 13, b[1] - ny * 13];
+      return '<g class="seg" data-c="' + code + '"><title>' + names[code] + '</title><path class="ar" d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '"/><polygon class="ah" points="' + tip[0].toFixed(1) + ',' + tip[1].toFixed(1) + ' ' + l[0].toFixed(1) + ',' + l[1].toFixed(1) + ' ' + rr[0].toFixed(1) + ',' + rr[1].toFixed(1) + '"/><text class="at" x="100" y="' + ty + '">' + code + '</text></g>';
+    }
+    out += arrow('COM', -60, 56, 12.6); out += arrow('LTW', 120, 236, 196.4);
+    el.innerHTML = out;
+  }
+  function maxStep(sl) { var m = 0; $$('[data-step]', sl).forEach(function (e) { m = Math.max(m, +e.dataset.step); }); return m; }
+  var cgrid = $('#cgrid'), bigGrid = $('#bigGrid'), notes = $('#notes'), wheel = $('#wheel');
+  buildGrid(cgrid); buildGrid(bigGrid); buildWheel(wheel);
+  function render() {
+    var sl = slides[si], max = maxStep(sl), eff = all ? max : st;
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === si); });
+    $$('[data-step]', sl).forEach(function (e) { var n = +e.dataset.step; e.classList.toggle('on', n <= eff); e.classList.toggle('cur', eff > 0 && n === eff); });
+    var spec = sl.dataset.comp;
+    if (eff > 0) { var cur = $$('[data-step]', sl).filter(function (e) { return +e.dataset.step === eff && e.dataset.comp; })[0]; if (cur) spec = cur.dataset.comp; }
+    paintGrid(cgrid, spec); paintGrid(wheel, spec);
+    if (si === 1) paintGrid(bigGrid, sl.dataset.comp);
+    $$('.stages li').forEach(function (li) { li.classList.toggle('on', li.dataset.s === sl.dataset.stage); });
+    var n = si + 1;
+    $('#count').innerHTML = '<b>' + (n < 10 ? '0' + n : n) + '</b> / ' + (slides.length < 10 ? '0' + slides.length : slides.length) + (max > 0 ? '  ·  ' + eff + '/' + max : '');
+    var nt = $('.notes', sl); notes.innerHTML = nt ? nt.innerHTML : '';
+    $('[data-act="all"]').setAttribute('aria-pressed', String(all));
+  }
+  function next() { var max = maxStep(slides[si]); if (!all && st < max) { st++; } else if (si < slides.length - 1) { si++; st = 0; } render(); }
+  function prev() { if (!all && st > 0) { st--; } else if (si > 0) { si--; st = maxStep(slides[si]); } render(); }
+  function effTheme() { var t = document.documentElement.getAttribute('data-theme'); if (t) return t; return window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  function toggleTheme() { var nt = effTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', nt); try { localStorage.setItem('lossGenTheme', nt); } catch (e) {} }
+  function toggleNotes() { notes.hidden = !notes.hidden; $('[data-act="notes"]').setAttribute('aria-pressed', String(!notes.hidden)); }
+  function toggleFull() { try { if (document.fullscreenElement) { document.exitFullscreen(); } else if (document.documentElement.requestFullscreen) { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  if (!document.fullscreenEnabled) $('#fullBtn').hidden = true;
+  $('#controls').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var a = b.dataset.act;
+    if (a === 'next') next(); else if (a === 'prev') prev(); else if (a === 'all') { all = !all; render(); }
+    else if (a === 'notes') toggleNotes(); else if (a === 'theme') toggleTheme(); else if (a === 'full') toggleFull();
+    b.blur();
+  });
+  document.addEventListener('keydown', function (e) {
+    var tg = e.target, tag = tg && tg.tagName;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (tag === 'INPUT') return;
+    if (tag === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') { e.preventDefault(); si = 0; st = 0; render(); }
+    else if (k === 'End') { e.preventDefault(); si = slides.length - 1; st = 0; render(); }
+    else if (k === 'n' || k === 'N') toggleNotes();
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === 't' || k === 'T') toggleTheme();
+    else if (k === 'a' || k === 'A') { all = !all; render(); }
+  });
+  var tx0 = null;
+  document.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx0 === null) return; var dx = e.changedTouches[0].clientX - tx0; tx0 = null;
+    if (Math.abs(dx) > 60 && !e.target.closest('input,button,#notes')) { if (dx < 0) next(); else prev(); }
+  }, { passive: true });
+  var idleT;
+  function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(function () { document.body.classList.add('idle'); }, 3000); }
+  ['pointermove', 'pointerdown'].forEach(function (ev) { document.addEventListener(ev, wake); });
+  try { var saved = localStorage.getItem('lossGenTheme'); if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved); } catch (e) {}
+  window.addEventListener('resize', fit);
+  fit(); render(); wake();
+})();
+</script>
+</body>
+</html>

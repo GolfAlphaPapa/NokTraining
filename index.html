@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOK AIR CBTA Mini Briefings</title>
-<meta name="description" content="CBTA mini briefings for B737 simulator training, Nok Air.">
+<title>CBTA Mini Briefings</title>
+<meta name="description" content="CBTA mini briefings for B737 simulator training.">
 <style>
   :root{
     --yellow:#ffc700; --navy:#0b1f3a; --ink:#14213a; --muted:#5b6678;
@@ -31,6 +31,7 @@
   a.card:hover,a.card:focus-visible{transform:translateY(-2px);border-color:var(--yellow);outline:none}
   .card b{display:block;font-size:16px}
   .card span{display:block;color:var(--muted);font-size:13.5px;margin-top:4px}
+  .card small{display:block;color:var(--muted);font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;margin-top:10px}
   .empty{display:none;color:var(--muted);padding:24px 0}
   footer{margin:40px 0 28px;color:var(--muted);font-size:12.5px;text-align:center}
 </style>
@@ -38,11 +39,9 @@
 <body>
 <header>
   <div class="wrap hero">
-    <img class="logo" src="logo.png" alt="Nok Air" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-    <div class="logo-fallback">NOK AIR</div>
     <div>
       <h1>CBTA Mini Briefings</h1>
-      <p class="sub">B737 simulator training &middot; Nok Air</p>
+      <p class="sub">B737 simulator training</p>
     </div>
   </div>
 </header>
@@ -55,37 +54,42 @@
   <p class="empty" id="empty">No mini briefing matches your search.</p>
 </main>
 
-<footer>Prepared by Capt. Supakit Punyangam &middot; Nok Air Training</footer>
+<footer>Prepared by Capt. Supakit Punyangam</footer>
 
 <script>
 /* EDIT HERE: add or change entries. Each "url" points to a file in the briefings folder. */
 const GROUPS = [
   { name: "Foundations", items: [
-    { title: "CBTA", desc: "CBTA · training philosophy · threat and error management · the unexpected", url: "MiniBriefing_CBTA_Training_Philosophy/CBTA_Mini_Briefing_CBTA_Training_Philosophy.html" },
+    { title: "CBTA Introduction", desc: "The nine competencies · the safety-to-training loop · threat and error management", ver: "V1.0 · 22 Oct 2026", url: "CBTA_Mini_Briefing_CBTA_Introduction.html" },
+    { title: "CBTA Training Philosophy", desc: "CBTA · training philosophy · threat and error management · the unexpected", ver: "V1.0 · 28 Oct 2026", url: "CBTA_Mini_Briefing_CBTA_Training_Philosophy.html" },
   ]},
   { name: "Flight Path and Maneuvers", items: [
-    { title: "Steep Turn", desc: "Manual flight path control", url: "MiniBriefing_Steep%20Turn/CBTA_Mini_Briefing_Template_SteepTurn.html" },
-    { title: "Stall Recovery", desc: "Recognition and recovery", url: "MiniBriefing_StallRecovery/CBTA_Mini_Briefing_StallRecovery.html" },
-    { title: "UPRT", desc: "Upset prevention and recovery training", url: "MiniBriefing_UPRT/CBTA_Mini_Briefing_UPRT.html" },
-    { title: "Crosswind Takeoff and Landing", desc: "Technique and limits", url: "MiniBriefing_CrosswindTakeoffLanding/CBTA_Mini_Briefing_CrosswindTakeoffLanding.html" },
-    { title: "Visual Approach", desc: "Stabilised visual approach", url: "MiniBriefing_VisualApproach/CBTA_Mini_Briefing_VisualApproach.html" },
-    { title: "Circling Approach", desc: "Planning and flying the circle", url: "MiniBriefing_Circling/CBTA_Mini_Briefing_CirclingApproach.html" },
+    { title: "Steep Turn", desc: "Manual flight path control", ver: "V1.0 · 20 Oct 2026", url: "CBTA_Mini_Briefing_Template_SteepTurn.html" },
+    { title: "Stall Recovery", desc: "Recognition and recovery", ver: "V3.0 · 21 Nov 2026", url: "CBTA_Mini_Briefing_StallRecovery.html" },
+    { title: "UPRT", desc: "Upset prevention and recovery training", ver: "V2.0 · 01 Dec 2026", url: "CBTA_Mini_Briefing_UPRT.html" },
+    { title: "Crosswind Takeoff and Landing", desc: "Technique and limits", ver: "V2.0 · 25 Nov 2026", url: "CBTA_Mini_Briefing_CrosswindTakeoffLanding.html" },
+    { title: "Crosswind Landing Mini Model", desc: "Three crosswind landing techniques side by side", ver: "V1.0 · 30 Oct 2026", url: "CBTA_MiniModel_CrosswindLanding.html" },
+    { title: "Visual Approach", desc: "Pattern · 300 ft per nm profile · company rules · visual aids", ver: "V2.0 · 25 Nov 2026", url: "CBTA_Mini_Briefing_VisualApproach.html" },
+    { title: "Circling Approach", desc: "Planning and flying the circle", ver: "V2.0 · 23 Nov 2026", url: "CBTA_Mini_Briefing_CirclingApproach.html" },
+    { title: "2D Approach", desc: "VOR · NDB · LOC · RNAV · CDFA", ver: "V2.1 · 21 Nov 2026", url: "CBTA_Mini_Briefing_2D_Approach.html" },
+    { title: "Holding", desc: "Holding entry · FMC HOLD page · exit · holding speed", ver: "V2.1 · 21 Nov 2026", url: "CBTA_Mini_Briefing_Holding.html" },
   ]},
   { name: "FDAP Program", items: [
-    { title: "ILS Pitch Swing", desc: "Pitch control on the ILS", url: "MiniBriefing_FADP/CBTA_Mini_Briefing_ILS_PitchSwing.html" },
-    { title: "Long Landing Prevention", desc: "Touchdown point and flare", url: "MiniBriefing_FADP/CBTA_Mini_Briefing_LongLanding.html" },
+    { title: "ILS Pitch Swing", desc: "Pitch control on the ILS", ver: "V1.0 · 28 Oct 2026", url: "CBTA_Mini_Briefing_ILS_PitchSwing.html" },
+    { title: "Long Landing Prevention", desc: "Touchdown point and flare", ver: "V1.0 · 28 Oct 2026", url: "CBTA_Mini_Briefing_LongLanding.html" },
   ]},
   { name: "Abnormal and Emergency", items: [
-    { title: "Rejected Takeoff", desc: "Decision and actions", url: "MiniBriefing_RTO/CBTA_Mini_Briefing_RejectedTakeoff.html" },
-    { title: "Engine Out Familiarization", desc: "One engine inoperative handling", url: "MiniBriefing_EngineOutFamiliarization/CBTA_Mini_Briefing_EngineOut_OEI.html" },
-    { title: "Flap Malfunctions", desc: "Non-normal flap operations", url: "MiniBriefing_FlapMalfunction/CBTA_Mini_Briefing_FlapMalfunction.html" },
-    { title: "Loss of Both Generators", desc: "Electrical failure management", url: "MiniBriefing_LossOfBothGenerators/CBTA_Mini_Briefing_LossOfBothGenerators.html" },
-    { title: "Emergency Descent", desc: "Rapid descent actions", url: "MiniBriefing_Emergency%20Descent/CBTA_Mini_Briefing_EmergencyDescent.html" },
-    { title: "TCAS Event", desc: "TA and RA response", url: "MiniBriefing_TCAS/CBTA_Mini_Briefing_TCAS.html" },
+    { title: "Rejected Takeoff", desc: "Decision and actions", ver: "V3.1 · 21 Nov 2026", url: "CBTA_Mini_Briefing_RejectedTakeoff.html" },
+    { title: "Engine Out", desc: "One engine inoperative handling", ver: "V2.0 · 04 Dec 2026", url: "CBTA_Mini_Briefing_EngineOut_OEI.html" },
+    { title: "Flap Malfunctions", desc: "Non-normal flap operations", ver: "V1.0 · 16 Nov 2026", url: "CBTA_Mini_Briefing_FlapMalfunction.html" },
+    { title: "Loss of Both Generators", desc: "Battery power, APU and the QRH checklist", ver: "V1.0 · 15 Nov 2026", url: "CBTA_Mini_Briefing_LossOfBothGenerators.html" },
+    { title: "Emergency Descent", desc: "Rapid descent actions", ver: "V1.0 · 08 Nov 2026", url: "CBTA_Mini_Briefing_EmergencyDescent.html" },
+    { title: "TCAS Event", desc: "TA and RA response", ver: "V2.0 · 04 Dec 2026", url: "CBTA_Mini_Briefing_TCAS.html" },
   ]},
   { name: "Weather and Operations", items: [
-    { title: "Windshear", desc: "Avoidance, decision and recovery", url: "MiniBriefing_Windshear/CBTA_Mini_Briefing_Windshear.html" },
-    { title: "All Weather Operations", desc: "Operating in adverse conditions", url: "MiniBriefing_All_Weather_Operation/CBTA_Mini_Briefing_AllWeatherOps.html" },
+    { title: "Windshear", desc: "Avoidance, decision and recovery", ver: "V2.1 · 21 Nov 2026", url: "CBTA_Mini_Briefing_Windshear.html" },
+    { title: "All Weather Operations", desc: "Operating in adverse conditions", ver: "V1.0 · 21 Oct 2026", url: "CBTA_Mini_Briefing_AllWeatherOps.html" },
+    { title: "Takeoff Performance and the GWC", desc: "Balanced takeoff · limits · reduced thrust · Gross Weight Chart · OPT", ver: "V2.0 · 15 Nov 2026", url: "CBTA_Mini_Briefing_TakeoffPerformance_GWC.html" },
   ]},
 ];
 
@@ -101,7 +105,7 @@ function render(filter = '') {
     if (!items.length) continue;
     shown += items.length;
     html += `<h2>${esc(g.name)}</h2><div class="grid">` +
-      items.map(i => `<a class="card" href="${esc(i.url)}"><b>${esc(i.title)}</b><span>${esc(i.desc)}</span></a>`).join('') +
+      items.map(i => `<a class="card" href="${esc(i.url)}"><b>${esc(i.title)}</b><span>${esc(i.desc)}</span>${i.ver ? `<small>${esc(i.ver)}</small>` : ''}</a>`).join('') +
       `</div>`;
   }
   list.innerHTML = html;
